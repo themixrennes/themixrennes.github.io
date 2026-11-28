@@ -1,0 +1,33 @@
+{
+  "name": "The Mix",
+  "address": { "street": "28 rue Saint-Hélier", "postalCode": "35000", "city": "Rennes" },
+  "phone": { "display": "02 99 59 48 51", "tel": "+33299594851" },
+  "geo": { "lat": 48.10719, "lng": -1.67159 },
+  "rating": { "value": 4.7, "count": 807, "source": "Google", "date": "2026-11-27" },
+  "order": {
+    "clickCollect": "https://commande-en-ligne.laddition.com/commande-en-ligne/the-mix/carte",
+    "uberEats": "https://www.ubereats.com/fr/store/the-mix/oXt-uGFeUdSxspdv-4JaNw",
+    "deliveroo": "https://deliveroo.fr/fr/menu/rennes/thabor-saint-helier/the-mix"
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/themixrennes/",
+    "tiktok": "https://www.tiktok.com/@themix2rennes"
+  },
+  "_hoursSource": "Google Maps, relevé le 27/11/2026 — à confirmer avec le restaurant",
+  "hours": [
+    { "day": 1, "slots": [["11:30", "15:45"], ["18:00", "23:45"]] },
+    { "day": 2, "slots": [["11:30", "23:45"]] },
+    { "day": 3, "slots": [["11:30", "23:45"]] },
+    { "day": 4, "slots": [["11:30", "23:45"]] },
+    { "day": 5, "slots": [["11:30", "23:45"]] },
+    { "day": 6, "slots": [["11:30", "23:45"]] },
+    { "day": 0, "slots": [["11:30", "23:45"]] }
+  ],
+  "reviews": [
+    { "fr": "Parfait, pain fait maison, prix très correct. Délicieux, on reviendra.", "en": "Perfect, homemade bread, very fair prices. Delicious, we'll be back.", "lang": "fr", "source": "Google", "date": "2026-11" },
+    { "fr": "Le shawarma était délicieux, et l'endroit propre et bien rangé.", "en": "The shawarma was delicious, and the place clean and tidy.", "lang": "fr", "source": "Google", "date": "2026-10" },
+    { "fr": "Le chef nous a présenté toute la carte en prenant le temps d'expliquer les plats traditionnels.", "en": "The chef walked us through the whole menu and took the time to explain the traditional dishes.", "lang": "fr", "source": "Google", "date": "2024-04" },
+    { "fr": "10/10 les falafels.", "en": "10/10 for the falafels.", "lang": "fr", "source": "Google", "date": "2023-10" },
+    { "fr": "Le Berliner, meilleur kebab de ma vie.", "en": "The Berliner: best kebab of my life.", "lang": "fr", "source": "Google", "date": "2023-01" }
+  ]
+}

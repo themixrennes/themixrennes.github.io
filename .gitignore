@@ -1,0 +1,6 @@
+dist/
+node_modules/
+captures/
+.DS_Store
+Thumbs.db
+src/site.json

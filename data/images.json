@@ -1,0 +1,214 @@
+{
+ "menu/frites": [
+  520,
+  520
+ ],
+ "menu/houmous": [
+  563,
+  563
+ ],
+ "menu/baba-ghanouj": [
+  720,
+  720
+ ],
+ "menu/salade-mediterraneenne": [
+  476,
+  476
+ ],
+ "menu/halloumi-sticks": [
+  720,
+  720
+ ],
+ "menu/salade-tzatziki": [
+  720,
+  720
+ ],
+ "menu/falafels": [
+  628,
+  628
+ ],
+ "menu/legumes-marines": [
+  720,
+  720
+ ],
+ "menu/shawarma-poulet": [
+  576,
+  576
+ ],
+ "menu/chiche-taouk": [
+  338,
+  338
+ ],
+ "menu/gyros-poulet": [
+  554,
+  554
+ ],
+ "menu/le-berliner": [
+  620,
+  620
+ ],
+ "menu/l-authentique": [
+  720,
+  720
+ ],
+ "menu/sandwich-falafel": [
+  720,
+  720
+ ],
+ "menu/sandwich-halloumi-grec": [
+  720,
+  720
+ ],
+ "menu/box-falafel": [
+  720,
+  720
+ ],
+ "menu/box-shawarma": [
+  720,
+  720
+ ],
+ "menu/box-brochette-agneau": [
+  720,
+  720
+ ],
+ "menu/box-chiche-taouk": [
+  720,
+  720
+ ],
+ "menu/box-chiche-kebab": [
+  720,
+  720
+ ],
+ "menu/crousty-original": [
+  490,
+  490
+ ],
+ "menu/crousty-mix": [
+  490,
+  490
+ ],
+ "menu/pasta-crousty": [
+  490,
+  490
+ ],
+ "menu/tenders": [
+  720,
+  720
+ ],
+ "menu/nuggets": [
+  720,
+  720
+ ],
+ "menu/zeus-burger": [
+  523,
+  523
+ ],
+ "menu/crispy-burger": [
+  720,
+  720
+ ],
+ "menu/cheese-burger": [
+  720,
+  720
+ ],
+ "menu/halloumi-beef": [
+  720,
+  720
+ ],
+ "menu/halloumi-vege": [
+  720,
+  720
+ ],
+ "menu/plat-shawarma-poulet": [
+  720,
+  720
+ ],
+ "menu/plat-falafel": [
+  720,
+  720
+ ],
+ "menu/plat-chiche-kebab": [
+  720,
+  720
+ ],
+ "menu/plat-brochettes-agneau": [
+  720,
+  720
+ ],
+ "menu/plat-chiche-taouk": [
+  720,
+  720
+ ],
+ "menu/plat-grand-grill-bbq": [
+  720,
+  720
+ ],
+ "menu/mezze-vegetalien": [
+  720,
+  720
+ ],
+ "menu/maxi-cookie": [
+  450,
+  450
+ ],
+ "menu/muffin": [
+  720,
+  720
+ ],
+ "menu/gateau-3-chocolats": [
+  300,
+  300
+ ],
+ "menu/tarte-daim": [
+  700,
+  700
+ ],
+ "menu/patisserie-mediterraneenne": [
+  720,
+  720
+ ],
+ "menu/grand-pot-sauce": [
+  720,
+  720
+ ],
+ "feature/shawarma-assiette": [
+  1400,
+  933
+ ],
+ "feature/falafel-coeur": [
+  1200,
+  800
+ ],
+ "feature/falafels-bol": [
+  1200,
+  800
+ ],
+ "feature/houmous": [
+  1200,
+  817
+ ],
+ "feature/poulet-roti": [
+  590,
+  615
+ ],
+ "place/facade": [
+  638,
+  480
+ ],
+ "place/salle": [
+  1600,
+  1200
+ ],
+ "menu/feuilles-de-vigne": [
+  720,
+  720
+ ],
+ "menu/sambousseks": [
+  720,
+  720
+ ],
+ "menu/kebes": [
+  720,
+  720
+ ]
+}
