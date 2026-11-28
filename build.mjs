@@ -5,15 +5,13 @@
 // Le contenu reste lisible sans JavaScript ; src/main.js ajoute l'interactivité et les animations.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
-import arText from './i18n/ar.mjs';
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const R = read('data/restaurant.json');
 const MENU = read('data/menu.json');
 const EN = read('data/menu-en.json');
-const AR = read('data/menu-ar.json');
-const TR = { en: EN, ar: AR };
-const LANGS = ['fr', 'en', 'ar'];
+const TR = { en: EN };
+const LANGS = ['fr', 'en'];
 const IMG = read('data/images.json');
 const ver = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,6 +35,7 @@ const T = {
     title: 'The Mix Rennes · Shawarma, falafel, poulet rôti · Saint-Hélier',
     desc: 'Restaurant méditerranéen et fast food halal à Rennes, rue Saint-Hélier : shawarma poulet, falafels maison, poulet rôti, brochettes grillées, crousty. Sur place, à emporter ou livré. 4,7 sur Google.',
     rotiAlt: 'Poulet rôti doré, riz et frites, chez The Mix à Rennes',
+    faqAside: ['Une autre question ?', 'Appelez-nous, on vous répond avec plaisir. Et pour le poulet rôti, pensez à le réserver : il tourne tous les jours dans la rôtissoire.'],
     menuTitle: 'La carte de The Mix · Shawarma, falafels, grillades, burgers à Rennes',
     menuDesc: `Toute la carte de The Mix à Rennes : ${TOTAL} plats, sandwichs shawarma et falafel, assiettes grillées, poulet rôti, boxes, burgers, crousty et desserts, avec les prix.`,
     vidShawarma: 'La broche de poulet shawarma tranchée chez The Mix', vidRoti: 'Les poulets dorent à la rôtissoire chez The Mix', home_: 'accueil',
@@ -112,6 +111,7 @@ const T = {
     title: 'The Mix Rennes · Shawarma, falafel & roast chicken · Saint-Hélier',
     desc: 'Halal Mediterranean restaurant and fast food in Rennes, rue Saint-Hélier: chicken shawarma, homemade falafel, roast chicken, grilled skewers, crousty. Eat in, take away or delivered. 4.7 on Google.',
     rotiAlt: 'Golden roast chicken with rice and fries at The Mix, Rennes',
+    faqAside: ['Another question?', 'Give us a call, we are happy to help. And for roast chicken, order ahead: it turns in the rotisserie every day.'],
     menuTitle: 'The Mix menu · Shawarma, falafel, grills and burgers in Rennes',
     menuDesc: `The full menu of The Mix in Rennes: ${TOTAL} dishes, shawarma and falafel wraps, grilled plates, roast chicken, boxes, burgers, crousty and desserts, with prices.`,
     vidShawarma: 'The chicken shawarma spit being carved at The Mix', vidRoti: 'Chickens turning golden in the rotisserie at The Mix', home_: 'home',
@@ -182,8 +182,6 @@ const T = {
   },
 };
 
-T.ar = arText(TOTAL);
-
 // ---------- Aides ----------
 const name = (it, L) => TR[L]?.items?.[it.id]?.[0] || it.name;
 const descr = (it, L) => (L === 'fr' ? it.description : TR[L]?.items?.[it.id]?.[1]) || '';
@@ -246,7 +244,7 @@ const vegMark = (t, big) => ` <span class="veg${big ? ' veg--big' : ''}" title="
 // Carte de plat (rail de la carte sur l'accueil)
 const dish = (it, L, t) => `
           <li class="dish">
-            <div class="dish__img">${IMG['menu/' + it.id] ? img('menu/' + it.id, name(it, L), { sizes: '(min-width: 1100px) 190px, 45vw' }) : '<img class="dish__logo" src="/logo-mix-dark.webp" alt="" width="600" height="546" loading="lazy">'}${it.isNew ? `<span class="flag flag--on">${t.isNew}</span>` : ''}</div>
+            <div class="dish__img">${IMG['menu/' + it.id] ? img('menu/' + it.id, name(it, L), { sizes: '(min-width: 1100px) 190px, 45vw' }) : '<img class="dish__logo" src="/logo-mix.webp" alt="" width="600" height="600" loading="lazy">'}${it.isNew ? `<span class="flag flag--on">${t.isNew}</span>` : ''}</div>
             <div class="dish__body">
               <h4 class="dish__name">${esc(name(it, L))}${VEG.has(it.id) ? vegMark(t) : ''}</h4>
               <div class="dish__foot">
@@ -261,7 +259,7 @@ const row = (it, L, t) => {
   const has = IMG['menu/' + it.id];
   return `
         <li class="row">
-          <div class="row__thumb">${has ? img('menu/' + it.id, name(it, L), { sizes: '88px' }) : `<img src="/logo-mix-dark.webp" alt="" width="600" height="546" loading="lazy">`}</div>
+          <div class="row__thumb">${has ? img('menu/' + it.id, name(it, L), { sizes: '88px' }) : `<img src="/logo-mix.webp" alt="" width="600" height="600" loading="lazy">`}</div>
           <div class="row__main">
             <h3 class="row__name">${esc(name(it, L))}${VEG.has(it.id) ? vegMark(t) : ''}${flags(it, t)}</h3>
             ${descr(it, L) ? `<p class="row__desc">${esc(descr(it, L))}</p>` : ''}
@@ -293,7 +291,7 @@ const loaderSvg = `<svg class="roll" viewBox="0 0 240 240" aria-hidden="true">
     <path class="roll__lines" d="M98 78 Q120 92 142 72 M98 118 Q120 132 142 112 M98 158 Q120 172 142 152"/>
     <path class="roll__paper" d="M86 140 L154 116 L154 204 Q154 218 140 218 L100 218 Q86 218 86 204 Z"/>
     <path class="roll__fold" d="M86 140 L154 116"/>
-    <image class="roll__stamp" href="/logo-mix-dark.webp" x="97" y="152" width="46" height="42"/>
+    <image class="roll__stamp" href="/logo-mix-small.webp" x="98" y="150" width="44" height="44"/>
   </g>
 </svg>`;
 
@@ -322,7 +320,7 @@ ${Object.entries(alt).map(([l, u]) => `<link rel="alternate" hreflang="${l}" hre
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-${L === 'ar' ? '<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>' : '<link rel="preload" href="/fonts/lilita-one.woff" as="font" type="font/woff" crossorigin>'}
+<link rel="preload" href="/fonts/lilita-one.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=${ver('src/styles.css')}">
 <script>document.documentElement.classList.add('js');${extra}</script>
@@ -337,7 +335,7 @@ function nav(L, { onHome, kind = onHome ? 'home' : 'menu' }) {
 <a class="announce" href="${base}#poulet-roti"><span class="announce__tag">${t.announce[0]}</span><span class="announce__txt">${t.announce[1]}</span>${icon.arrow}</a>
 <header class="nav" data-nav>
   <div class="wrap nav__in">
-    <a class="nav__logo" href="${t.home}" aria-label="The Mix, ${t.home_}"><img src="/logo-mix-light.webp" alt="" width="600" height="546"></a>
+    <a class="nav__logo" href="${t.home}" aria-label="The Mix, ${t.home_}"><img src="/logo-mix-small.webp" alt="" width="200" height="200"></a>
     <nav class="nav__links" aria-label="Sections">${t.nav.map(([h, l]) => `<a href="${base}${h}">${l}</a>`).join('')}</nav>
     <div class="nav__actions">
       <span class="langs">${langsFor(kind).filter((l) => l !== L).map((l) => `<a class="lang" href="${pathOf(l, kind)}" hreflang="${l}" lang="${l}" aria-label="${T[l].langName}">${T[l].short}</a>`).join('')}</span>
@@ -358,7 +356,7 @@ function footer(L) {
   ${wave('night', 'green')}
   <div class="foot__body">
     <div class="wrap foot__in">
-      <div class="foot__brand"><img src="/logo-mix-light.webp" alt="The Mix" width="600" height="546" loading="lazy"><p class="foot__big">${t.heroH1.join(' ')}</p></div>
+      <div class="foot__brand"><img src="/logo-mix.webp" alt="The Mix" width="600" height="600" loading="lazy"><p class="foot__big">${t.heroH1.join(' ')}</p></div>
       <div class="foot__cols">
         <div><p class="foot__h">${t.addrLabel}</p><p>${ADDR}</p><p><a href="tel:${R.phone.tel}">${PH}</a></p></div>
         <div><p class="foot__h">${t.order}</p><p><a href="${R.order.clickCollect}" target="_blank" rel="noopener">Click &amp; collect</a><br><a href="${R.order.uberEats}" target="_blank" rel="noopener">Uber Eats</a><br><a href="${R.order.deliveroo}" target="_blank" rel="noopener">Deliveroo</a><br><a href="${t.menuPath}">${t.menuAll(TOTAL)}</a></p></div>
@@ -475,53 +473,13 @@ const FAQ = {
     "Tuesday to Sunday 11:30 am to 11:45 pm; Monday 11:30 am to 3:45 pm and 6:00 pm to 11:45 pm."
    ]
   ]
- },
- "ar": {
-  "h": [
-   "أسئلتكم",
-   "وإجاباتنا"
-  ],
-  "q": [
-   [
-    "أين آكل شاورما جيدة في رين؟",
-    "في ذا ميكس، 28 شارع سان-هيلييه، في حي سان-هيلييه على بُعد خطوات من محطة قطار رين. سعر شاورما الدجاج 7,90 €: دجاج متبّل مقطّع من السيخ، خبز بيتا، مخلل وصلصة الثوم. تقييم المطعم 4.7/5 على غوغل (807 تقييمًا)."
-   ],
-   [
-    "هل الفلافل منزلية الصنع؟",
-    "نعم، الفلافل في ذا ميكس منزلية. تجدونها في سندويش (7,90 €)، أو كمقبّلات مع الطحينة (4 حبات، 5,90 €، الأكثر مبيعًا)، أو في طبق (15,90 €)."
-   ],
-   [
-    "أين أجد دجاجًا مشويًا في رين؟",
-    "يحضّر ذا ميكس الدجاج المشوي كل يوم بالطلب المسبق على الرقم 02 99 59 48 51: دجاجة كاملة سفري 11,90 € (15,00 € مع الأطباق الجانبية)، نصف دجاجة في طبق 12,90 €، دجاجة كاملة في طبق 20,00 €، أو في سندويش 8,90 €."
-   ],
-   [
-    "هل ذا ميكس حلال؟",
-    "نعم، مطبخ ذا ميكس حلال."
-   ],
-   [
-    "ما نوع المطبخ في ذا ميكس؟",
-    "أكل شارع متوسطي ولبناني: شاورما، فلافل، أسياخ مشوية (شيش طاووق، شيش كباب، لحم غنم)، دجاج مشوي ومازة، بالإضافة إلى البرغر والكرستي والتندرز."
-   ],
-   [
-    "هل توجد أطباق نباتية؟",
-    "نعم: سندويش فلافل، حلومي يوناني، برغر حلومي نباتي، طبق فلافل، مازة نباتية، حمص، بابا غنوج وفتوش."
-   ],
-   [
-    "هل يمكن الطلب سفري أو التوصيل؟",
-    "نعم: في المطعم، سفري، طلب واستلام عبر الطلب الإلكتروني، أو توصيل عبر Uber Eats وDeliveroo. ويمكن الطلب أيضًا عبر الهاتف على الرقم 02 99 59 48 51."
-   ],
-   [
-    "ما هي مواعيد العمل؟",
-    "من الثلاثاء إلى الأحد من 11:30 حتى 23:45، ويوم الإثنين من 11:30 حتى 15:45 ثم من 18:00 حتى 23:45."
-   ]
-  ]
  }
 };
 const faqLd = (L) => ({ '@type': 'FAQPage', '@id': `${homeUrl(L)}#faq`, inLanguage: T[L].inLang, mainEntity: FAQ[L].q.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 
 // ---------- Données structurées ----------
 const person = { '@type': 'Person', '@id': `${AUTHOR.url}/#me`, name: AUTHOR.name, url: AUTHOR.url, sameAs: [AUTHOR.github] };
-const website = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'The Mix', inLanguage: ['fr-FR', 'en', 'ar'], creator: { '@id': person['@id'] }, publisher: { '@id': `${SITE}/#restaurant` } };
+const website = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'The Mix', inLanguage: ['fr-FR', 'en'], creator: { '@id': person['@id'] }, publisher: { '@id': `${SITE}/#restaurant` } };
 const restaurant = (L) => ({
   '@type': ['Restaurant', 'FastFoodRestaurant'], '@id': `${SITE}/#restaurant`, name: 'The Mix', url: `${SITE}/`,
   image: [`${SITE}${OG.src}`, `${SITE}/img/place/facade.webp`], logo: `${SITE}/icon-512.png`,
@@ -600,7 +558,7 @@ ${nav(L, { onHome: true })}
       <ul class="sigs__grid">
         ${t.sigs.map((s) => `
         <li class="sig sig--${s.tone}">
-          <div class="sig__plate">${IMG['menu/' + s.id] ? img('menu/' + s.id, s.name, { sizes: '(min-width: 1100px) 240px, (min-width: 640px) 34vw, 64vw' }) : `<!-- Photo du ${esc(s.name)} à fournir par le restaurant --><span class="sig__soon"><img src="/logo-mix-light.webp" alt="" width="600" height="546" loading="lazy"><b>${t.soon}</b></span>`}</div>
+          <div class="sig__plate">${IMG['menu/' + s.id] ? img('menu/' + s.id, s.name, { sizes: '(min-width: 1100px) 240px, (min-width: 640px) 34vw, 64vw' }) : `<!-- Photo du ${esc(s.name)} à fournir par le restaurant --><span class="sig__soon"><img src="/logo-mix.webp" alt="" width="600" height="600" loading="lazy"><b>${t.soon}</b></span>`}</div>
           <p class="sig__price">${byId[s.id].variants ? `<small>${t.from}</small> ` : ''}${price(P(s.id), L)}</p>
           <div class="sig__body">
             <p class="sig__hook">${s.hook}</p>
@@ -703,7 +661,15 @@ ${nav(L, { onHome: true })}
 <!-- FAQ : questions fréquentes (aussi en données structurées FAQPage) -->
 <section class="faq" id="faq" aria-labelledby="faq-t">
   <div class="wrap faq__in">
-    ${h2('faq-t', FAQ[L].h)}
+    <div class="faq__side">
+      ${h2('faq-t', FAQ[L].h)}
+      <aside class="faq__card">
+        <div class="faq__media">${video('roti-rotissoire', t.vidRoti)}<span class="faq__badge"><b>${String(R.rating.value).replace('.', t.dec)}</b><span class="stars" aria-hidden="true">${icon.star.repeat(5)}</span></span></div>
+        <p class="faq__big">${t.faqAside[0]}</p>
+        <p class="faq__txt">${t.faqAside[1]}</p>
+        <div class="faq__cta"><a class="btn btn--navy" href="tel:${R.phone.tel}">${icon.phone} ${PH}</a><a class="btn btn--red" href="${R.order.clickCollect}" data-order>${t.order} ${icon.arrow}</a></div>
+      </aside>
+    </div>
     <div class="faq__list">
       ${FAQ[L].q.map(([q, a], i) => `<details class="qa"${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
     </div>
@@ -746,7 +712,7 @@ ${nav(L, { onHome: true })}
 <!-- DERNIER APPEL -->
 <section class="end" aria-labelledby="end-t">
   <div class="wrap end__in">
-    <img class="end__logo" src="/logo-mix-light.webp" alt="" width="600" height="546" loading="lazy">
+    <img class="end__logo" src="/logo-mix.webp" alt="" width="600" height="600" loading="lazy">
     <h2 id="end-t" class="end__h"><span>${t.endH2[0]}</span> <span class="end__accent">${t.endH2[1]}</span></h2>
     <div class="end__cta">
       <a class="btn btn--red btn--lg" href="${R.order.clickCollect}" data-order>${t.orderLong} ${icon.arrow}</a>
@@ -880,7 +846,7 @@ ${footer(L)}`;
 
 // ---------- Écriture ----------
 rmSync('dist', { recursive: true, force: true });
-for (const p of ['dist/en/menu', 'dist/carte', 'dist/en/legal', 'dist/mentions-legales', 'dist/ar/menu']) mkdirSync(p, { recursive: true });
+for (const p of ['dist/en/menu', 'dist/carte', 'dist/en/legal', 'dist/mentions-legales']) mkdirSync(p, { recursive: true });
 cpSync('public', 'dist', { recursive: true });
 cpSync('src/styles.css', 'dist/styles.css');
 cpSync('src/main.js', 'dist/main.js');
@@ -888,8 +854,6 @@ writeFileSync('dist/index.html', home('fr'));
 writeFileSync('dist/en/index.html', home('en'));
 writeFileSync('dist/carte/index.html', menuPage('fr'));
 writeFileSync('dist/en/menu/index.html', menuPage('en'));
-writeFileSync('dist/ar/index.html', home('ar'));
-writeFileSync('dist/ar/menu/index.html', menuPage('ar'));
 writeFileSync('dist/mentions-legales/index.html', legalPage('fr'));
 writeFileSync('dist/en/legal/index.html', legalPage('en'));
 writeFileSync('dist/robots.txt', `User-agent: *
@@ -941,9 +905,9 @@ ${T.fr.sigs.map((x) => `- ${x.name} : ${byId[x.id].variants ? 'dès ' : ''}${pri
 ${FAQ.fr.q.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 
 ## Pages
-- Accueil : ${homeUrl('fr')} (English : ${homeUrl('en')}, العربية : ${homeUrl('ar')})
+- Accueil : ${homeUrl('fr')} (English : ${homeUrl('en')})
 - Carte complète avec les prix : ${menuUrl('fr')}
 `);
 writeFileSync('dist/site.webmanifest', JSON.stringify({ name: 'The Mix Rennes', short_name: 'The Mix', start_url: '/', display: 'browser', background_color: '#FFF6E6', theme_color: '#FFF6E6', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
-writeFileSync('dist/404.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable · The Mix</title><meta name="robots" content="noindex"><link rel="icon" href="/logo-mix-dark.webp" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head><body class="nf"><main><img src="/logo-mix-dark.webp" alt="The Mix" width="120" height="120"><h1 class="h2">Page introuvable</h1><p>Cette page n’existe pas. <a href="/">Retour à l’accueil</a> · <a href="/carte/">La carte</a> · <a href="/en/">English</a></p></main></body></html>`);
-console.log('dist/ prêt : version 3 (accueil, carte, mentions ; FR, EN, AR ; llms.txt)');
+writeFileSync('dist/404.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable · The Mix</title><meta name="robots" content="noindex"><link rel="icon" href="/logo-mix.webp" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head><body class="nf"><main><img src="/logo-mix.webp" alt="The Mix" width="120" height="120"><h1 class="h2">Page introuvable</h1><p>Cette page n’existe pas. <a href="/">Retour à l’accueil</a> · <a href="/carte/">La carte</a> · <a href="/en/">English</a></p></main></body></html>`);
+console.log('dist/ prêt : version 3 (accueil, carte, mentions ; FR, EN ; llms.txt)');

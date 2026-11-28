@@ -639,34 +639,8 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 /* ---------- Mobile : rien ne déborde sur les côtés (Android compris) ---------- */
 @supports not (overflow: clip) { body { overflow-x: hidden; } .ribbon-wrap { overflow-x: hidden; } }
 
-/* =====================================================================
-   Version arabe (droite à gauche) : police Cairo, pas d'espacement entre
-   les lettres (il casserait les liaisons), flèches retournées, prix et
-   numéros de téléphone toujours écrits de gauche à droite.
-   ===================================================================== */
-@font-face { font-family: "Cairo"; src: url("/fonts/cairo-arabic.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF; }
-[lang="ar"] body { font-family: "Cairo", "Bricolage", system-ui, sans-serif; line-height: 1.75; }
-[lang="ar"] .h1, [lang="ar"] .h2, [lang="ar"] .end__h, [lang="ar"] .foot__big, [lang="ar"] .sig__name, [lang="ar"] .mcat__h, [lang="ar"] .sheet__h, [lang="ar"] .loader__txt, [lang="ar"] .ribbon__set, [lang="ar"] .icard__big, [lang="ar"] .drawer a, [lang="ar"] .tag, [lang="ar"] .announce__tag, [lang="ar"] .sticker span { font-family: "Lilita", "Cairo", sans-serif; font-weight: 800; }
-[lang="ar"] * { letter-spacing: 0 !important; text-transform: none !important; }
-[lang="ar"] .h1 { line-height: 1.15; }
-[lang="ar"] .h2 { line-height: 1.2; }
-[lang="ar"] .end__h { line-height: 1.2; }
-[dir="rtl"] .ar { scale: -1 1; }
-[dir="rtl"] .pr, [dir="rtl"] .pv, [dir="rtl"] .sticker b, [dir="rtl"] .sig__price, [dir="rtl"] .offers b, [dir="rtl"] .score, [dir="rtl"] .rail__count, [dir="rtl"] a[href^="tel:"], [dir="rtl"] .hours dd, [dir="rtl"] .icard__big { unicode-bidi: isolate; }
-[dir="rtl"] .pr, [dir="rtl"] .pv, [dir="rtl"] .sticker b, [dir="rtl"] .sig__price, [dir="rtl"] .offers b, [dir="rtl"] .rail__count, [dir="rtl"] .nav__tel span, [dir="rtl"] .link--big, [dir="rtl"] .hours dd { direction: ltr; }
-[dir="rtl"] .hours dd { justify-content: flex-end; }
-[dir="rtl"] .row__price { text-align: left; }
-[dir="rtl"] .row__price .pr--multi { align-items: flex-start; }
-[dir="rtl"] .flag--on { left: auto; right: 10px; }
-[dir="rtl"] .sig__price { right: auto; left: 14px; }
-[dir="rtl"] .diff__n { left: auto; right: -4%; }
-[dir="rtl"] .sticker--red { left: auto; right: -4%; }
-[dir="rtl"] .sticker--green { right: auto; left: -2%; }
-[dir="rtl"] .badge-big { box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--navy), -14px 18px 0 9px var(--red); }
 .langs { display: flex; gap: 6px; }
 @media (max-width: 400px) { .nav__tel { display: none; } .nav__in { gap: 10px; } .langs { gap: 4px; } .nav .lang { width: 40px; height: 40px; } }
-[dir="rtl"] .score { direction: ltr; justify-items: end; }
-[dir="rtl"] .score__sub { direction: rtl; }
 /* l'anneau qui tourne autour du poulet rôti ne doit jamais élargir la page (Android) */
 .roti, .roti__body, .diff, .hero { overflow-x: clip; }
 @supports not (overflow: clip) { .roti, .roti__body, .diff, .hero { overflow-x: hidden; } }
@@ -683,4 +657,33 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .qa p { margin: 0; padding: 0 20px 18px; color: var(--muted); font-size: 16px; line-height: 1.6; }
 .qa summary:hover { color: var(--red-2); }
 @media (max-width: 900px) { .faq__in { grid-template-columns: 1fr; } }
-.sig__price small { font-family: "Bricolage", "Cairo", sans-serif; font-size: 12px; font-weight: 800; opacity: .7; }
+.sig__price small { font-family: "Bricolage", sans-serif; font-size: 12px; font-weight: 800; opacity: .7; }
+
+/* =====================================================================
+   Logo : toujours le fichier du client, sur son fond noir (#000), sans retouche.
+   ===================================================================== */
+:root { --logo-bg: #000; }
+.nav { background: var(--logo-bg); }
+.nav__logo img { width: 64px; height: 64px; border-radius: 10px; }
+.foot__body { background: var(--logo-bg); }
+.foot__brand img { width: 150px; height: 150px; border-radius: 18px; }
+.end__logo { width: 150px; height: 150px; padding: 0; border-radius: 22px; background: var(--logo-bg); box-shadow: 6px 6px 0 var(--navy); }
+.intro .loader { background: var(--logo-bg); }
+.dish__img .dish__logo { background: var(--logo-bg); padding: 0; object-fit: cover; }
+.row__thumb img[src*="logo-mix"] { padding: 0; background: var(--logo-bg); object-fit: cover; }
+.sig__soon { background: var(--logo-bg); }
+.sig__soon img { filter: none; rotate: 0deg; }
+:root { --night: #000; }
+/* ---------- À côté de la FAQ : la rôtissoire en vidéo, une question, un appel ---------- */
+.faq__side { display: grid; gap: 28px; align-content: start; position: sticky; top: calc(var(--navh) + 24px); }
+.faq__card { display: grid; gap: 14px; justify-items: start; background: var(--navy); color: var(--cream); border-radius: 28px; padding: 24px; box-shadow: 8px 8px 0 var(--red); }
+.faq__media { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: #000; }
+.faq__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.faq__badge { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--paper); color: var(--navy); border: var(--line); font-family: "Lilita", sans-serif; font-size: 20px; }
+.faq__badge .stars svg { width: 15px; height: 15px; }
+.faq__big { margin: 4px 0 0; font-family: "Lilita", sans-serif; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.05; color: var(--red); }
+.faq__txt { margin: 0; color: rgb(251 241 227 / .82); font-size: 16px; line-height: 1.55; }
+.faq__cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.faq__card .btn--navy { background: var(--cream); color: var(--navy); border-color: var(--cream); box-shadow: 3px 3px 0 var(--red); }
+@media (max-width: 900px) { .faq__side { position: static; } }
+@media (max-width: 640px) { .faq__cta .btn { width: 100%; } }
