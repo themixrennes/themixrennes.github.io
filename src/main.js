@@ -166,6 +166,26 @@
     $$('.mcat').forEach((s) => io.observe(s));
   }
 
+  // ---------- Visionneuse : un clic sur une photo l'agrandit (page traiteur) ----------
+  const lb = d.getElementById('lb');
+  if (lb?.showModal) {
+    const lbImg = $('.lb__img', lb), lbCap = $('.lb__cap', lb), lbDl = $('.lb__dl', lb);
+    let opener = null;
+    d.addEventListener('click', (e) => {
+      const z = e.target.closest('[data-zoom]');
+      if (!z) return;
+      opener = z;
+      lbImg.src = z.dataset.src; lbImg.alt = z.dataset.caption || '';
+      lbCap.textContent = z.dataset.caption || '';
+      lbDl.hidden = !z.dataset.dl;
+      if (z.dataset.dl) { lbDl.href = z.dataset.dl; $('span', lbDl).textContent = z.dataset.dlLabel || 'PDF'; }
+      lb.classList.toggle('lb--tall', !!z.dataset.dl);
+      lb.showModal(); lenis?.stop();
+    });
+    lb.addEventListener('click', (e) => { if (e.target === lb || e.target.closest('[data-lb-close]')) lb.close(); });
+    lb.addEventListener('close', () => { lenis?.start(); lbImg.removeAttribute('src'); opener?.focus(); });
+  }
+
   // ---------- Barre d'action mobile (après le haut de page) ----------
   const mbar = $('[data-bar]');
   const top = $('.hero') || $('.mhero');

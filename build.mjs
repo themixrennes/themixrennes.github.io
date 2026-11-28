@@ -819,6 +819,8 @@ const evIcon = [
 ];
 const ico = (p) => `<svg class="evt__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const icoDl = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const icoZoom = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const zoom = (L, key, name, inner, extra = '') => `<button class="zoom" type="button" data-zoom data-src="/img/${key}.webp" data-caption="${esc(name)}"${extra} aria-label="${L === 'fr' ? 'Agrandir' : 'Enlarge'} : ${esc(name)}">${inner}<span class="zoom__i">${icoZoom}</span></button>`;
 function cateringPage(L) {
   const t = T[L], C = CAT[L];
   const url = catUrl(L);
@@ -844,7 +846,7 @@ ${nav(L, { onHome: false, kind: 'cat' })}
       <div class="cx-cta"><a class="btn btn--red btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${PH}</a>${dl()}</div>
       <p class="cz-addr">${icon.pin} ${ADDR.replace('<br>', ', ')}</p>
     </div>
-    <a class="cz-poster" href="${C.pdf}" download aria-label="${C.pdfBtn}">${img('traiteur/affiche', C.posterAlt, { sizes: '(min-width: 900px) 34vw, 80vw', eager: true })}<span class="cz-poster__dl">${icoDl} PDF</span></a>
+    <div class="cz-poster">${zoom(L, 'traiteur/affiche', C.posterAlt, img('traiteur/affiche', C.posterAlt, { sizes: '(min-width: 900px) 34vw, 80vw', eager: true }), ` data-dl="${C.pdf}" data-dl-label="${esc(C.pdfBtn)}"`)}<a class="cz-poster__dl" href="${C.pdf}" download>${icoDl} PDF</a></div>
   </div>
 </section>
 
@@ -853,7 +855,7 @@ ${nav(L, { onHome: false, kind: 'cat' })}
   ${wave('cream', 'navy')}
   <div class="wrap cz-plates__in">
     <div class="cx-intro cx-intro--center">${h2('pl-t', C.platesH)}<p class="lead">${C.platesLead}</p></div>
-    <ul class="cz-gallery">${C.plates.map((p) => `<li class="cz-dish"><div class="cz-dish__img">${img(p.img, p.name, { sizes: '(min-width: 900px) 30vw, 90vw' })}</div><h3>${esc(p.name)}</h3></li>`).join('')}</ul>
+    <ul class="cz-gallery">${C.plates.map((p) => `<li class="cz-dish"><div class="cz-dish__img">${zoom(L, p.img, p.name, img(p.img, p.name, { sizes: '(min-width: 900px) 30vw, 90vw' }))}</div><h3>${esc(p.name)}</h3></li>`).join('')}</ul>
   </div>
 </section>
 
@@ -861,7 +863,7 @@ ${nav(L, { onHome: false, kind: 'cat' })}
 <section class="cz-mezze" aria-labelledby="mz-t">
   <div class="wrap">
     <h2 id="mz-t" class="cx-kicker">${C.mezzeH.join(' ')}</h2>
-    <ul class="cz-mezze__list">${C.mezze.map((m) => `<li><div class="cz-bowl">${img(m.img, m.name, { sizes: '160px' })}</div><span>${esc(m.name)}</span></li>`).join('')}</ul>
+    <ul class="cz-mezze__list">${C.mezze.map((m) => `<li><div class="cz-bowl">${zoom(L, m.img, m.name, img(m.img, m.name, { sizes: '160px' }))}</div><span>${esc(m.name)}</span></li>`).join('')}</ul>
   </div>
 </section>
 
@@ -887,6 +889,12 @@ ${nav(L, { onHome: false, kind: 'cat' })}
   </div>
 </section>
 </main>
+
+<dialog class="lb" id="lb" aria-label="${L === 'fr' ? 'Photo agrandie' : 'Enlarged photo'}">
+  <button class="lb__x" type="button" data-lb-close aria-label="${t.close}">${icon.close}</button>
+  <figure class="lb__fig"><img class="lb__img" alt=""><figcaption class="lb__cap"></figcaption></figure>
+  <a class="btn btn--red lb__dl" href="#" download hidden>${icoDl} <span></span></a>
+</dialog>
 ${footer(L)}`;
 }
 
