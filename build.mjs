@@ -20,7 +20,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const SITE = (process.env.SITE_URL || 'https://themixrennes.github.io').replace(/\/$/, '');
 // Auteur du site (crédit en pied de page, balise author, données structurées).
 const AUTHOR = { name: 'Adébayo Moutalabi', url: 'https://adebayo-moutalabi.github.io', github: 'https://github.com/adebayo-moutalabi' };
-const OG = { src: '/og-the-mix.jpg', w: 1200, h: 630 };
+const OG = { src: '/og-the-mix-2026.jpg', w: 1200, h: 630 };
 
 const items = MENU.categories.flatMap((c) => c.items.map((i) => ({ ...i, cat: c.id })));
 const byId = Object.fromEntries(items.map((i) => [i.id, i]));
@@ -45,7 +45,7 @@ const T = {
     order: 'Commander', orderLong: 'Commander maintenant', seeMenu: 'Voir la carte', call: 'Appeler', back: 'Retour à l’accueil',
     menuOpen: 'Ouvrir le menu', menuClose: 'Fermer le menu',
     announce: ['Nouveau', 'Le poulet rôti est arrivé. Tous les jours, sur commande.'],
-    heroChips: ['Halal', 'Fait maison', 'Rue Saint-Hélier'],
+    heroChips: ['Halal', 'Fait maison', '28 rue Saint-Hélier'],
     heroH1: ['Le shawarma', 'que Rennes', 'adore.'],
     heroLead: 'Poulet mariné tranché à la broche, pita fin et croustillant, sauce aïoli. Et des falafels maison, verts à cœur.',
     rating: (v, n) => `<b>${String(v).replace('.', ',')}</b>/5 sur Google · ${n} avis`,
@@ -121,7 +121,7 @@ const T = {
     order: 'Order', orderLong: 'Order now', seeMenu: 'See the menu', call: 'Call', back: 'Back to home',
     menuOpen: 'Open the menu', menuClose: 'Close the menu',
     announce: ['New', 'Roast chicken has landed. Every day, order ahead.'],
-    heroChips: ['Halal', 'Homemade', 'Rue Saint-Hélier'],
+    heroChips: ['Halal', 'Homemade', '28 rue Saint-Hélier'],
     heroH1: ['The shawarma', 'Rennes', 'loves.'],
     heroLead: 'Marinated chicken sliced off the spit, thin crispy pita, garlic aïoli. And homemade falafel, green inside.',
     rating: (v, n) => `<b>${v}</b>/5 on Google · ${n} reviews`,
@@ -678,7 +678,12 @@ ${nav(L, { onHome: true })}
         ${h2('tz-t', CAT[L].teaserH)}
         <p class="lead">${CAT[L].teaserLead}</p>
         <ul class="evts">${CAT[L].events.slice(0, 5).map((e) => `<li>${e}</li>`).join('')}</ul>
-        <div class="teaser__cta"><a class="btn btn--red btn--lg" href="${CAT[L].path}">${CAT[L].teaserBtn} ${icon.arrow}</a><a class="btn btn--line btn--lg" href="${CAT[L].pdf}" download>${icoDl} ${CAT[L].pdfBtn}</a></div>
+        <div class="teaser__cta"><a class="btn btn--red btn--lg" href="${CAT[L].path}">${CAT[L].teaserBtn} ${icon.arrow}</a></div>
+        <div class="teaser__pdf">
+          <a class="btn btn--line btn--lg" href="${CAT[L].pdf}" download>${icoDl} ${CAT[L].pdfBtn}</a>
+          <svg class="teaser__arrow" viewBox="0 0 96 60" aria-hidden="true"><path d="M90 50 C 70 56, 40 52, 26 30 S 18 10, 10 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M4 14 L10 6 L19 10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a class="teaser__poster" href="${CAT[L].pdf}" download aria-label="${CAT[L].pdfBtn}">${img('traiteur/affiche', CAT[L].posterAlt, { sizes: '120px' })}</a>
+        </div>
       </div>
       <div class="teaser__plates">${['traiteur/royal', 'traiteur/oriental', 'traiteur/viandes'].map((k, i) => `<div class="tplate tplate--${i}">${img(k, CAT[L].plates[i].name, { sizes: '(min-width: 900px) 24vw, 45vw' })}</div>`).join('')}</div>
     </div>
@@ -802,8 +807,8 @@ ${footer(L)}`;
 
 
 // ---------- Traiteur & événements ----------
-// Page aérée : une idée par écran. Grande photo, événements en pictos, trois plateaux en vitrine,
-// deux plateaux en duo, formules, petits plus, étapes, appel final + PDF à télécharger.
+// Page tirée uniquement de l'affiche « Menu Traiteur » : l'affiche, les plateaux, les mezzés,
+// les événements, la commande 48 h à l'avance, le téléphone et le PDF.
 const evIcon = [
   '<path d="M4 20h16M6 20v-7h12v7M6 13c2 1.5 4 1.5 6 0s4-1.5 6 0M12 13V9m0-4.5c.8.9.8 1.8 0 2.5-.8-.7-.8-1.6 0-2.5z"/>',
   '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2-2 2z"/>',
@@ -811,8 +816,6 @@ const evIcon = [
   '<circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><circle cx="12" cy="12" r="2"/><path d="M3.5 19a4.5 4.5 0 0 1 9 0M11.5 19a4.5 4.5 0 0 1 9 0"/>',
   '<path d="M3 11l4-4 4 2 3-2 7 5-4 4-3-2-2 2-2-1-3 1z"/><path d="M11 9l3 3"/>',
   '<rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M8 20l4-5 4 5M7 9h4M7 12h7"/>',
-  '<path d="M7 3c2.5 0 4 2 4 4.5S9 13 7 13 3 10 3 7.5 4.5 3 7 3zm0 10v8M17 6c2 0 3.5 1.6 3.5 3.6S18.8 14 17 14s-3.5-2.4-3.5-4.4S15 6 17 6zm0 8v7"/>',
-  '<circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M6 20a6 6 0 0 1 12 0M1.5 18a3.5 3.5 0 0 1 5-3M22.5 18a3.5 3.5 0 0 0-5-3"/>',
 ];
 const ico = (p) => `<svg class="evt__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const icoDl = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -820,10 +823,8 @@ function cateringPage(L) {
   const t = T[L], C = CAT[L];
   const url = catUrl(L);
   const service = { '@type': 'Service', '@id': `${url}#service`, name: C.kicker, serviceType: L === 'fr' ? 'Traiteur' : 'Catering', description: C.desc, url, provider: { '@id': `${SITE}/#restaurant` }, areaServed: { '@type': 'City', name: 'Rennes' },
-    hasOfferCatalog: { '@type': 'OfferCatalog', name: C.platesH.join(' '), itemListElement: [...C.plates, ...C.packs].map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: p.name, description: `${p.size}. ${p.text}` } })) } };
-  const dl = `<a class="btn btn--line btn--lg" href="${C.pdf}" download>${icoDl} ${C.pdfBtn}</a>`;
-  const call = `<a class="btn btn--red btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${C.cta}</a>`;
-  const [p0, p1, p2] = C.plates;
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: C.kicker, itemListElement: [...C.plates, ...C.mezze].map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: p.name } })) } };
+  const dl = (cls = 'btn--line') => `<a class="btn ${cls} btn--lg" href="${C.pdf}" download>${icoDl} ${C.pdfBtn}</a>`;
   return `${head(L, {
     title: C.title, desc: C.desc, url, alt: Object.fromEntries(LANGS.map((l) => [l, catUrl(l)])),
     ld: [restaurant(L), website, webpage(L, url, C.title, C.desc, { mainEntity: { '@id': `${url}#service` } }), service, person],
@@ -832,84 +833,57 @@ function cateringPage(L) {
 ${nav(L, { onHome: false, kind: 'cat' })}
 
 <main id="main">
-<!-- 1. Grande photo, le titre, deux actions -->
-<section class="cx-hero" aria-labelledby="ch-t">
-  <div class="cx-hero__bg">${img('traiteur/oriental', p1.name, { sizes: '100vw', eager: true })}</div>
-  <div class="wrap cx-hero__in">
-    <p class="tag">${C.kicker}</p>
-    <h1 id="ch-t" class="h1">${C.h1.map((l, i) => `<span class="line${i ? ' line--accent' : ''}"><span class="line__i">${esc(l)}</span></span>`).join(' ')}</h1>
-    <p class="cx-hero__lead">${C.lead}</p>
-    <div class="cx-cta">${call}${dl}</div>
-    <ul class="cx-facts">${C.facts.map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join('')}</ul>
-  </div>
-</section>
-
-<!-- 2. Pour tous vos événements -->
-<section class="cx-events" aria-labelledby="ev-t">
-  <div class="wrap">
-    <h2 id="ev-t" class="cx-kicker">${C.eventsH}</h2>
-    <ul class="cx-events__list">${C.events.map((e, i) => `<li class="evt">${ico(evIcon[i])}<span>${e}</span></li>`).join('')}</ul>
-  </div>
-</section>
-
-<!-- 3. Trois plateaux en vitrine, un par écran -->
-<section class="cx-plates" id="plateaux" aria-labelledby="pl-t">
-  ${wave('navy', 'cream')}
-  <div class="cx-plates__body">
-    <div class="wrap">
-      <div class="cx-intro">${h2('pl-t', C.platesH)}<p class="lead">${C.platesLead}</p></div>
-      ${[p0, p1, p2].map((p, i) => `
-      <article class="feat${i % 2 ? ' feat--rev' : ''}">
-        <div class="feat__img">${img(p.img, p.name, { sizes: '(min-width: 900px) 42vw, 88vw' })}<span class="feat__size">${p.size}</span></div>
-        <div class="feat__txt">
-          <span class="feat__n">0${i + 1}</span>
-          <h3 class="feat__name">${esc(p.name)}</h3>
-          <p class="feat__p">${p.text}</p>
-          <p class="feat__price">${C.quote}</p>
-        </div>
-      </article>`).join('')}
+<!-- 1. L'affiche et l'essentiel -->
+<section class="cz-hero" aria-labelledby="ch-t">
+  <div class="wrap cz-hero__in">
+    <div class="cz-hero__copy">
+      <p class="tag">${C.kicker}</p>
+      <h1 id="ch-t" class="h1">${C.h1.map((l, i) => `<span class="line${i ? ' line--accent' : ''}"><span class="line__i">${esc(l)}</span></span>`).join(' ')}</h1>
+      <p class="cz-hero__lead">${C.lead}</p>
+      <p class="cz-notice"><span>48 h</span>${C.notice}</p>
+      <div class="cx-cta"><a class="btn btn--red btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${PH}</a>${dl()}</div>
+      <p class="cz-addr">${icon.pin} ${ADDR.replace('<br>', ', ')}</p>
     </div>
+    <a class="cz-poster" href="${C.pdf}" download aria-label="${C.pdfBtn}">${img('traiteur/affiche', C.posterAlt, { sizes: '(min-width: 900px) 34vw, 80vw', eager: true })}<span class="cz-poster__dl">${icoDl} PDF</span></a>
   </div>
 </section>
 
-<!-- 4. Formules fête -->
-<section class="cx-packs" aria-labelledby="pk-t">
+<!-- 2. Les plateaux -->
+<section class="cz-plates" id="plateaux" aria-labelledby="pl-t">
   ${wave('cream', 'navy')}
-  <div class="wrap cx-packs__in">
-    <div class="cx-intro cx-intro--center">${h2('pk-t', C.packsH)}<p class="lead">${C.packsLead}</p></div>
-    <ol class="cx-packs__grid">${C.packs.map((p, i) => `<li class="cpack"><span class="cpack__n">${i + 1}</span><h3>${esc(p.name)}</h3><p class="cpack__size">${p.size}</p><p>${p.text}</p></li>`).join('')}</ol>
-    <p class="cx-note">${C.quoteNote}</p>
+  <div class="wrap cz-plates__in">
+    <div class="cx-intro cx-intro--center">${h2('pl-t', C.platesH)}<p class="lead">${C.platesLead}</p></div>
+    <ul class="cz-gallery">${C.plates.map((p) => `<li class="cz-dish"><div class="cz-dish__img">${img(p.img, p.name, { sizes: '(min-width: 900px) 30vw, 90vw' })}</div><h3>${esc(p.name)}</h3></li>`).join('')}</ul>
   </div>
 </section>
 
-<!-- 5. Les petits plus -->
-<section class="cx-plus" aria-labelledby="ps-t">
-  ${wave('yellow', 'cream')}
-  <div class="cx-plus__body">
+<!-- 3. Les mezzés -->
+<section class="cz-mezze" aria-labelledby="mz-t">
+  <div class="wrap">
+    <h2 id="mz-t" class="cx-kicker">${C.mezzeH.join(' ')}</h2>
+    <ul class="cz-mezze__list">${C.mezze.map((m) => `<li><div class="cz-bowl">${img(m.img, m.name, { sizes: '160px' })}</div><span>${esc(m.name)}</span></li>`).join('')}</ul>
+  </div>
+</section>
+
+<!-- 4. Les événements -->
+<section class="cz-events" aria-labelledby="ev-t">
+  ${wave('navy', 'cream')}
+  <div class="cz-events__body">
     <div class="wrap">
-      <h2 id="ps-t" class="cx-kicker cx-kicker--dark">${C.plusH.join(' ')}</h2>
-      <ul class="cx-plus__list">${C.plus.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul>
+      <h2 id="ev-t" class="cx-kicker">${C.eventsH}</h2>
+      <ul class="cz-events__list">${C.events.map((e, i) => `<li class="evt">${ico(evIcon[i])}<span>${e}</span></li>`).join('')}</ul>
     </div>
   </div>
 </section>
 
-<!-- 6. Comment commander -->
-<section class="cx-how" aria-labelledby="hw-t">
-  ${wave('cream', 'yellow')}
-  <div class="wrap cx-how__in">
-    <h2 id="hw-t" class="cx-kicker">${C.howH.join(' ')}</h2>
-    <ol class="cx-steps">${C.how.map(([h, p], i) => `<li><span class="cx-steps__n">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
-  </div>
-</section>
-
-<!-- 7. Appel final -->
+<!-- 5. Appel final -->
 <section class="end" aria-labelledby="ce-t">
-  ${wave('green', 'cream')}
+  ${wave('green', 'navy')}
   <div class="wrap end__in">
     <img class="end__logo" src="/logo-mix.webp" alt="" width="600" height="600" loading="lazy">
     <h2 id="ce-t" class="end__h"><span>${C.endH[0]}</span> <span class="end__accent">${C.endH[1]}</span></h2>
-    <p class="end__lead">${C.endLead}</p>
-    <div class="end__cta"><a class="btn btn--navy btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${PH}</a><a class="btn btn--line btn--lg" href="${C.pdf}" download>${icoDl} ${C.pdfBtn}</a></div>
+    <p class="end__lead">${C.endLead} <b>${C.notice}.</b></p>
+    <div class="end__cta"><a class="btn btn--navy btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${PH}</a>${dl()}</div>
   </div>
 </section>
 </main>
@@ -1047,9 +1021,11 @@ ${T.fr.sigs.map((x) => `- ${x.name} : ${byId[x.id].variants ? 'dès ' : ''}${pri
 - Poulet rôti : entier à emporter 11,90 € (15,00 € avec accompagnement), demi-poulet en assiette 12,90 €, en sandwich 8,90 €. Tous les jours, sur commande.
 
 ## Traiteur et événements
-${CAT.fr.lead} Sur commande 48 h à l’avance, retrait au restaurant ou livraison, devis au ${R.phone.display}.
-${CAT.fr.plates.map((p) => `- ${p.name} (${p.size}) : ${p.text}`).join('\n')}
-${CAT.fr.packs.map((p) => `- ${p.name} (${p.size}) : ${p.text}`).join('\n')}
+${CAT.fr.lead} Sur commande 48 h à l’avance, par téléphone au ${R.phone.display}.
+- Plateaux à partager : ${CAT.fr.plates.map((p) => p.name).join(', ')}
+- Mezzés : ${CAT.fr.mezze.map((p) => p.name).join(', ')}
+- Pour : ${CAT.fr.events.join(', ')}
+- Menu traiteur (PDF) : ${SITE}${CAT.fr.pdf}
 
 ## Questions fréquentes
 ${FAQ.fr.q.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
@@ -1057,7 +1033,7 @@ ${FAQ.fr.q.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 ## Pages
 - Accueil : ${homeUrl('fr')} (English : ${homeUrl('en')})
 - Carte complète avec les prix : ${menuUrl('fr')}
-- Traiteur et événements (plateaux à partager, formules fête) : ${catUrl('fr')}
+- Traiteur et événements (plateaux à partager, mezzés, menu traiteur en PDF) : ${catUrl('fr')}
 `);
 writeFileSync('dist/site.webmanifest', JSON.stringify({ name: 'The Mix Rennes', short_name: 'The Mix', start_url: '/', display: 'browser', background_color: '#FFF6E6', theme_color: '#FFF6E6', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
 writeFileSync('dist/404.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable · The Mix</title><meta name="robots" content="noindex"><link rel="icon" href="/icon-192.png" type="image/png"><link rel="stylesheet" href="/styles.css"></head><body class="nf"><main><img src="/logo-mix.webp" alt="The Mix" width="120" height="120"><h1 class="h2">Page introuvable</h1><p>Cette page n’existe pas. <a href="/">Retour à l’accueil</a> · <a href="/carte/">La carte</a> · <a href="/en/">English</a></p></main></body></html>`);

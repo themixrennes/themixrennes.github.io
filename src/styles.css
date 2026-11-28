@@ -895,3 +895,76 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 
 @media (max-width: 900px) { .cx-steps::before { display: none; } }
 @media (max-width: 640px) { .btn { white-space: normal; text-align: center; line-height: 1.2; padding-block: 10px; } }
+
+/* =====================================================================
+   Page Traiteur : uniquement l'affiche « Menu Traiteur ».
+   Plats présentés en finesse (cadres arrondis, tailles mesurées).
+   ===================================================================== */
+.cz-hero { background: #000; color: var(--cream); }
+.cz-hero__in { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(40px, 8vh, 96px) clamp(56px, 10vh, 120px); }
+.cz-hero__copy { display: grid; gap: 22px; justify-items: start; }
+.cz-hero .h1 { font-size: clamp(56px, 8vw, 120px); color: var(--cream); }
+.cz-hero .line--accent { color: var(--red); }
+.cz-hero__lead { margin: 0; max-width: 30em; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; color: rgb(251 241 227 / .85); }
+.cz-notice { margin: 0; display: inline-flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border-radius: 999px; background: var(--red); color: var(--navy); font-weight: 800; font-size: 17px; }
+.cz-notice span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--navy); color: var(--red); font-family: "Lilita", sans-serif; font-weight: 400; font-size: 18px; }
+.cz-addr { margin: 0; display: inline-flex; align-items: center; gap: 8px; color: rgb(251 241 227 / .75); font-size: 16px; }
+.cz-addr svg { color: var(--red); }
+.cz-poster { position: relative; justify-self: center; width: min(100%, 420px); border-radius: 18px; overflow: hidden; rotate: 2.5deg; box-shadow: 0 0 0 3px rgb(212 175 55 / .55), 16px 18px 0 var(--red), 0 40px 80px -30px rgb(242 106 27 / .45); transition: rotate .5s var(--pop), transform .5s var(--pop); }
+.cz-poster:hover { rotate: 0deg; transform: scale(1.02); }
+.cz-poster img { width: 100%; height: auto; display: block; }
+.cz-poster__dl { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: var(--paper); color: var(--navy); border: var(--line); font-weight: 800; font-size: 14px; }
+
+/* Plateaux : galerie mesurée */
+.cz-plates { background: var(--cream); }
+.cz-plates__in { padding-block: clamp(32px, 6vh, 72px) clamp(48px, 8vh, 96px); }
+.cz-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); }
+.cz-dish { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.cz-dish__img { width: 100%; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: #000; border: var(--line); box-shadow: var(--shadow); }
+.cz-dish__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.cz-dish:hover .cz-dish__img img { transform: scale(1.05); }
+.cz-dish h3 { margin: 0; font-family: "Lilita", sans-serif; font-weight: 400; font-size: clamp(21px, 1.8vw, 26px); line-height: 1.1; }
+
+/* Mezzés : petits bols, comme sur l'affiche */
+.cz-mezze { background: var(--cream); padding-block: 0 clamp(64px, 10vh, 120px); }
+.cz-mezze__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: 900px; margin: clamp(28px, 5vh, 48px) auto 0; }
+.cz-mezze__list li { display: grid; justify-items: center; gap: 12px; text-align: center; font-weight: 800; font-size: 17px; }
+.cz-bowl { width: min(100%, 160px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #000; border: 3px solid var(--navy); box-shadow: 4px 5px 0 var(--red); transition: transform .4s var(--pop); }
+.cz-bowl img { width: 100%; height: 100%; object-fit: cover; }
+.cz-mezze__list li:hover .cz-bowl { transform: rotate(-6deg) scale(1.05); }
+
+/* Événements */
+.cz-events__body { background: var(--navy); color: var(--cream); padding-block: clamp(40px, 7vh, 80px) clamp(64px, 10vh, 120px); }
+.cz-events__list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 16px; margin-top: clamp(32px, 6vh, 56px); }
+.cz-events .evt { color: var(--cream); font-size: 15.5px; }
+.cz-events .evt__i { background: transparent; border: 2px solid var(--red); box-shadow: none; width: 44px; height: 44px; padding: 14px; }
+
+@media (max-width: 1000px) { .cz-events__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .cz-hero__in { grid-template-columns: 1fr; }
+  .cz-poster { width: min(78%, 340px); order: -1; }
+  .cz-gallery { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+  .cz-mezze__list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; }
+}
+@media (max-width: 640px) {
+  .cz-events__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cz-notice { font-size: 15.5px; }
+}
+@media (max-width: 640px) {
+  .cz-gallery { gap: 14px; }
+  .cz-dish { grid-template-columns: 42% 1fr; align-items: center; justify-items: start; text-align: left; gap: 16px; }
+  .cz-dish__img { aspect-ratio: 1; border-radius: 18px; box-shadow: 3px 3px 0 var(--navy); }
+  .cz-dish h3 { font-size: 20px; }
+  .cz-bowl { width: 112px; }
+  .cz-mezze__list { gap: 18px; }
+}
+
+/* Accueil : l affiche du menu traiteur en vignette, une fleche vers le telechargement */
+.teaser__pdf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.teaser__arrow { width: 78px; height: 50px; flex: none; color: var(--red); }
+.teaser__poster { flex: none; width: 92px; border-radius: 8px; overflow: hidden; rotate: 6deg; box-shadow: 0 0 0 2px rgb(212 175 55 / .6), 5px 6px 0 var(--red); transition: rotate .4s var(--pop), transform .4s var(--pop); }
+.teaser__poster img { display: block; width: 100%; height: auto; }
+.teaser__poster:hover { rotate: 0deg; transform: scale(1.08); }
+.teaser__pdf .btn--line { background: transparent; color: var(--cream); border-color: rgb(251 241 227 / .5); box-shadow: 3px 3px 0 var(--red); }
+@media (max-width: 640px) { .teaser__pdf { justify-content: flex-end; } .teaser__pdf .btn { width: 100%; } .teaser__arrow { width: 64px; height: 42px; } }
+@media (min-width: 641px) { .teaser__pdf { flex-wrap: nowrap; width: max-content; max-width: 100%; } .teaser__pdf .btn { flex: none; } .teaser__poster { margin-top: 26px; } }

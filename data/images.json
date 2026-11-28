@@ -179,6 +179,26 @@
   1200,
   800
  ],
+ "traiteur/falafel": [
+  250,
+  190
+ ],
+ "traiteur/houmous": [
+  238,
+  190
+ ],
+ "traiteur/baba-ghanouj": [
+  243,
+  190
+ ],
+ "traiteur/taboule": [
+  260,
+  190
+ ],
+ "traiteur/affiche": [
+  1055,
+  1491
+ ],
  "menu/feuilles-de-vigne": [
   720,
   720
