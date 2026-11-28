@@ -168,8 +168,8 @@
           "id": "shawarma-pane",
           "name": "Shawarma pané",
           "price": 13.9,
-          "description": null,
-          "photo": null,
+          "description": "Poulet pané maison, fromage fondant, en pita. Vendu en formule : sandwich, frites et boisson 33 cl.",
+          "photo": "research/client/medias-yass/shawarma-pane.jpg",
           "pain": "pita"
         }
       ]
@@ -217,7 +217,7 @@
         {
           "id": "crousty-original",
           "name": "Crousty Original",
-          "price": 7.0,
+          "price": 7,
           "description": "Riz, poulet croustillant en morceaux, sauces, oignons frits.",
           "photo": "research/photos/laddition/crousty.jpg"
         },
@@ -231,7 +231,7 @@
         {
           "id": "pasta-crousty",
           "name": "Pasta Crousty",
-          "price": 7.0,
+          "price": 7,
           "description": "Pâtes, poulet croustillant en morceaux, sauces, oignons frits.",
           "photo": "research/photos/laddition/pasta-crousty.jpg"
         }
@@ -264,7 +264,7 @@
         {
           "id": "zeus-burger",
           "name": "Zeus burger",
-          "price": 10.0,
+          "price": 10,
           "description": "Shawarma veau, steak haché maison, fromage, cornichon, salade, tomate, sauce cocktail.",
           "photo": "research/photos/laddition/zeus-burger.jpg"
         },
@@ -285,7 +285,7 @@
         {
           "id": "halloumi-beef",
           "name": "Halloumi beef",
-          "price": 10.0,
+          "price": 10,
           "description": "Steak haché maison, halloumi grec grillé, salade, tomate, sauce du chef.",
           "photo": "research/photos/laddition/halloumi-beef.jpg"
         },
@@ -360,7 +360,7 @@
         {
           "id": "eau",
           "name": "Eau",
-          "price": 2.0,
+          "price": 2,
           "description": null,
           "photo": null
         },

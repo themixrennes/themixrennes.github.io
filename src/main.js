@@ -98,11 +98,39 @@
     });
   };
 
-  // ---------- La carte : une catégorie à la fois, tous ses plats visibles ----------
+  // ---------- La carte : rails par catégorie, flèches et compteur (la barre de défilement est masquée) ----------
+  const railNav = $('[data-rail-nav]');
+  const count = $('[data-rail-count]');
+  let curRail = $('.rail:not([hidden]) .rail__track');
+  const updNav = () => {
+    if (!railNav || !curRail) return;
+    const max = curRail.scrollWidth - curRail.clientWidth - 2;
+    railNav.hidden = max <= 0;
+    $('[data-rail-prev]', railNav).disabled = curRail.scrollLeft <= 2;
+    $('[data-rail-next]', railNav).disabled = curRail.scrollLeft >= max;
+    const cards = $$('.dish', curRail), w = cards[0]?.getBoundingClientRect().width || 1;
+    const gap = parseFloat(getComputedStyle(curRail).columnGap) || 0;
+    const first = Math.round(curRail.scrollLeft / (w + gap)) + 1;
+    const shown = Math.max(1, Math.round((curRail.clientWidth + gap) / (w + gap)));
+    if (count) count.textContent = `${first}–${Math.min(cards.length, first + shown - 1)} / ${cards.length}`;
+  };
   const tabList = $('[data-tabs]');
-  if (tabList) tabs(tabList, (panel) => {
-    if (motion) G.from($$('.dish', panel), { y: 24, autoAlpha: 0, scale: .96, stagger: .035, duration: .45, ease: 'back.out(1.6)', clearProps: 'all' });
-  });
+  if (tabList) {
+    tabs(tabList, (panel) => {
+      curRail = $('.rail__track', panel);
+      curRail.scrollLeft = 0;
+      updNav();
+      if (!reduce) { panel.classList.toggle('is-in', false); void panel.offsetWidth; panel.classList.toggle('is-in', true); }
+    });
+    $$('.rail__track').forEach((r) => r.addEventListener('scroll', () => { if (r === curRail) updNav(); }, { passive: true }));
+    railNav?.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn || !curRail) return;
+      curRail.scrollBy({ left: curRail.clientWidth * (btn.hasAttribute('data-rail-prev') ? -1 : 1), behavior: reduce ? 'auto' : 'smooth' });
+    });
+    addEventListener('resize', updNav);
+    updNav();
+  }
 
   // ---------- Page carte : catégorie active dans la barre de saut ----------
   const jump = $('.jump');
@@ -173,7 +201,6 @@
   const stick = (sel, trig) => { const els = $$(sel); if (els.length) G.from(els, { y: 50, rotate: (i) => (i % 2 ? 4 : -4), autoAlpha: 0, duration: .8, stagger: .1, ease: 'back.out(1.4)', scrollTrigger: { trigger: trig || els[0], start: 'top 85%' } }); };
   stick('.sig', '.sigs__grid');
   stick('.quote', '.quotes');
-  G.from('.panel:not([hidden]) .dish', { y: 40, autoAlpha: 0, stagger: .05, duration: .55, ease: 'back.out(1.5)', scrollTrigger: { trigger: '.dgrid', start: 'top 85%' } });
 
   // ---------- Poulet rôti ----------
   G.from('.roti__img', { scale: .6, rotate: -30, duration: 1.2, ease: 'back.out(1.3)', scrollTrigger: { trigger: '.roti', start: 'top 70%' } });
