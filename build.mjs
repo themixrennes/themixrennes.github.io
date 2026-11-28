@@ -1,8 +1,10 @@
-// Version 2 du site The Mix : génère dist/ (FR) et dist/en/ (EN).
+// Version 3 du site The Mix : direction « le badge », tirée des formes du logo
+// (cercle cerclé de noir, arc jaune, vague verte), fond clair, titres en Lilita One, cartes façon autocollant.
+// Génère dist/ : accueil FR (/) et EN (/en/), carte complète FR (/carte/) et EN (/en/menu/).
 // Données : data/restaurant.json, data/menu.json, data/menu-en.json, data/images.json.
-// Le contenu reste lisible sans JavaScript ; src/main.js ajoute les animations (GSAP, Lenis) et l'interactivité.
+// Le contenu reste lisible sans JavaScript ; src/main.js ajoute l'interactivité et les animations.
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const R = read('data/restaurant.json');
@@ -11,7 +13,7 @@ const EN = read('data/menu-en.json');
 const IMG = read('data/images.json');
 const ver = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// Adresse publique du site. Quand le domaine officiel sera branché : SITE_URL=https://ledomaine.fr npm run build (ou changer ici).
+// Adresse publique du site. Domaine officiel : SITE_URL=https://ledomaine.fr npm run build (ou changer ici).
 const SITE = (process.env.SITE_URL || 'https://themixrennes.github.io').replace(/\/$/, '');
 // Auteur du site (crédit en pied de page, balise author, données structurées).
 const AUTHOR = { name: 'Adébayo Moutalabi', url: 'https://adebayo-moutalabi.github.io', github: 'https://github.com/adebayo-moutalabi' };
@@ -20,54 +22,60 @@ const OG = { src: '/og-the-mix.jpg', w: 1200, h: 630 };
 const items = MENU.categories.flatMap((c) => c.items.map((i) => ({ ...i, cat: c.id })));
 const byId = Object.fromEntries(items.map((i) => [i.id, i]));
 const P = (id) => byId[id].price;
+const TOTAL = items.length;
 
 // ---------- Textes ----------
 const T = {
   fr: {
-    lang: 'fr', other: 'en', otherLabel: 'English', otherShort: 'EN', home: '/',
-    title: 'The Mix · Le shawarma et les falafels faits maison de Rennes',
+    lang: 'fr', locale: 'fr_FR', other: 'en', otherLabel: 'English', otherShort: 'EN', home: '/', menuPath: '/carte/',
+    title: 'The Mix · Shawarma et falafels faits maison à Rennes, rue Saint-Hélier',
     desc: 'Shawarma poulet, falafels maison, grillades au feu de bois et poulet rôti, rue Saint-Hélier à Rennes. Halal. Sur place, à emporter ou livré. 4,7 sur Google.',
-    skip: 'Aller au contenu', loader: 'On chauffe le pita…',
-    nav: [['#incontournables', 'Nos incontournables'], ['#maison', 'La maison'], ['#carte', 'La carte'], ['#poulet-roti', 'Poulet rôti'], ['#infos', 'Venir']],
-    order: 'Commander', orderLong: 'Commander maintenant', seeMenu: 'Voir la carte', call: 'Appeler',
+    menuTitle: 'La carte de The Mix · Shawarma, falafels, grillades, burgers à Rennes',
+    menuDesc: `Toute la carte de The Mix à Rennes : ${TOTAL} plats, sandwichs shawarma et falafel, assiettes au feu de bois, boxes, burgers, mezzés et desserts, avec les prix.`,
+    skip: 'Aller au contenu', loader: 'On roule votre shawarma',
+    nav: [['#signatures', 'Signatures'], ['#poulet-roti', 'Poulet rôti'], ['#carte', 'La carte'], ['#maison', 'La maison'], ['#infos', 'Venir']],
+    order: 'Commander', orderLong: 'Commander maintenant', seeMenu: 'Voir la carte', call: 'Appeler', back: 'Retour à l’accueil',
     menuOpen: 'Ouvrir le menu', menuClose: 'Fermer le menu',
-    announce: ['Nouveau', 'Le poulet rôti débarque. Tous les jours, sur commande.', 'J’en veux un'],
-    heroKicker: 'Rue Saint-Hélier · Rennes',
+    announce: ['Nouveau', 'Le poulet rôti est arrivé. Tous les jours, sur commande.'],
+    heroChips: ['Halal', 'Fait maison', 'Rue Saint-Hélier'],
     heroH1: ['Le shawarma', 'que Rennes', 'adore.'],
-    heroLead: 'Poulet mariné tranché minute à la broche, pita fin et croustillant, toum à l’ail fait maison. Et des falafels verts à cœur. Prêt en 15 minutes.',
-    heroTags: ['Halal', 'Fait maison', 'Sur place · à emporter · livré'],
-    rating: (v, n) => `<b>${String(v).replace('.', ',')}/5</b> sur Google · ${n} avis`,
-    marquee: ['Shawarma', 'Falafel', 'Halal', 'Fait maison', 'Feu de bois', 'Poulet rôti', 'Rue Saint-Hélier'],
-    pickH2: 'Choisissez votre camp',
-    pickLead: 'Quatre recettes qui font notre réputation. Choisissez-en une, elle est à vous dans 15 minutes.',
-    picks: [
-      { id: 'shawarma-poulet', img: 'menu/shawarma-poulet', theme: 'navy', label: 'Shawarma', name: 'Shawarma poulet', hook: 'Le classique qui ne déçoit jamais.', text: 'Pita fin passé sur la plaque jusqu’à ce qu’il croustille, poulet mariné tranché à la broche, cornichons, toum maison. Quatre ingrédients, zéro compromis.', tags: ['Pita fin', 'Poulet mariné', 'Cornichons', 'Toum maison'], btn: 'Je prends un shawarma' },
-      { id: 'sandwich-falafel', img: 'menu/sandwich-falafel', theme: 'green', label: 'Falafel', name: 'Sandwich falafel', hook: 'Croustillant dehors, vert vif dedans.', text: 'Nos falafels sont façonnés ici et frits à la commande, puis roulés avec houmous, navet mariné, cornichons, sumac et tahini. Végétarien, et pourtant on ne le partage pas.', tags: ['Falafels maison', 'Houmous', 'Navet mariné', 'Sumac', 'Tahini'], btn: 'Je prends un falafel', veg: true },
-      { id: 'l-authentique', img: 'menu/l-authentique', theme: 'yellow', label: 'L’authentique', name: 'L’authentique', hook: 'Le shawarma, version généreuse.', text: 'Tout ce que vous aimez dans le shawarma, avec fromage fondant, poivrons et champignons sautés. Pour les grosses faims et les jours sans regret.', tags: ['Shawarma poulet', 'Fromage', 'Poivrons', 'Champignons', 'Toum'], btn: 'Je prends l’authentique' },
-      { id: 'plat-grand-grill-bbq', img: 'menu/plat-grand-grill-bbq', theme: 'red', label: 'Grand grill', name: 'Plat grand grill BBQ', hook: 'Trois brochettes, une braise.', text: 'Chiche taouk, chiche kebab et agneau grillés au feu de bois, avec salade, riz, boulgour ou frites, le pain toasté du chef et la sauce maison. L’assiette qui rassasie la table.', tags: ['Chiche taouk', 'Chiche kebab', 'Agneau', 'Feu de bois'], btn: 'Je prends le grand grill' },
+    heroLead: 'Poulet mariné tranché à la broche, pita fin et croustillant, toum à l’ail maison. Et des falafels verts à cœur.',
+    rating: (v, n) => `<b>${String(v).replace('.', ',')}</b>/5 sur Google · ${n} avis`,
+    stickers: [['Shawarma', 'shawarma-poulet'], ['Falafel', 'sandwich-falafel']],
+    sigH2: ['Nos', 'signatures'],
+    sigLead: 'Quatre recettes qui ont fait notre nom. Vous ne pouvez pas vous tromper.',
+    sigs: [
+      { id: 'shawarma-poulet', tone: 'yellow', name: 'Shawarma poulet', hook: 'Le classique qui ne déçoit jamais.', text: 'Pita croustillant, poulet de la broche, cornichons, toum maison.' },
+      { id: 'sandwich-falafel', tone: 'green', name: 'Sandwich falafel', hook: 'Croustillant dehors, vert dedans.', text: 'Falafels faits main, houmous, navet mariné, sumac, tahini.', veg: true },
+      { id: 'shawarma-pane', tone: 'red', name: 'Shawarma pané', hook: 'Le croustillant en plus.', text: 'Notre poulet pané maison, doré et croustillant, roulé dans un pita.' },
+      { id: 'plat-grand-grill-bbq', tone: 'navy', name: 'Grand grill BBQ', hook: 'Trois brochettes, une braise.', text: 'Chiche taouk, chiche kebab et agneau au feu de bois, avec accompagnements.' },
     ],
-    from: 'Le prix',
-    houseH2: 'Ce qui fait la différence',
-    house: [
-      { media: 'tranche', n: '01', h: 'Des viandes préparées ici', p: 'Viandes maison et produits frais : le poulet est mariné chez nous, monté sur la broche et tranché au moment où vous commandez.' },
-      { media: 'falafels', n: '02', h: 'Des falafels faits main', p: 'Pois chiches, herbes fraîches, épices. Façonnés ici, frits à la minute. C’est pour ça qu’ils sont verts à cœur.' },
-      { media: 'grill', n: '03', h: 'Le feu de bois, pour de vrai', p: 'Chiche taouk, kebab, agneau : les brochettes passent sur la braise. Ce petit goût fumé ne s’imite pas.' },
-      { media: 'img:feature/houmous', n: '04', h: 'Des sauces qu’on ne trouve qu’ici', p: 'Toum à l’ail, houmous au tahini, sauce The Mix. Toutes préparées maison, et disponibles en grand pot à emporter.' },
-    ],
-    menuH2: 'La carte',
-    menuLead: 'Sandwichs, assiettes, boxes, burgers, mezzés : tout est là, avec les prix du click & collect.',
-    all: 'Tout', unavailable: 'Indisponible', veg: 'Végétarien',
     prKicker: 'Nouveau',
-    prH2: 'Le poulet rôti est arrivé',
+    prH2: ['Le poulet rôti', 'est arrivé'],
     prLead: 'Doré à la broche, la peau qui craque, servi avec riz, frites, sauce à l’ail et cornichons. Préparé tous les jours : appelez, il vous attend.',
-    prRing: 'Nouveau · Tous les jours · Sur commande · ',
-    prTags: ['Sur place', 'À emporter', 'Tous les jours'],
-    revH2: ['Ce sont nos clients', 'qui en parlent le mieux'],
+    prRing: 'Tous les jours · Sur commande · Sur place ou à emporter · ',
+    prCall: 'Le réserver',
+    houseH2: ['Ce qui fait', 'la différence'],
+    houseLead: 'Quatre choses qu’on ne lâche pas, et que vous sentez à la première bouchée.',
+    ribbon: ['Nouveau', 'Poulet rôti', 'Tous les jours', 'Sur commande'],
+    hoursNote: 'Horaires relevés en novembre 2026',
+    house: [
+      { media: 'tranche', h: 'Des viandes préparées ici', p: 'Le poulet est mariné chez nous, monté sur la broche et tranché au moment où vous commandez.' },
+      { media: 'falafels', h: 'Des falafels faits main', p: 'Pois chiches, herbes fraîches, épices. Façonnés ici et frits à la minute : verts à cœur.' },
+      { media: 'grill', h: 'Le vrai feu de bois', p: 'Chiche taouk, kebab, agneau : les brochettes passent sur la braise. Ce goût fumé ne s’imite pas.' },
+      { media: 'img:feature/houmous', h: 'Des sauces maison', p: 'Toum à l’ail, houmous au tahini, sauce The Mix. Aussi en grand pot à emporter.' },
+    ],
+    menuH2: ['La', 'carte'],
+    menuLead: 'Un aperçu par catégorie, avec les prix du click & collect.',
+    menuAll: (n) => `Toute la carte · ${n} plats`,
+    menuCats: ['sandwichs', 'plats', 'boxes', 'burgers', 'entrees', 'desserts'],
+    prev: 'Plats précédents', next: 'Plats suivants',
+    unavailable: 'Indisponible', veg: 'Végétarien',
+    revH2: ['Ils en parlent', 'mieux que nous'],
     revSub: (n) => `${n} avis sur Google`,
     revAll: 'Lire tous les avis',
-    pause: 'Mettre en pause le défilement des avis', play: 'Relancer le défilement des avis',
-    infoH2: 'On vous attend rue Saint-Hélier',
-    infoLead: 'À deux pas de la gare de Rennes. Salle accessible, service à table dans de vraies assiettes, ou à emporter en 15 minutes.',
+    infoH2: ['On vous attend', 'rue Saint-Hélier'],
+    infoLead: 'À deux pas de la gare de Rennes. Salle accessible, service à table dans de vraies assiettes, ou à emporter.',
     addrLabel: 'Adresse', hoursLabel: 'Horaires', phoneLabel: 'Téléphone', itinerary: 'Itinéraire',
     days: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
     services: ['Halal', 'Sur place', 'À emporter', 'Livraison', 'Titres-restaurant', 'Accès fauteuil roulant'],
@@ -75,60 +83,68 @@ const T = {
     follow: 'Suivez-nous',
     sheetH: 'Comment voulez-vous commander ?',
     sheet: [
-      ['cc', 'Click & collect', 'Prêt en 15 min, à retirer rue Saint-Hélier. Prix de la carte.'],
+      ['cc', 'Click & collect', 'À retirer rue Saint-Hélier. Prix de la carte.'],
       ['ue', 'Uber Eats', 'Livré chez vous.'],
       ['dr', 'Deliveroo', 'Livré chez vous.'],
     ],
     sheetPhone: 'Ou par téléphone', close: 'Fermer',
+    menuPageH1: 'La carte',
+    menuPageLead: `${TOTAL} plats à Rennes, rue Saint-Hélier. Halal. Sur place, à emporter, en click & collect ou livrés.`,
     footLegal: 'Horaires et prix relevés en novembre 2026, sous réserve de modification.',
     credits: 'Vidéos et certaines photos d’illustration : Pexels, Unsplash. Photos des plats : The Mix.',
+    by: 'Site réalisé par',
     langSwitch: 'Read in English',
   },
   en: {
-    lang: 'en', other: 'fr', otherLabel: 'Français', otherShort: 'FR', home: '/en/',
-    title: 'The Mix · Homemade shawarma and falafel in Rennes',
+    lang: 'en', locale: 'en_GB', other: 'fr', otherLabel: 'Français', otherShort: 'FR', home: '/en/', menuPath: '/en/menu/',
+    title: 'The Mix · Homemade shawarma and falafel in Rennes, rue Saint-Hélier',
     desc: 'Chicken shawarma, homemade falafel, wood-fire grills and roast chicken on rue Saint-Hélier, Rennes. Halal. Eat in, take away or delivered. 4.7 on Google.',
-    skip: 'Skip to content', loader: 'Warming up the pita…',
-    nav: [['#incontournables', 'Signatures'], ['#maison', 'Our kitchen'], ['#carte', 'Menu'], ['#poulet-roti', 'Roast chicken'], ['#infos', 'Visit']],
-    order: 'Order', orderLong: 'Order now', seeMenu: 'See the menu', call: 'Call',
+    menuTitle: 'The Mix menu · Shawarma, falafel, grills and burgers in Rennes',
+    menuDesc: `The full menu of The Mix in Rennes: ${TOTAL} dishes, shawarma and falafel wraps, wood-fire plates, boxes, burgers, mezze and desserts, with prices.`,
+    skip: 'Skip to content', loader: 'Rolling your shawarma',
+    nav: [['#signatures', 'Signatures'], ['#poulet-roti', 'Roast chicken'], ['#carte', 'Menu'], ['#maison', 'Our kitchen'], ['#infos', 'Visit']],
+    order: 'Order', orderLong: 'Order now', seeMenu: 'See the menu', call: 'Call', back: 'Back to home',
     menuOpen: 'Open the menu', menuClose: 'Close the menu',
-    announce: ['New', 'Roast chicken has landed. Every day, order ahead.', 'I want one'],
-    heroKicker: 'Rue Saint-Hélier · Rennes',
+    announce: ['New', 'Roast chicken has landed. Every day, order ahead.'],
+    heroChips: ['Halal', 'Homemade', 'Rue Saint-Hélier'],
     heroH1: ['The shawarma', 'Rennes', 'loves.'],
-    heroLead: 'Marinated chicken sliced fresh off the spit, thin crispy pita, homemade garlic toum. And falafels that are green inside. Ready in 15 minutes.',
-    heroTags: ['Halal', 'Homemade', 'Eat in · take away · delivered'],
-    rating: (v, n) => `<b>${v}/5</b> on Google · ${n} reviews`,
-    marquee: ['Shawarma', 'Falafel', 'Halal', 'Homemade', 'Wood fire', 'Roast chicken', 'Rue Saint-Hélier'],
-    pickH2: 'Pick your side',
-    pickLead: 'Four recipes that made our name. Pick one, it’s yours in 15 minutes.',
-    picks: [
-      { id: 'shawarma-poulet', img: 'menu/shawarma-poulet', theme: 'navy', label: 'Shawarma', name: 'Chicken shawarma', hook: 'The classic that never lets you down.', text: 'Thin pita pressed until it crisps, marinated chicken sliced off the spit, pickles, homemade toum. Four ingredients, no compromise.', tags: ['Thin pita', 'Marinated chicken', 'Pickles', 'Homemade toum'], btn: 'I’ll have a shawarma' },
-      { id: 'sandwich-falafel', img: 'menu/sandwich-falafel', theme: 'green', label: 'Falafel', name: 'Falafel wrap', hook: 'Crispy outside, bright green inside.', text: 'Our falafels are shaped here and fried to order, then rolled with hummus, pickled turnip, pickles, sumac and tahini. Vegetarian, and still not for sharing.', tags: ['Homemade falafel', 'Hummus', 'Pickled turnip', 'Sumac', 'Tahini'], btn: 'I’ll have a falafel', veg: true },
-      { id: 'l-authentique', img: 'menu/l-authentique', theme: 'yellow', label: 'L’authentique', name: 'L’authentique', hook: 'Shawarma, the generous edition.', text: 'Everything you love about our shawarma, plus melting cheese, sautéed peppers and mushrooms. For big appetites and no-regret days.', tags: ['Chicken shawarma', 'Cheese', 'Peppers', 'Mushrooms', 'Toum'], btn: 'I’ll have l’authentique' },
-      { id: 'plat-grand-grill-bbq', img: 'menu/plat-grand-grill-bbq', theme: 'red', label: 'Grand grill', name: 'Grand BBQ grill plate', hook: 'Three skewers, one fire.', text: 'Shish taouk, shish kebab and lamb grilled over a wood fire, with salad, rice, bulgur or fries, the chef’s toasted bread and house sauce. The plate that feeds the table.', tags: ['Shish taouk', 'Shish kebab', 'Lamb', 'Wood fire'], btn: 'I’ll have the grand grill' },
+    heroLead: 'Marinated chicken sliced off the spit, thin crispy pita, homemade garlic toum. And falafels that are green inside.',
+    rating: (v, n) => `<b>${v}</b>/5 on Google · ${n} reviews`,
+    stickers: [['Shawarma', 'shawarma-poulet'], ['Falafel', 'sandwich-falafel']],
+    sigH2: ['Our', 'signatures'],
+    sigLead: 'Four recipes that made our name. You can’t go wrong.',
+    sigs: [
+      { id: 'shawarma-poulet', tone: 'yellow', name: 'Chicken shawarma', hook: 'The classic that never lets you down.', text: 'Crispy pita, chicken off the spit, pickles, homemade toum.' },
+      { id: 'sandwich-falafel', tone: 'green', name: 'Falafel wrap', hook: 'Crispy outside, green inside.', text: 'Hand-made falafel, hummus, pickled turnip, sumac, tahini.', veg: true },
+      { id: 'shawarma-pane', tone: 'red', name: 'Breaded shawarma', hook: 'Extra crunch included.', text: 'Our homemade breaded chicken, golden and crispy, rolled in a pita.' },
+      { id: 'plat-grand-grill-bbq', tone: 'navy', name: 'Grand BBQ grill', hook: 'Three skewers, one fire.', text: 'Shish taouk, shish kebab and lamb over a wood fire, with sides.' },
     ],
-    from: 'Price',
-    houseH2: 'What makes the difference',
-    house: [
-      { media: 'tranche', n: '01', h: 'Meat prepared here', p: 'Homemade meat and fresh produce: the chicken is marinated in our kitchen, stacked on the spit and sliced the moment you order.' },
-      { media: 'falafels', n: '02', h: 'Hand-made falafel', p: 'Chickpeas, fresh herbs, spices. Shaped here, fried to order. That’s why they’re green inside.' },
-      { media: 'grill', n: '03', h: 'A real wood fire', p: 'Shish taouk, kebab, lamb: the skewers go over the embers. That smoky taste can’t be faked.' },
-      { media: 'img:feature/houmous', n: '04', h: 'Sauces you only find here', p: 'Garlic toum, tahini hummus, The Mix sauce. All made in-house, and sold in large pots to take home.' },
-    ],
-    menuH2: 'The menu',
-    menuLead: 'Sandwiches, plates, boxes, burgers, mezze: it’s all here, at click & collect prices.',
-    all: 'All', unavailable: 'Unavailable', veg: 'Vegetarian',
     prKicker: 'New',
-    prH2: 'Roast chicken is here',
-    prLead: 'Golden from the spit, crackling skin, served with rice, fries, garlic sauce and pickles. Made every day: give us a call and it’ll be waiting.',
-    prRing: 'New · Every day · Order ahead · ',
-    prTags: ['Eat in', 'Take away', 'Every day'],
-    revH2: ['Our customers', 'say it best'],
+    prH2: ['Roast chicken', 'is here'],
+    prLead: 'Golden from the spit, crackling skin, served with rice, fries, garlic sauce and pickles. Made every day: call us and it’ll be waiting.',
+    prRing: 'Every day · Order ahead · Eat in or take away · ',
+    prCall: 'Order one',
+    houseH2: ['What makes', 'the difference'],
+    houseLead: 'Four things we never let go of, and you taste them from the first bite.',
+    ribbon: ['New', 'Roast chicken', 'Every day', 'Order ahead'],
+    hoursNote: 'Hours noted in November 2026',
+    house: [
+      { media: 'tranche', h: 'Meat prepared here', p: 'The chicken is marinated in our kitchen, stacked on the spit and sliced the moment you order.' },
+      { media: 'falafels', h: 'Hand-made falafel', p: 'Chickpeas, fresh herbs, spices. Shaped here and fried to order: green inside.' },
+      { media: 'grill', h: 'A real wood fire', p: 'Shish taouk, kebab, lamb: the skewers go over the embers. That smoky taste can’t be faked.' },
+      { media: 'img:feature/houmous', h: 'House sauces', p: 'Garlic toum, tahini hummus, The Mix sauce. Also in large pots to take home.' },
+    ],
+    menuH2: ['The', 'menu'],
+    menuLead: 'A taste of each category, at click & collect prices.',
+    menuAll: (n) => `Full menu · ${n} dishes`,
+    menuCats: ['sandwichs', 'plats', 'boxes', 'burgers', 'entrees', 'desserts'],
+    prev: 'Previous dishes', next: 'Next dishes',
+    unavailable: 'Unavailable', veg: 'Vegetarian',
+    revH2: ['They say it', 'better than us'],
     revSub: (n) => `${n} reviews on Google`,
     revAll: 'Read all the reviews',
-    pause: 'Pause the scrolling reviews', play: 'Play the scrolling reviews',
-    infoH2: 'Find us on rue Saint-Hélier',
-    infoLead: 'A short walk from Rennes station. Accessible dining room, table service on real plates, or take away in 15 minutes.',
+    infoH2: ['Find us on', 'rue Saint-Hélier'],
+    infoLead: 'A short walk from Rennes station. Accessible dining room, table service on real plates, or take away.',
     addrLabel: 'Address', hoursLabel: 'Opening hours', phoneLabel: 'Phone', itinerary: 'Directions',
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     services: ['Halal', 'Eat in', 'Take away', 'Delivery', 'Meal vouchers', 'Wheelchair access'],
@@ -136,13 +152,16 @@ const T = {
     follow: 'Follow us',
     sheetH: 'How would you like to order?',
     sheet: [
-      ['cc', 'Click & collect', 'Ready in 15 min, pick up on rue Saint-Hélier. Menu prices.'],
+      ['cc', 'Click & collect', 'Pick up on rue Saint-Hélier. Menu prices.'],
       ['ue', 'Uber Eats', 'Delivered to your door.'],
       ['dr', 'Deliveroo', 'Delivered to your door.'],
     ],
     sheetPhone: 'Or by phone', close: 'Close',
+    menuPageH1: 'The menu',
+    menuPageLead: `${TOTAL} dishes in Rennes, rue Saint-Hélier. Halal. Eat in, take away, click & collect or delivered.`,
     footLegal: 'Hours and prices noted in November 2026, subject to change.',
     credits: 'Videos and some illustration photos: Pexels, Unsplash. Dish photos: The Mix.',
+    by: 'Website by',
     langSwitch: 'Lire en français',
   },
 };
@@ -161,289 +180,163 @@ const VEG = new Set(['houmous', 'baba-ghanouj', 'salade-mediterraneenne', 'hallo
 const addr = `${R.address.street}, ${R.address.postalCode} ${R.address.city}`;
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('The Mix, ' + addr)}`;
 const reviewsUrl = 'https://www.google.com/maps/place/The+Mix/@48.1071901,-1.6715869,17z/data=!4m8!3m7!1s0x480edfb4d9740001:0x4ac54449427bde7b!8m2!3d48.1071901!4d-1.6715869!9m1!1b1';
+const homeUrl = (L) => `${SITE}${L === 'fr' ? '/' : '/en/'}`;
+const menuUrl = (L) => `${SITE}${T[L].menuPath}`;
 
 const icon = {
-  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6m5 6-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.4a11 11 0 0 0 7 7l1.4-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16 16 0 0 1 3 5.5a2 2 0 0 1 1.6-2z" fill="currentColor"/></svg>',
-  pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#14213D"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#FFF6E6"/></svg>',
   star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg>',
   bag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
-  plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
   ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>',
   tt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3a4.5 4.5 0 0 0 4 4v3a7.5 7.5 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 14 15z" fill="currentColor"/></svg>',
-  close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
-  menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
   leaf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 9.5 4 16c0 1.4.3 2.6.7 3.6C6 12 11 9 15 8c-4 2-7.5 5.6-8.8 11.2 1 .5 2.3.8 3.8.8C16.5 20 20 14 20 4z" fill="currentColor"/></svg>',
-  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
-  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>',
-  spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>',
 };
 const video = (n, label, cls = '') => `<video class="vid ${cls}" data-src="/video/${n}.mp4" poster="/video/${n}.jpg" muted loop playsinline preload="none" aria-label="${esc(label)}"></video>`;
-const split = (s) => esc(s).split(' ').map((w) => `<span class="w"><span class="w__i">${w}</span></span>`).join(' ');
+// Titre en deux lignes, la seconde en accent ; chaque mot révélé à l'entrée
+const words = (s) => esc(s).split(' ').map((w) => `<span class="w"><span class="w__i">${w}</span></span>`).join(' ');
+const h2 = (id, [a, b], cls = '') => `<h2 id="${id}" class="h2 ${cls}"><span class="h2__a">${words(a)}</span> <span class="h2__b">${words(b)}</span></h2>`;
 
 const hoursRows = (t) => [1, 2, 3, 4, 5, 6, 0].map((d) => {
   const h = R.hours.find((x) => x.day === d);
-  const txt = h?.slots.length ? h.slots.map(([a, b]) => `${a.replace(':', 'h')} – ${b.replace(':', 'h')}`).join(' · ') : '—';
-  return `<tr data-day="${d}"><th scope="row">${t.days[d]}</th><td>${txt}</td></tr>`;
+  const txt = h?.slots.length ? h.slots.map(([a, b]) => `${a.replace(':', 'h')} – ${b.replace(':', 'h')}`).map((x) => `<span>${x}</span>`).join('') : '—';
+  return `<div class="hours__row" data-day="${d}"><dt>${t.days[d]}</dt><dd>${txt}</dd></div>`;
 }).join('');
 
+const vegMark = (t, big) => ` <span class="veg${big ? ' veg--big' : ''}" title="${t.veg}">${icon.leaf}<span class="sr">${t.veg}</span></span>`;
+
+// Carte de plat (aperçu de la carte sur l'accueil)
+const dish = (it, L, t) => `
+          <li class="dish">
+            <div class="dish__img">${IMG['menu/' + it.id] ? img('menu/' + it.id, name(it, L), { sizes: '(min-width: 1100px) 190px, 45vw' }) : '<img class="dish__logo" src="/logo-the-mix.svg" alt="" width="120" height="120" loading="lazy">'}</div>
+            <div class="dish__body">
+              <h4 class="dish__name">${esc(name(it, L))}${VEG.has(it.id) ? vegMark(t) : ''}</h4>
+              <div class="dish__foot">
+                <span class="dish__price${it.price == null ? ' dish__price--na' : ''}">${it.price == null ? t.unavailable : price(it.price, L)}</span>
+                ${it.price == null ? '' : `<button class="dish__add" type="button" data-order aria-label="${t.order} : ${esc(name(it, L))}">${icon.plus}</button>`}
+              </div>
+            </div>
+          </li>`;
+
+// Ligne de la carte complète
 const row = (it, L, t) => {
   const has = IMG['menu/' + it.id];
   return `
-        <li class="row" data-cat="${it.cat}"${has ? ` data-img="/img/menu/${it.id}.webp"` : ''}>
-          <div class="row__thumb">${has ? img('menu/' + it.id, name(it, L), { sizes: '96px' }) : ''}</div>
+        <li class="row">
+          <div class="row__thumb">${has ? img('menu/' + it.id, name(it, L), { sizes: '88px' }) : `<img src="/logo-the-mix.svg" alt="" width="88" height="88" loading="lazy">`}</div>
           <div class="row__main">
-            <h4 class="row__name">${esc(name(it, L))}${VEG.has(it.id) ? ` <span class="veg" title="${t.veg}">${icon.leaf}<span class="sr">${t.veg}</span></span>` : ''}</h4>
+            <h3 class="row__name">${esc(name(it, L))}${VEG.has(it.id) ? vegMark(t) : ''}</h3>
             ${descr(it, L) ? `<p class="row__desc">${esc(descr(it, L))}</p>` : ''}
           </div>
-          <span class="row__dots" aria-hidden="true"></span>
           <span class="row__price${it.price == null ? ' row__price--na' : ''}">${it.price == null ? t.unavailable : price(it.price, L)}</span>
-          ${it.price == null ? '<span class="row__add row__add--off" aria-hidden="true"></span>' : `<button class="row__add" type="button" data-order aria-label="${t.order} : ${esc(name(it, L))}">${icon.plus}</button>`}
+          ${it.price == null ? '' : `<button class="row__add" type="button" data-order aria-label="${t.order} : ${esc(name(it, L))}">${icon.plus}</button>`}
         </li>`;
 };
 
-// ---------- Page ----------
-function page(L) {
-  const t = T[L];
-  const pfx = L === 'fr' ? '' : '/en';
-  const cats = MENU.categories.filter((c) => c.items.length);
-  const url = `${SITE}${pfx}/`;
-  const person = { '@type': 'Person', '@id': `${AUTHOR.url}/#me`, name: AUTHOR.name, url: AUTHOR.url, sameAs: [AUTHOR.github] };
-  const website = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'The Mix', inLanguage: ['fr-FR', 'en'], creator: { '@id': person['@id'] }, publisher: { '@id': `${SITE}/#restaurant` } };
-  const webpage = { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: t.title, description: t.desc, inLanguage: L === 'fr' ? 'fr-FR' : 'en', isPartOf: { '@id': website['@id'] }, about: { '@id': `${SITE}/#restaurant` }, author: { '@id': person['@id'] }, primaryImageOfPage: `${SITE}${OG.src}` };
-  const ld = {
-    '@type': 'Restaurant', '@id': `${SITE}/#restaurant`, name: 'The Mix', url: `${SITE}/`,
-    image: [`${SITE}${OG.src}`, `${SITE}/img/place/facade.webp`], logo: `${SITE}/logo-the-mix.svg`,
-    description: t.desc, acceptsReservations: false, menu: `${url}#carte`,
-    servesCuisine: ['Libanaise', 'Méditerranéenne', 'Shawarma', 'Falafel'], priceRange: '€',
-    telephone: R.phone.tel, address: { '@type': 'PostalAddress', streetAddress: R.address.street, postalCode: R.address.postalCode, addressLocality: R.address.city, addressCountry: 'FR' },
-    geo: { '@type': 'GeoCoordinates', latitude: R.geo.lat, longitude: R.geo.lng },
-    sameAs: Object.values(R.social), hasMenu: `${SITE}${pfx}/#carte`,
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: R.rating.value, reviewCount: R.rating.count },
-    openingHoursSpecification: R.hours.flatMap((h) => h.slots.map(([o, c]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][h.day], opens: o, closes: c }))),
-  };
-  const marquee = (cls) => `<div class="marquee ${cls}" aria-hidden="true"><div class="marquee__track">${[0, 1].map(() => `<span class="marquee__set">${t.marquee.map((m) => `<span>${m}</span>${icon.spark}`).join('')}</span>`).join('')}</div></div>`;
+// ---------- Loader : un shawarma qui se garnit, se roule, s'emballe et reçoit le tampon du logo ----------
+const loaderSvg = `<svg class="roll" viewBox="0 0 240 240" aria-hidden="true">
+  <g class="roll__flat">
+    <circle class="roll__pita" cx="120" cy="120" r="80"/>
+    <g class="roll__spots"><ellipse cx="86" cy="92" rx="7" ry="4"/><ellipse cx="150" cy="80" rx="5" ry="3"/><ellipse cx="160" cy="146" rx="7" ry="4"/><ellipse cx="96" cy="160" rx="5" ry="3"/><ellipse cx="128" cy="178" rx="4" ry="2.5"/></g>
+    <g class="roll__fill">
+      <g transform="rotate(-8 120 106)"><rect class="f f--meat" style="--i:0" x="82" y="100" width="76" height="12" rx="6"/></g>
+      <g transform="rotate(5 120 122)"><rect class="f f--meat2" style="--i:1" x="78" y="116" width="84" height="12" rx="6"/></g>
+      <g transform="rotate(-4 120 138)"><rect class="f f--meat" style="--i:2" x="84" y="132" width="72" height="12" rx="6"/></g>
+      <g transform="rotate(-20 100 112)"><ellipse class="f f--pickle" style="--i:3" cx="100" cy="112" rx="14" ry="5"/></g>
+      <g transform="rotate(15 142 132)"><ellipse class="f f--pickle" style="--i:4" cx="142" cy="132" rx="14" ry="5"/></g>
+      <circle class="f f--toum" style="--i:5" cx="122" cy="110" r="6"/>
+      <circle class="f f--toum" style="--i:6" cx="108" cy="134" r="5"/>
+      <circle class="f f--toum" style="--i:7" cx="136" cy="118" r="4.5"/>
+    </g>
+  </g>
+  <g class="roll__wrap">
+    <g class="roll__top"><ellipse cx="120" cy="44" rx="24" ry="9" fill="#9A5420"/><ellipse cx="108" cy="41" rx="9" ry="4" fill="#C87A2E"/><ellipse cx="133" cy="40" rx="8" ry="3.5" fill="#7DA63B"/><circle cx="121" cy="38" r="4" fill="#FFF"/></g>
+    <rect class="roll__body" x="94" y="40" width="52" height="170" rx="26"/>
+    <path class="roll__lines" d="M98 78 Q120 92 142 72 M98 118 Q120 132 142 112 M98 158 Q120 172 142 152"/>
+    <path class="roll__paper" d="M86 140 L154 116 L154 204 Q154 218 140 218 L100 218 Q86 218 86 204 Z"/>
+    <path class="roll__fold" d="M86 140 L154 116"/>
+    <image class="roll__stamp" href="/logo-the-mix.svg" x="100" y="152" width="40" height="40"/>
+  </g>
+</svg>`;
 
+// ---------- En-tête de page commun ----------
+function head(L, { title, desc, url, alt, ld, extra = '' }) {
+  const t = T[L];
   return `<!doctype html>
 <html lang="${t.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(t.title)}</title>
-<meta name="description" content="${esc(t.desc)}">
-<meta name="theme-color" content="#14213D">
-<link rel="canonical" href="${SITE}${pfx}/">
-<link rel="alternate" hreflang="fr" href="${SITE}/"><link rel="alternate" hreflang="en" href="${SITE}/en/"><link rel="alternate" hreflang="x-default" href="${SITE}/">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="theme-color" content="#FFF6E6">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="fr" href="${alt.fr}"><link rel="alternate" hreflang="en" href="${alt.en}"><link rel="alternate" hreflang="x-default" href="${alt.fr}">
 <meta name="author" content="${AUTHOR.name}">
 <link rel="author" href="${AUTHOR.url}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="geo.region" content="FR-35"><meta name="geo.placename" content="Rennes"><meta name="geo.position" content="${R.geo.lat};${R.geo.lng}"><meta name="ICBM" content="${R.geo.lat}, ${R.geo.lng}">
-<meta property="og:type" content="restaurant.restaurant"><meta property="og:site_name" content="The Mix"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.desc)}">
-<meta property="og:image" content="${SITE}${OG.src}"><meta property="og:image:width" content="${OG.w}"><meta property="og:image:height" content="${OG.h}"><meta property="og:image:alt" content="${L === 'fr' ? 'La façade de The Mix, rue Saint-Hélier à Rennes' : 'The front of The Mix on rue Saint-Hélier, Rennes'}">
-<meta property="og:locale" content="${L === 'fr' ? 'fr_FR' : 'en_GB'}"><meta property="og:locale:alternate" content="${L === 'fr' ? 'en_GB' : 'fr_FR'}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(t.title)}"><meta name="twitter:description" content="${esc(t.desc)}"><meta name="twitter:image" content="${SITE}${OG.src}">
+<meta property="og:type" content="restaurant.restaurant"><meta property="og:site_name" content="The Mix"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${SITE}${OG.src}"><meta property="og:image:width" content="${OG.w}"><meta property="og:image:height" content="${OG.h}"><meta property="og:image:alt" content="${L === 'fr' ? 'Shawarma poulet de The Mix, rue Saint-Hélier à Rennes' : 'Chicken shawarma from The Mix, rue Saint-Hélier, Rennes'}">
+<meta property="og:locale" content="${t.locale}"><meta property="og:locale:alternate" content="${T[t.other].locale}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE}${OG.src}">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/logo-the-mix.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/lilita-one.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=${ver('src/styles.css')}">
-<script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('mix-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [ld, website, webpage, person] })}</script>
-</head>
-<body>
-<a class="skip" href="#main">${t.skip}</a>
+<script>document.documentElement.classList.add('js');${extra}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld })}</script>
+</head>`;
+}
 
-<div class="loader" aria-hidden="true"><img src="/logo-the-mix.svg" alt="" width="120" height="120"><p>${t.loader}</p></div>
-
-<a class="announce" href="#poulet-roti"><span class="announce__tag">${t.announce[0]}</span><span class="announce__txt">${t.announce[1]}</span><span class="announce__go">${t.announce[2]} ${icon.arrow}</span></a>
-
+function nav(L, { onHome }) {
+  const t = T[L];
+  const base = onHome ? '' : t.home;
+  return `<a class="skip" href="#main">${t.skip}</a>
+<a class="announce" href="${base}#poulet-roti"><span class="announce__tag">${t.announce[0]}</span><span class="announce__txt">${t.announce[1]}</span>${icon.arrow}</a>
 <header class="nav" data-nav>
   <div class="wrap nav__in">
-    <a class="nav__logo" href="${t.home}" aria-label="The Mix, ${L === 'fr' ? 'accueil' : 'home'}"><img src="/logo-the-mix.svg" alt="" width="54" height="54"></a>
-    <nav class="nav__links" aria-label="Sections">${t.nav.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</nav>
+    <a class="nav__logo" href="${t.home}" aria-label="The Mix, ${L === 'fr' ? 'accueil' : 'home'}"><img src="/logo-the-mix.svg" alt="" width="56" height="56"></a>
+    <nav class="nav__links" aria-label="Sections">${t.nav.map(([h, l]) => `<a href="${base}${h}">${l}</a>`).join('')}</nav>
     <div class="nav__actions">
-      <a class="lang" href="${L === 'fr' ? '/en/' : '/'}" hreflang="${t.other}" lang="${t.other}" aria-label="${t.langSwitch}">${t.otherShort}</a>
-      <a class="btn btn--ghost nav__tel" href="tel:${R.phone.tel}" aria-label="${t.call} ${R.phone.display}">${icon.phone}<span>${R.phone.display}</span></a>
-      <a class="btn btn--red" href="${R.order.clickCollect}" data-order>${t.order}</a>
+      <a class="lang" href="${onHome ? T[t.other].home : T[t.other].menuPath}" hreflang="${t.other}" lang="${t.other}" aria-label="${t.langSwitch}">${t.otherShort}</a>
+      <a class="btn btn--line nav__tel" href="tel:${R.phone.tel}" aria-label="${t.call} ${R.phone.display}">${icon.phone}<span>${R.phone.display}</span></a>
+      <a class="btn btn--red nav__order" href="${R.order.clickCollect}" data-order>${t.order}</a>
       <button class="nav__burger" type="button" aria-expanded="false" aria-controls="drawer" data-burger><span class="sr">${t.menuOpen}</span>${icon.menu}</button>
     </div>
   </div>
   <div class="drawer" id="drawer" hidden>
-    <nav aria-label="Menu">${t.nav.map(([h, l]) => `<a href="${h}" data-close>${l}</a>`).join('')}<a href="${L === 'fr' ? '/en/' : '/'}" hreflang="${t.other}" lang="${t.other}">${t.otherLabel}</a></nav>
+    <nav class="wrap" aria-label="Menu">${t.nav.map(([h, l]) => `<a href="${base}${h}" data-close>${l}</a>`).join('')}<a href="${t.menuPath}">${t.menuAll(TOTAL)}</a><a href="${onHome ? T[t.other].home : T[t.other].menuPath}" hreflang="${t.other}" lang="${t.other}">${t.otherLabel}</a></nav>
   </div>
-</header>
+</header>`;
+}
 
-<main id="main">
-
-<!-- HERO : vidéo plein écran de la broche (Pexels, à remplacer par une vidéo tournée chez The Mix) -->
-<section class="hero" aria-labelledby="hero-t">
-  <div class="hero__bg">${video('broche', L === 'fr' ? 'Broche de poulet shawarma qui tourne' : 'Chicken shawarma turning on the spit', 'hero__vid').replace('<video ', '<video data-wide="/video/broche-wide.mp4" data-wide-poster="/video/broche-wide.jpg" ')}</div>
-  <div class="wrap hero__in">
-    <p class="hero__kicker" data-hero>${t.heroKicker}</p>
-    <h1 id="hero-t" class="h1">${t.heroH1.map((l, i) => `<span class="line${i === t.heroH1.length - 1 ? ' line--accent' : ''}"><span class="line__i">${esc(l)}</span></span>`).join(' ')}</h1>
-    <div class="hero__row" data-hero>
-      <p class="hero__lead">${t.heroLead}</p>
-      <div class="hero__cta">
-        <a class="btn btn--red btn--lg magnet" href="${R.order.clickCollect}" data-order>${t.orderLong} ${icon.arrow}</a>
-        <a class="btn btn--glass btn--lg" href="#carte">${t.seeMenu}</a>
+function footer(L) {
+  const t = T[L];
+  return `<footer class="foot">
+  <div class="foot__body">
+    <div class="wrap foot__in">
+      <div class="foot__brand"><img src="/logo-the-mix.svg" alt="The Mix" width="96" height="96"><p class="foot__big">${t.heroH1.join(' ')}</p></div>
+      <div class="foot__cols">
+        <div><p class="foot__h">${t.addrLabel}</p><p>${esc(R.address.street)}<br>${R.address.postalCode} ${R.address.city}</p><p><a href="tel:${R.phone.tel}">${R.phone.display}</a></p></div>
+        <div><p class="foot__h">${t.order}</p><p><a href="${R.order.clickCollect}" target="_blank" rel="noopener">Click &amp; collect</a><br><a href="${R.order.uberEats}" target="_blank" rel="noopener">Uber Eats</a><br><a href="${R.order.deliveroo}" target="_blank" rel="noopener">Deliveroo</a><br><a href="${t.menuPath}">${t.menuAll(TOTAL)}</a></p></div>
+        <div><p class="foot__h">${t.follow}</p><p class="social"><a href="${R.social.instagram}" target="_blank" rel="noopener" aria-label="Instagram @themixrennes">${icon.ig}</a><a href="${R.social.tiktok}" target="_blank" rel="noopener" aria-label="TikTok @themix2rennes">${icon.tt}</a></p></div>
       </div>
     </div>
-    <div class="hero__foot" data-hero>
-      <a class="rating" href="${reviewsUrl}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">${icon.star.repeat(5)}</span><span>${t.rating(R.rating.value, R.rating.count)}</span></a>
-      <ul class="hero__tags">${t.heroTags.map((x) => `<li>${x}</li>`).join('')}</ul>
-    </div>
+    <div class="wrap foot__legal"><p>© The Mix, Rennes · ${t.footLegal}</p><p>${t.credits}</p><p class="foot__by">${t.by} <a href="${AUTHOR.url}" rel="author">${AUTHOR.name}</a></p></div>
   </div>
-  <div class="stamp" aria-hidden="true"><span>Shawarma<br>poulet</span><b>${price(P('shawarma-poulet'), L)}</b></div>
-  ${marquee('marquee--hero')}
-</section>
-
-<!-- INCONTOURNABLES : sélecteur interactif -->
-<section class="pick" id="incontournables" aria-labelledby="pick-t" data-theme="navy">
-  <div class="wrap">
-    <div class="pick__head">
-      <h2 id="pick-t" class="h2">${split(t.pickH2)}</h2>
-      <p class="lead">${t.pickLead}</p>
-    </div>
-    <div class="pick__tabs" role="tablist" aria-label="${t.pickH2}">
-      ${t.picks.map((p, i) => `<button class="pick__tab${i === 0 ? ' is-on' : ''}" role="tab" id="tab-${p.id}" aria-controls="panel-${p.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-pick="${i}"><span class="pick__thumb">${img(p.img, '', { sizes: '48px' })}</span>${p.label}</button>`).join('')}
-    </div>
-    <div class="pick__stage">
-      ${t.picks.map((p, i) => `
-      <div class="pick__panel${i === 0 ? ' is-on' : ''}" role="tabpanel" id="panel-${p.id}" aria-labelledby="tab-${p.id}" data-theme="${p.theme}"${i === 0 ? '' : ' hidden'}>
-        <div class="pick__visual"><div class="pick__plate">${img(p.img, p.name, { sizes: '(min-width: 900px) 40vw, 80vw', eager: i === 0 })}</div><p class="pick__price"><span>${t.from}</span><b>${price(P(p.id), L)}</b></p></div>
-        <div class="pick__copy">
-          <p class="pick__hook">${p.hook}</p>
-          <h3 class="pick__name">${esc(p.name)}${p.veg ? ` <span class="veg veg--big" title="${t.veg}">${icon.leaf}<span class="sr">${t.veg}</span></span>` : ''}</h3>
-          <p class="pick__text">${p.text}</p>
-          <ul class="pick__tags">${p.tags.map((g, k) => `<li style="--k:${k}">${g}</li>`).join('')}</ul>
-          <a class="btn btn--red btn--lg magnet" href="${R.order.clickCollect}" data-order>${p.btn} ${icon.arrow}</a>
-        </div>
-      </div>`).join('')}
-    </div>
-  </div>
-</section>
-
-<!-- LA MAISON : défilement horizontal épinglé (vertical sur mobile) -->
-<section class="house" id="maison" aria-labelledby="house-t">
-  <div class="house__pin">
-    <div class="house__head wrap"><h2 id="house-t" class="h2">${split(t.houseH2)}</h2><div class="house__bar" aria-hidden="true"><span></span></div></div>
-    <ol class="house__track">
-      ${t.house.map((h) => `
-      <li class="house__card">
-        <div class="house__media">${h.media.startsWith('img:') ? img(h.media.slice(4), h.h, { sizes: '(min-width: 900px) 34vw, 90vw' }) : video(h.media, h.h)}</div>
-        <div class="house__text"><span class="house__n">${h.n}</span><h3>${h.h}</h3><p>${h.p}</p></div>
-      </li>`).join('')}
-    </ol>
-  </div>
-</section>
-
-<!-- CARTE : liste vivante, aperçu photo qui suit le curseur sur ordinateur -->
-<section class="carte" id="carte" aria-labelledby="ca-t">
-  <div class="wrap">
-    <div class="carte__head">
-      <h2 id="ca-t" class="h2">${split(t.menuH2)}</h2>
-      <p class="lead">${t.menuLead}</p>
-    </div>
-    <div class="filters" role="toolbar" aria-label="${t.menuH2}" data-filters hidden>
-      <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">${t.all}</button>
-      ${cats.filter((c) => !['formules', 'sauces'].includes(c.id)).map((c) => `<button type="button" class="chip" data-filter="${c.id}" aria-pressed="false">${catName(c, L)} <span class="chip__n">${c.items.length}</span></button>`).join('')}
-    </div>
-    <div class="menu" data-menu>
-      ${cats.map((c) => `
-      <div class="cat" data-cat-block="${c.id}">
-        <h3 class="cat__h">${catName(c, L)}</h3>
-        <ul class="rows">${c.items.map((it) => row({ ...it, cat: c.id }, L, t)).join('')}
-        </ul>
-      </div>`).join('')}
-    </div>
-  </div>
-  <div class="peek" aria-hidden="true"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="320" height="320"></div>
-</section>
-
-<!-- NOUVEAU : POULET RÔTI (visuel tiré de l'affiche du restaurant) -->
-<section class="roti" id="poulet-roti" aria-labelledby="pr-t">
-  <div class="wrap roti__in">
-    <div class="roti__visual">
-      <div class="roti__img">${img('feature/poulet-roti', L === 'fr' ? 'Poulet rôti doré, riz et frites' : 'Golden roast chicken with rice and fries', { sizes: '(min-width: 900px) 40vw, 85vw' })}</div>
-      <svg class="roti__ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring-${L}" d="M100 100 m-84 0 a84 84 0 1 1 168 0 a84 84 0 1 1 -168 0"/></defs><text><textPath href="#ring-${L}">${esc(t.prRing.repeat(2))}</textPath></text></svg>
-    </div>
-    <div class="roti__text">
-      <p class="badge">${t.prKicker}</p>
-      <h2 id="pr-t" class="h2">${split(t.prH2)}</h2>
-      <p class="lead">${t.prLead}</p>
-      <ul class="roti__tags">${t.prTags.map((x) => `<li>${x}</li>`).join('')}</ul>
-      <a class="btn btn--yellow btn--lg magnet" href="tel:${R.phone.tel}">${icon.phone} ${R.phone.display}</a>
-    </div>
-  </div>
-</section>
-
-<!-- AVIS -->
-<section class="reviews" aria-labelledby="rv-t">
-  <div class="wrap reviews__head">
-    <h2 id="rv-t" class="h2"><span>${t.revH2[0]}</span> <span class="muted">${t.revH2[1]}</span></h2>
-    <p class="score"><span class="score__n" data-count="${R.rating.value}" data-dec="${L === 'fr' ? ',' : '.'}">${String(R.rating.value).replace('.', L === 'fr' ? ',' : '.')}</span><span class="score__of">/5</span><span class="stars" aria-hidden="true">${icon.star.repeat(5)}</span><span class="score__sub">${t.revSub(R.rating.count)}</span></p>
-  </div>
-  <div class="belt" data-belt>
-    <ul class="belt__track">
-      ${[0, 1].map((k) => R.reviews.map((r) => `<li class="quote"${k ? ' aria-hidden="true"' : ''}><span class="stars" aria-hidden="true">${icon.star.repeat(5)}</span><blockquote lang="${L === 'en' ? 'en' : r.lang}">« ${esc(r[L])} »</blockquote><p class="quote__src">${r.source} · ${r.date.slice(0, 4)}</p></li>`).join('')).join('')}
-    </ul>
-  </div>
-  <div class="wrap reviews__foot">
-    <button class="belt__toggle" type="button" data-belt-toggle aria-pressed="false" data-pause="${esc(t.pause)}" data-play="${esc(t.play)}"><span class="i-pause">${icon.pause}</span><span class="i-play">${icon.play}</span><span class="sr">${t.pause}</span></button>
-    <a class="link" href="${reviewsUrl}" target="_blank" rel="noopener">${t.revAll} ${icon.arrow}</a>
-  </div>
-</section>
-
-<!-- INFOS -->
-<section class="infos" id="infos" aria-labelledby="in-t">
-  <div class="wrap infos__in">
-    <div class="infos__text">
-      <h2 id="in-t" class="h2">${split(t.infoH2)}</h2>
-      <p class="lead">${t.infoLead}</p>
-      <p class="open" data-open hidden></p>
-      <dl class="facts">
-        <div><dt>${t.addrLabel}</dt><dd>${esc(R.address.street)}<br>${R.address.postalCode} ${R.address.city}<br><a class="link" href="${mapsUrl}" target="_blank" rel="noopener">${icon.pin} ${t.itinerary}</a></dd></div>
-        <div><dt>${t.phoneLabel}</dt><dd><a class="link link--big" href="tel:${R.phone.tel}">${R.phone.display}</a></dd></div>
-      </dl>
-      <table class="hours"><caption>${t.hoursLabel}</caption><tbody>${hoursRows(t)}</tbody></table>
-      <ul class="services">${t.services.map((s) => `<li>${s}</li>`).join('')}</ul>
-    </div>
-    <div class="infos__media">
-      <div class="infos__facade">${img('place/facade', L === 'fr' ? 'La façade bleue de The Mix, rue Saint-Hélier' : 'The blue front of The Mix on rue Saint-Hélier', { sizes: '(min-width: 900px) 42vw, 90vw' })}</div>
-      <div class="infos__salle">${img('place/salle', L === 'fr' ? 'La salle du restaurant' : 'The dining room', { sizes: '(min-width: 900px) 42vw, 90vw' })}</div>
-    </div>
-  </div>
-</section>
-
-<!-- DERNIER APPEL -->
-<section class="end" aria-labelledby="end-t">
-  ${marquee('marquee--end')}
-  <div class="wrap end__in">
-    <h2 id="end-t" class="end__h"><span>${t.endH2[0]}</span> <span class="end__accent">${t.endH2[1]}</span></h2>
-    <div class="end__cta">
-      <a class="btn btn--yellow btn--lg magnet" href="${R.order.clickCollect}" data-order>${t.orderLong} ${icon.arrow}</a>
-      <a class="btn btn--glass btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${R.phone.display}</a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap foot__in">
-    <div class="foot__brand"><img src="/logo-the-mix.svg" alt="The Mix" width="80" height="80"><p class="foot__big">${t.heroH1.join(' ')}</p></div>
-    <div class="foot__cols">
-      <div><p class="foot__h">${t.addrLabel}</p><p>${esc(R.address.street)}<br>${R.address.postalCode} ${R.address.city}</p><p><a href="tel:${R.phone.tel}">${R.phone.display}</a></p></div>
-      <div><p class="foot__h">${t.order}</p><p><a href="${R.order.clickCollect}" target="_blank" rel="noopener">Click &amp; collect</a><br><a href="${R.order.uberEats}" target="_blank" rel="noopener">Uber Eats</a><br><a href="${R.order.deliveroo}" target="_blank" rel="noopener">Deliveroo</a></p></div>
-      <div><p class="foot__h">${t.follow}</p><p class="social"><a href="${R.social.instagram}" target="_blank" rel="noopener" aria-label="Instagram @themixrennes">${icon.ig}</a><a href="${R.social.tiktok}" target="_blank" rel="noopener" aria-label="TikTok @themix2rennes">${icon.tt}</a></p><p><a href="${L === 'fr' ? '/en/' : '/'}" hreflang="${t.other}" lang="${t.other}">${t.otherLabel}</a></p></div>
-    </div>
-  </div>
-  <div class="wrap foot__legal"><p>© The Mix, Rennes · ${t.footLegal}</p><p>${t.credits}</p><p class="foot__by">${L === 'fr' ? 'Site réalisé par' : 'Website by'} <a href="${AUTHOR.url}" rel="author">${AUTHOR.name}</a></p></div>
 </footer>
 
 <div class="bar" data-bar>
-  <a class="btn btn--ghost" href="tel:${R.phone.tel}">${icon.phone} ${t.call}</a>
+  <a class="btn btn--line" href="tel:${R.phone.tel}">${icon.phone} ${t.call}</a>
   <a class="btn btn--red" href="${R.order.clickCollect}" data-order>${t.order} ${icon.arrow}</a>
 </div>
 
@@ -467,24 +360,291 @@ function page(L) {
 </html>`;
 }
 
+// ---------- Données structurées ----------
+const person = { '@type': 'Person', '@id': `${AUTHOR.url}/#me`, name: AUTHOR.name, url: AUTHOR.url, sameAs: [AUTHOR.github] };
+const website = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'The Mix', inLanguage: ['fr-FR', 'en'], creator: { '@id': person['@id'] }, publisher: { '@id': `${SITE}/#restaurant` } };
+const restaurant = (L) => ({
+  '@type': 'Restaurant', '@id': `${SITE}/#restaurant`, name: 'The Mix', url: `${SITE}/`,
+  image: [`${SITE}${OG.src}`, `${SITE}/img/place/facade.webp`], logo: `${SITE}/logo-the-mix.svg`,
+  description: T[L].desc, acceptsReservations: false, menu: menuUrl(L), hasMenu: { '@id': `${menuUrl(L)}#menu` },
+  servesCuisine: ['Libanaise', 'Méditerranéenne', 'Shawarma', 'Falafel'], priceRange: '€',
+  telephone: R.phone.tel, address: { '@type': 'PostalAddress', streetAddress: R.address.street, postalCode: R.address.postalCode, addressLocality: R.address.city, addressCountry: 'FR' },
+  geo: { '@type': 'GeoCoordinates', latitude: R.geo.lat, longitude: R.geo.lng },
+  sameAs: Object.values(R.social),
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: R.rating.value, reviewCount: R.rating.count },
+  openingHoursSpecification: R.hours.flatMap((h) => h.slots.map(([o, c]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][h.day], opens: o, closes: c }))),
+});
+const webpage = (L, url, title, desc, extra = {}) => ({ '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description: desc, inLanguage: L === 'fr' ? 'fr-FR' : 'en', isPartOf: { '@id': website['@id'] }, about: { '@id': `${SITE}/#restaurant` }, author: { '@id': person['@id'] }, primaryImageOfPage: `${SITE}${OG.src}`, ...extra });
+const menuLd = (L) => ({
+  '@type': 'Menu', '@id': `${menuUrl(L)}#menu`, name: T[L].menuPageH1, url: menuUrl(L), inLanguage: L === 'fr' ? 'fr-FR' : 'en',
+  hasMenuSection: MENU.categories.filter((c) => c.items.length).map((c) => ({
+    '@type': 'MenuSection', name: catName(c, L),
+    hasMenuItem: c.items.map((it) => ({ '@type': 'MenuItem', name: name(it, L), ...(descr(it, L) ? { description: descr(it, L) } : {}), ...(IMG['menu/' + it.id] ? { image: `${SITE}/img/menu/${it.id}.webp` } : {}), ...(it.price != null ? { offers: { '@type': 'Offer', price: it.price.toFixed(2), priceCurrency: 'EUR' } } : {}), ...(VEG.has(it.id) ? { suitableForDiet: 'https://schema.org/VegetarianDiet' } : {}) })),
+  })),
+});
+
+// ---------- Accueil ----------
+function home(L) {
+  const t = T[L];
+  const url = homeUrl(L);
+  const cats = t.menuCats.map((id) => MENU.categories.find((c) => c.id === id)).filter(Boolean);
+  return `${head(L, {
+    title: t.title, desc: t.desc, url, alt: { fr: homeUrl('fr'), en: homeUrl('en') },
+    ld: [restaurant(L), website, webpage(L, url, t.title, t.desc), person],
+    extra: "try{if(!sessionStorage.getItem('mix-roll')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}",
+  })}
+<body class="is-home">
+<div class="loader" aria-hidden="true">
+  <div class="loader__in">${loaderSvg}<p class="loader__txt">${t.loader}<span class="dots"><i>.</i><i>.</i><i>.</i></span></p></div>
+</div>
+${nav(L, { onHome: true })}
+
+<main id="main">
+
+<!-- HERO : le badge du logo, avec la broche à l'intérieur -->
+<section class="hero" aria-labelledby="hero-t">
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <ul class="chips" data-hero>${t.heroChips.map((c, i) => `<li${i === 0 ? ' class="chip--green"' : ''}>${c}</li>`).join('')}</ul>
+      <h1 id="hero-t" class="h1">${t.heroH1.map((l, i) => `<span class="line${i === t.heroH1.length - 1 ? ' line--accent' : ''}"><span class="line__i">${esc(l)}</span></span>`).join(' ')}</h1>
+      <p class="hero__lead" data-hero>${t.heroLead}</p>
+      <div class="hero__cta" data-hero>
+        <a class="btn btn--red btn--lg" href="${R.order.clickCollect}" data-order>${t.orderLong} ${icon.arrow}</a>
+        <a class="btn btn--line btn--lg" href="#carte">${t.seeMenu}</a>
+      </div>
+      <a class="rating" href="${reviewsUrl}" target="_blank" rel="noopener" data-hero><span class="stars" aria-hidden="true">${icon.star.repeat(5)}</span><span>${t.rating(R.rating.value, R.rating.count)}</span></a>
+    </div>
+    <div class="hero__visual">
+      <div class="badge-big" data-badge>
+        <div class="badge-big__media">${video('broche', L === 'fr' ? 'Broche de poulet shawarma qui tourne' : 'Chicken shawarma turning on the spit')}</div>
+        <svg class="badge-big__arc" viewBox="0 0 200 200" aria-hidden="true"><path d="M0 74 Q 60 36 200 58 L200 0 L0 0Z"/></svg>
+        <svg class="badge-big__wave" viewBox="0 0 200 200" aria-hidden="true"><path d="M0 160 Q 70 136 120 156 Q 165 172 200 150 L200 200 L0 200Z"/></svg>
+      </div>
+      ${t.stickers.map(([label, id], i) => `<a class="sticker sticker--${i ? 'green' : 'red'}" href="#signatures"><span>${label}</span><b>${price(P(id), L)}</b></a>`).join('')}
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURES -->
+<section class="sigs" id="signatures" aria-labelledby="sig-t">
+  <div class="sigs__body">
+    <div class="wrap">
+      <div class="head">
+        ${h2('sig-t', t.sigH2)}
+        <p class="lead">${t.sigLead}</p>
+      </div>
+      <ul class="sigs__grid">
+        ${t.sigs.map((s) => `
+        <li class="sig sig--${s.tone}">
+          <div class="sig__plate">${IMG['menu/' + s.id] ? img('menu/' + s.id, s.name, { sizes: '(min-width: 1100px) 240px, (min-width: 640px) 34vw, 64vw' }) : `<!-- Photo du ${esc(s.name)} à fournir par le restaurant --><span class="sig__soon"><img src="/logo-the-mix.svg" alt="" width="120" height="120" loading="lazy"><b>${L === 'fr' ? 'Photo à venir' : 'Photo coming soon'}</b></span>`}</div>
+          <p class="sig__price">${price(P(s.id), L)}</p>
+          <div class="sig__body">
+            <p class="sig__hook">${s.hook}</p>
+            <h3 class="sig__name">${esc(s.name)}${s.veg ? vegMark(t, true) : ''}</h3>
+            <p class="sig__text">${s.text}</p>
+            <a class="btn btn--red sig__btn" href="${R.order.clickCollect}" data-order>${t.order} ${icon.arrow}</a>
+          </div>
+        </li>`).join('')}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Ruban de transition vers le poulet rôti -->
+<div class="ribbon-wrap" aria-hidden="true"><div class="ribbon"><div class="ribbon__track">${[0, 1].map(() => `<span class="ribbon__set">${t.ribbon.concat(t.ribbon).map((r) => `<span>${r}</span><i>✦</i>`).join('')}</span>`).join('')}</div></div></div>
+
+<!-- NOUVEAU : POULET RÔTI (visuel tiré de l'affiche du restaurant) -->
+<section class="roti" id="poulet-roti" aria-labelledby="pr-t">
+  <div class="roti__body">
+    <div class="wrap roti__in">
+      <div class="roti__visual">
+        <div class="roti__img">${img('feature/poulet-roti', L === 'fr' ? 'Poulet rôti doré, riz et frites' : 'Golden roast chicken with rice and fries', { sizes: '(min-width: 900px) 36vw, 80vw' })}</div>
+        <svg class="roti__ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring-${L}" d="M100 100 m-86 0 a86 86 0 1 1 172 0 a86 86 0 1 1 -172 0"/></defs><text><textPath href="#ring-${L}">${esc(t.prRing.repeat(2))}</textPath></text></svg>
+      </div>
+      <div class="roti__text">
+        <p class="tag">${t.prKicker}</p>
+        ${h2('pr-t', t.prH2)}
+        <p class="lead">${t.prLead}</p>
+        <a class="btn btn--navy btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${t.prCall} · ${R.phone.display}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LA CARTE : une catégorie à la fois, tous ses plats visibles (la page ne s'allonge pas) -->
+<section class="carte" id="carte" aria-labelledby="ca-t">
+  <div class="carte__body">
+    <div class="wrap">
+      <div class="head">
+        ${h2('ca-t', t.menuH2)}
+        <p class="lead">${t.menuLead}</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="${t.menuH2.join(' ')}" data-tabs>
+        ${cats.map((c, i) => `<button class="tab${i === 0 ? ' is-on' : ''}" role="tab" id="tab-${c.id}" aria-controls="panel-${c.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${catName(c, L)} <span class="tab__n">${c.items.length}</span></button>`).join('')}
+      </div>
+      ${cats.map((c, i) => `
+      <div class="panel" role="tabpanel" id="panel-${c.id}" aria-labelledby="tab-${c.id}"${i === 0 ? '' : ' hidden'}>
+        <ul class="dgrid">${c.items.map((it) => dish({ ...it, cat: c.id }, L, t)).join('')}
+        </ul>
+      </div>`).join('')}
+      <div class="carte__foot">
+        <a class="btn btn--yellow btn--lg" href="${t.menuPath}">${t.menuAll(TOTAL)} ${icon.arrow}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CE QUI FAIT LA DIFFÉRENCE : quatre badges ronds, comme le logo, la vidéo à l'intérieur -->
+<section class="diff" id="maison" aria-labelledby="house-t">
+  <div class="wrap">
+    <div class="head">
+      ${h2('house-t', t.houseH2)}
+      <p class="lead">${t.houseLead}</p>
+    </div>
+    <ol class="diff__grid">
+      ${t.house.map((h, i) => `
+      <li class="diff__item">
+        <div class="diff__badge">
+          <div class="diff__media">${h.media.startsWith('img:') ? img(h.media.slice(4), '', { sizes: '(min-width: 1100px) 260px, 40vw' }) : video(h.media, h.h)}</div>
+          <span class="diff__n" aria-hidden="true">0${i + 1}</span>
+        </div>
+        <h3 class="diff__h">${h.h}</h3>
+        <p class="diff__p">${h.p}</p>
+      </li>`).join('')}
+    </ol>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="reviews" aria-labelledby="rv-t">
+  <div class="wrap">
+    <div class="head reviews__head">
+      ${h2('rv-t', t.revH2)}
+      <p class="score"><span class="score__n" data-count="${R.rating.value}" data-dec="${L === 'fr' ? ',' : '.'}">${String(R.rating.value).replace('.', L === 'fr' ? ',' : '.')}</span><span class="score__of">/5</span><span class="stars" aria-hidden="true">${icon.star.repeat(5)}</span><a class="score__sub" href="${reviewsUrl}" target="_blank" rel="noopener">${t.revSub(R.rating.count)} ${icon.arrow}</a></p>
+    </div>
+    <ul class="quotes">
+      ${R.reviews.slice(0, 3).map((r, i) => `<li class="quote quote--${i}"><span class="stars" aria-hidden="true">${icon.star.repeat(5)}</span><blockquote lang="${L === 'en' ? 'en' : r.lang}"><p>« ${esc(r[L])} »</p></blockquote><p class="quote__src">${r.source} · ${r.date.slice(0, 4)}</p></li>`).join('')}
+    </ul>
+  </div>
+</section>
+
+<!-- INFOS -->
+<section class="infos" id="infos" aria-labelledby="in-t">
+  <div class="infos__body">
+    <div class="wrap infos__in">
+      <div class="infos__head">
+        ${h2('in-t', t.infoH2)}
+        <p class="lead">${t.infoLead}</p>
+        <p class="open" data-open hidden></p>
+        <div class="infos__facade">${img('place/facade', L === 'fr' ? 'La façade bleue de The Mix, rue Saint-Hélier' : 'The blue front of The Mix on rue Saint-Hélier', { sizes: '(min-width: 900px) 40vw, 90vw' })}</div>
+      </div>
+      <div class="infos__cards">
+        <div class="icard">
+          <p class="icard__h">${t.addrLabel}</p>
+          <p class="icard__big">${esc(R.address.street)}<br>${R.address.postalCode} ${R.address.city}</p>
+          <a class="btn btn--yellow" href="${mapsUrl}" target="_blank" rel="noopener">${icon.pin} ${t.itinerary}</a>
+        </div>
+        <div class="icard">
+          <p class="icard__h">${t.phoneLabel}</p>
+          <p class="icard__big"><a href="tel:${R.phone.tel}">${R.phone.display}</a></p>
+          <a class="btn btn--line" href="tel:${R.phone.tel}">${icon.phone} ${t.call}</a>
+        </div>
+        <div class="icard icard--wide">
+          <p class="icard__h">${t.hoursLabel}</p>
+          <dl class="hours">${hoursRows(t)}</dl>
+          <p class="icard__note">${t.hoursNote}</p>
+        </div>
+        <ul class="services">${t.services.map((x) => `<li>${x}</li>`).join('')}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DERNIER APPEL -->
+<section class="end" aria-labelledby="end-t">
+  <div class="wrap end__in">
+    <img class="end__logo" src="/logo-the-mix.svg" alt="" width="120" height="120" loading="lazy">
+    <h2 id="end-t" class="end__h"><span>${t.endH2[0]}</span> <span class="end__accent">${t.endH2[1]}</span></h2>
+    <div class="end__cta">
+      <a class="btn btn--red btn--lg" href="${R.order.clickCollect}" data-order>${t.orderLong} ${icon.arrow}</a>
+      <a class="btn btn--line btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${R.phone.display}</a>
+    </div>
+  </div>
+</section>
+
+</main>
+${footer(L)}`;
+}
+
+// ---------- Carte complète ----------
+function menuPage(L) {
+  const t = T[L];
+  const url = menuUrl(L);
+  const cats = MENU.categories.filter((c) => c.items.length);
+  const crumbs = { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'The Mix', item: homeUrl(L) }, { '@type': 'ListItem', position: 2, name: t.menuPageH1, item: url }] };
+  return `${head(L, {
+    title: t.menuTitle, desc: t.menuDesc, url, alt: { fr: menuUrl('fr'), en: menuUrl('en') },
+    ld: [restaurant(L), website, webpage(L, url, t.menuTitle, t.menuDesc, { mainEntity: { '@id': `${url}#menu` }, breadcrumb: crumbs }), menuLd(L), person],
+  })}
+<body class="is-menu">
+${nav(L, { onHome: false })}
+
+<main id="main">
+<section class="mhero" aria-labelledby="mh-t">
+  <div class="wrap">
+    <a class="back" href="${t.home}">${icon.left} ${t.back}</a>
+    <h1 id="mh-t" class="h1 h1--menu"><span class="line"><span class="line__i">${t.menuPageH1}</span></span></h1>
+    <p class="lead">${t.menuPageLead}</p>
+    <div class="hero__cta">
+      <a class="btn btn--red btn--lg" href="${R.order.clickCollect}" data-order>${t.orderLong} ${icon.arrow}</a>
+      <a class="btn btn--line btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${R.phone.display}</a>
+    </div>
+  </div>
+</section>
+
+<nav class="jump" aria-label="${t.menuPageH1}">
+  <div class="wrap jump__in">${cats.map((c) => `<a class="tab" href="#${c.id}">${catName(c, L)} <span class="tab__n">${c.items.length}</span></a>`).join('')}</div>
+</nav>
+
+<div class="mlist">
+  <div class="mlist__body">
+    <div class="wrap mlist__in">
+      ${cats.map((c) => `
+      <section class="mcat" id="${c.id}" aria-labelledby="h-${c.id}">
+        <h2 class="mcat__h" id="h-${c.id}">${catName(c, L)}</h2>
+        <ul class="rows">${c.items.map((it) => row({ ...it, cat: c.id }, L, t)).join('')}
+        </ul>
+      </section>`).join('')}
+    </div>
+  </div>
+</div>
+</main>
+${footer(L)}`;
+}
+
 // ---------- Écriture ----------
 rmSync('dist', { recursive: true, force: true });
-mkdirSync('dist/en', { recursive: true });
+for (const p of ['dist/en/menu', 'dist/carte']) mkdirSync(p, { recursive: true });
 cpSync('public', 'dist', { recursive: true });
 cpSync('src/styles.css', 'dist/styles.css');
 cpSync('src/main.js', 'dist/main.js');
-writeFileSync('dist/index.html', page('fr'));
-writeFileSync('dist/en/index.html', page('en'));
+writeFileSync('dist/index.html', home('fr'));
+writeFileSync('dist/en/index.html', home('en'));
+writeFileSync('dist/carte/index.html', menuPage('fr'));
+writeFileSync('dist/en/menu/index.html', menuPage('en'));
 writeFileSync('dist/robots.txt', `User-agent: *
 Allow: /
 Sitemap: ${SITE}/sitemap.xml
 `);
+const today = new Date().toISOString().slice(0, 10);
+const pair = (fr, en) => [fr, en].map((loc) => `<url><loc>${loc}</loc><lastmod>${today}</lastmod><xhtml:link rel="alternate" hreflang="fr" href="${fr}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${fr}"/></url>`).join('\n');
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['/', '/en/'].map((p) => `<url><loc>${SITE}${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><xhtml:link rel="alternate" hreflang="fr" href="${SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="${SITE}/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/></url>`).join('\n')}
+${pair(homeUrl('fr'), homeUrl('en'))}
+${pair(menuUrl('fr'), menuUrl('en'))}
 </urlset>
 `);
 writeFileSync('dist/.nojekyll', '');
-writeFileSync('dist/site.webmanifest', JSON.stringify({ name: 'The Mix Rennes', short_name: 'The Mix', start_url: '/', display: 'browser', background_color: '#FFF6E6', theme_color: '#14213D', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
-writeFileSync('dist/404.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable · The Mix</title><meta name="robots" content="noindex"><link rel="icon" href="/logo-the-mix.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head><body style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;background:#FFF6E6;color:#14213D"><main><img src="/logo-the-mix.svg" alt="The Mix" width="120" height="120"><h1 style="margin:16px 0 8px">Page introuvable</h1><p>Cette page n’existe pas. <a href="/">Retour à l’accueil</a> · <a href="/en/">English</a></p></main></body></html>`);
-console.log('dist/ prêt : version 2 (FR + EN)');
+writeFileSync('dist/site.webmanifest', JSON.stringify({ name: 'The Mix Rennes', short_name: 'The Mix', start_url: '/', display: 'browser', background_color: '#FFF6E6', theme_color: '#FFF6E6', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
+writeFileSync('dist/404.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable · The Mix</title><meta name="robots" content="noindex"><link rel="icon" href="/logo-the-mix.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head><body class="nf"><main><img src="/logo-the-mix.svg" alt="The Mix" width="120" height="120"><h1 class="h2">Page introuvable</h1><p>Cette page n’existe pas. <a href="/">Retour à l’accueil</a> · <a href="/carte/">La carte</a> · <a href="/en/">English</a></p></main></body></html>`);
+console.log('dist/ prêt : version 3 (accueil + carte, FR + EN)');
