@@ -1,0 +1,303 @@
+{
+  "_source": "research/client/traiteur/ (menu fêtes & événements, poster A3, visuels). Prix « XX € » dans les documents : affichés « sur devis » en attendant les vrais prix.",
+  "fr": {
+    "path": "/traiteur/",
+    "nav": "Traiteur",
+    "title": "Traiteur libanais et oriental à Rennes · Plateaux pour fêtes et événements · The Mix",
+    "desc": "The Mix, traiteur à Rennes pour anniversaires, mariages, baptêmes, repas d’entreprise : plateaux de poulet rôti, plateau oriental, plateau de viandes, mezzés et shawarma station. Sur commande 48 h à l’avance, retrait ou livraison. Menu traiteur en PDF.",
+    "kicker": "Traiteur & événements",
+    "h1": [
+      "Vos fêtes,",
+      "nos plateaux."
+    ],
+    "lead": "Des plateaux généreux de poulet rôti, de viandes et de mezzés, servis chauds et prêts à partager. Pour 6 comme pour 100 invités.",
+    "events": [
+      "Anniversaires",
+      "Mariages",
+      "Baptêmes",
+      "Réunions de famille",
+      "Repas d’entreprise",
+      "Séminaires",
+      "Fêtes privées",
+      "Associations"
+    ],
+    "facts": [
+      [
+        "48 h",
+        "à l’avance"
+      ],
+      [
+        "Retrait",
+        "ou livraison"
+      ],
+      [
+        "Devis",
+        "personnalisé"
+      ]
+    ],
+    "cta": "Demander un devis",
+    "platesH": [
+      "Nos plateaux",
+      "à partager"
+    ],
+    "platesLead": "Le cœur de votre fête : de grands plateaux à poser au milieu de la table.",
+    "plates": [
+      {
+        "img": "traiteur/royal",
+        "name": "Plateau Mix Royal",
+        "size": "8 à 10 pers.",
+        "text": "Poulets rôtis dorés, riz jaune aux amandes grillées, poivrons croquants, citron et tomate. Servi avec 2 sauces maison."
+      },
+      {
+        "img": "traiteur/oriental",
+        "name": "Plateau Oriental",
+        "size": "10 à 12 pers.",
+        "text": "Riz parfumé nappé de viande hachée épicée, morceaux de poulet et noix de cajou. Le plat qui impressionne toute la table."
+      },
+      {
+        "img": "traiteur/viandes",
+        "name": "Grand plateau de viandes",
+        "size": "sur demande",
+        "text": "Viandes fondantes sur riz blanc et boulgour, viande hachée, noix de cajou et amandes."
+      }
+    ],
+    "packsH": [
+      "Formules",
+      "fête"
+    ],
+    "packsLead": "Pour chaque occasion, une formule.",
+    "packs": [
+      {
+        "name": "Box Anniversaire",
+        "size": "dès 1 pers.",
+        "text": "Par personne : un quart de poulet rôti ou un wrap shawarma, frites ou riz, une boisson et une petite douceur."
+      },
+      {
+        "name": "Pack Enfants",
+        "size": "goûters & fêtes",
+        "text": "Mini wraps au poulet, tenders, frites, jus et petite surprise."
+      },
+      {
+        "name": "Poulet Rôti Party Pack",
+        "size": "5 ou 10 poulets",
+        "text": "Poulets entiers, 3 accompagnements au choix et 3 sauces. Idéal pour les fêtes à la maison et les repas d’équipe."
+      },
+      {
+        "name": "Shawarma Station",
+        "size": "30 invités et plus",
+        "text": "Notre broche de shawarma s’invite à votre événement : chacun compose son wrap avec ses garnitures et ses sauces."
+      },
+      {
+        "name": "Plateau Mezzé",
+        "size": "6 à 12 pers.",
+        "text": "Houmous, baba ghanouj, falafels, feuilles de vigne, taboulé et mini pitas : l’entrée parfaite avant le plateau."
+      }
+    ],
+    "plusH": [
+      "Les petits",
+      "plus"
+    ],
+    "plus": [
+      [
+        "Bar à sauces",
+        "Ail crémeuse, Fire Mix bien piquante, tahini, yaourt-menthe, sweet chili."
+      ],
+      [
+        "Niveau d’épices",
+        "Doux, moyen ou hot spice, au choix pour vos poulets rôtis."
+      ],
+      [
+        "Marinades",
+        "Mix Classic, citron & herbes, ou paprika fumé."
+      ],
+      [
+        "À boire & à croquer",
+        "Limonade menthe en carafe, bissap glacé, plateau de baklavas."
+      ]
+    ],
+    "howH": [
+      "Comment",
+      "commander"
+    ],
+    "how": [
+      [
+        "Choisissez",
+        "votre plateau ou votre formule."
+      ],
+      [
+        "Appelez-nous",
+        "48 h avant votre fête."
+      ],
+      [
+        "Régalez-vous",
+        "à emporter ou livré chez vous."
+      ]
+    ],
+    "quote": "Prix sur devis",
+    "endH": [
+      "Une fête en vue ?",
+      "Parlons-en."
+    ],
+    "endLead": "Dites-nous la date, le nombre d’invités et vos envies : on vous propose un devis.",
+    "teaserH": [
+      "Traiteur",
+      "& événements"
+    ],
+    "teaserLead": "Anniversaires, mariages, repas d’entreprise : nos plateaux de poulet rôti, de viandes et de mezzés régalent toute la tablée.",
+    "teaserBtn": "Découvrir l’offre traiteur",
+    "eventsH": "Pour tous vos événements",
+    "pdf": "/traiteur/the-mix-menu-traiteur-rennes.pdf",
+    "pdfBtn": "Télécharger le menu traiteur (PDF)",
+    "quoteNote": "Tous nos plateaux et formules sont sur devis, selon le nombre d’invités. Appelez-nous, on vous répond vite."
+  },
+  "en": {
+    "path": "/en/catering/",
+    "nav": "Catering",
+    "title": "Lebanese & Middle Eastern catering in Rennes · Party platters · The Mix",
+    "desc": "The Mix catering in Rennes for birthdays, weddings, christenings and company lunches: roast chicken, oriental and meat platters, mezze and a shawarma station. Order 48 h ahead, pick up or delivery. Catering menu as a PDF.",
+    "kicker": "Catering & events",
+    "h1": [
+      "Your party,",
+      "our platters."
+    ],
+    "lead": "Generous platters of roast chicken, meats and mezze, served hot and ready to share. For 6 or 100 guests.",
+    "events": [
+      "Birthdays",
+      "Weddings",
+      "Christenings",
+      "Family gatherings",
+      "Company lunches",
+      "Seminars",
+      "Private parties",
+      "Associations"
+    ],
+    "facts": [
+      [
+        "48 h",
+        "ahead"
+      ],
+      [
+        "Pick up",
+        "or delivery"
+      ],
+      [
+        "Custom",
+        "quote"
+      ]
+    ],
+    "cta": "Ask for a quote",
+    "platesH": [
+      "Platters",
+      "to share"
+    ],
+    "platesLead": "The heart of your party: big platters for the middle of the table.",
+    "plates": [
+      {
+        "img": "traiteur/royal",
+        "name": "Mix Royal platter",
+        "size": "8 to 10 people",
+        "text": "Golden roast chickens, yellow rice with toasted almonds, crunchy peppers, lemon and tomato. Served with 2 house sauces."
+      },
+      {
+        "img": "traiteur/oriental",
+        "name": "Oriental platter",
+        "size": "10 to 12 people",
+        "text": "Fragrant rice topped with spiced minced meat, chicken pieces and cashews. The dish that wows the whole table."
+      },
+      {
+        "img": "traiteur/viandes",
+        "name": "Grand meat platter",
+        "size": "on request",
+        "text": "Tender meat on white rice and bulgur, minced meat, cashews and almonds."
+      }
+    ],
+    "packsH": [
+      "Party",
+      "packages"
+    ],
+    "packsLead": "A package for every occasion.",
+    "packs": [
+      {
+        "name": "Birthday box",
+        "size": "from 1 person",
+        "text": "Per person: a quarter roast chicken or a shawarma wrap, fries or rice, a drink and a little treat."
+      },
+      {
+        "name": "Kids pack",
+        "size": "parties & snacks",
+        "text": "Mini chicken wraps, tenders, fries, juice and a little surprise."
+      },
+      {
+        "name": "Roast chicken party pack",
+        "size": "5 or 10 chickens",
+        "text": "Whole chickens, 3 sides of your choice and 3 sauces. Ideal for house parties and team meals."
+      },
+      {
+        "name": "Shawarma station",
+        "size": "30+ guests",
+        "text": "Our shawarma spit comes to your event: everyone builds their own wrap with toppings and sauces."
+      },
+      {
+        "name": "Mezze platter",
+        "size": "6 to 12 people",
+        "text": "Hummus, baba ghanoush, falafel, vine leaves, tabbouleh and mini pitas: the perfect starter."
+      }
+    ],
+    "plusH": [
+      "The little",
+      "extras"
+    ],
+    "plus": [
+      [
+        "Sauce bar",
+        "Creamy garlic, fiery Fire Mix, tahini, yoghurt-mint, sweet chilli."
+      ],
+      [
+        "Spice level",
+        "Mild, medium or hot spice for your roast chickens."
+      ],
+      [
+        "Marinades",
+        "Mix Classic, lemon & herbs, or smoked paprika."
+      ],
+      [
+        "Drinks & treats",
+        "Mint lemonade by the jug, iced bissap, a tray of baklava."
+      ]
+    ],
+    "howH": [
+      "How to",
+      "order"
+    ],
+    "how": [
+      [
+        "Choose",
+        "your platter or package."
+      ],
+      [
+        "Call us",
+        "48 h before your party."
+      ],
+      [
+        "Enjoy",
+        "picked up or delivered to you."
+      ]
+    ],
+    "quote": "Price on request",
+    "endH": [
+      "Planning a party?",
+      "Let’s talk."
+    ],
+    "endLead": "Tell us the date, the number of guests and what you fancy: we will send you a quote.",
+    "teaserH": [
+      "Catering",
+      "& events"
+    ],
+    "teaserLead": "Birthdays, weddings, company lunches: our roast chicken, meat and mezze platters feed the whole table.",
+    "teaserBtn": "See our catering offer",
+    "eventsH": "For all your events",
+    "pdf": "/traiteur/the-mix-menu-traiteur-rennes.pdf",
+    "pdfBtn": "Download the catering menu (PDF, French)",
+    "quoteNote": "All platters and packages are priced on quote, depending on the number of guests. Call us, we reply fast."
+  }
+}

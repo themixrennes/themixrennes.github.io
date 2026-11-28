@@ -11,6 +11,7 @@ const R = read('data/restaurant.json');
 const MENU = read('data/menu.json');
 const EN = read('data/menu-en.json');
 const TR = { en: EN };
+const CAT = read('data/traiteur.json');
 const LANGS = ['fr', 'en'];
 const IMG = read('data/images.json');
 const ver = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
@@ -40,7 +41,7 @@ const T = {
     menuDesc: `Toute la carte de The Mix à Rennes : ${TOTAL} plats, sandwichs shawarma et falafel, assiettes grillées, poulet rôti, boxes, burgers, crousty et desserts, avec les prix.`,
     vidShawarma: 'La broche de poulet shawarma tranchée chez The Mix', vidRoti: 'Les poulets dorent à la rôtissoire chez The Mix', home_: 'accueil',
     skip: 'Aller au contenu', loader: 'On roule votre shawarma',
-    nav: [['#signatures', 'Signatures'], ['#poulet-roti', 'Poulet rôti'], ['#carte', 'La carte'], ['#maison', 'La maison'], ['#faq', 'FAQ'], ['#infos', 'Venir']],
+    nav: [['#signatures', 'Signatures'], ['#carte', 'La carte'], ['#infos', 'Venir']],
     order: 'Commander', orderLong: 'Commander maintenant', seeMenu: 'Voir la carte', call: 'Appeler', back: 'Retour à l’accueil',
     menuOpen: 'Ouvrir le menu', menuClose: 'Fermer le menu',
     announce: ['Nouveau', 'Le poulet rôti est arrivé. Tous les jours, sur commande.'],
@@ -116,7 +117,7 @@ const T = {
     menuDesc: `The full menu of The Mix in Rennes: ${TOTAL} dishes, shawarma and falafel wraps, grilled plates, roast chicken, boxes, burgers, crousty and desserts, with prices.`,
     vidShawarma: 'The chicken shawarma spit being carved at The Mix', vidRoti: 'Chickens turning golden in the rotisserie at The Mix', home_: 'home',
     skip: 'Skip to content', loader: 'Rolling your shawarma',
-    nav: [['#signatures', 'Signatures'], ['#poulet-roti', 'Roast chicken'], ['#carte', 'Menu'], ['#maison', 'Our kitchen'], ['#faq', 'FAQ'], ['#infos', 'Visit']],
+    nav: [['#signatures', 'Signatures'], ['#carte', 'Menu'], ['#infos', 'Visit']],
     order: 'Order', orderLong: 'Order now', seeMenu: 'See the menu', call: 'Call', back: 'Back to home',
     menuOpen: 'Open the menu', menuClose: 'Close the menu',
     announce: ['New', 'Roast chicken has landed. Every day, order ahead.'],
@@ -208,7 +209,8 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 const reviewsUrl = 'https://www.google.com/maps/place/The+Mix/@48.1071901,-1.6715869,17z/data=!4m8!3m7!1s0x480edfb4d9740001:0x4ac54449427bde7b!8m2!3d48.1071901!4d-1.6715869!9m1!1b1';
 const homeUrl = (L) => `${SITE}${T[L].home}`;
 // liens vers les autres langues pour une page donnée (kind : home, menu, legal)
-const pathOf = (L, kind) => ({ home: T[L].home, menu: T[L].menuPath, legal: T[L].legalPath })[kind];
+const pathOf = (L, kind) => ({ home: T[L].home, menu: T[L].menuPath, legal: T[L].legalPath, cat: CAT[L].path })[kind];
+const catUrl = (L) => `${SITE}${CAT[L].path}`;
 const langsFor = (kind) => (kind === 'legal' ? ['fr', 'en'] : LANGS);
 const menuUrl = (L) => `${SITE}${T[L].menuPath}`;
 
@@ -336,7 +338,7 @@ function nav(L, { onHome, kind = onHome ? 'home' : 'menu' }) {
 <header class="nav" data-nav>
   <div class="wrap nav__in">
     <a class="nav__logo" href="${t.home}" aria-label="The Mix, ${t.home_}"><img src="/logo-mix-small.webp" alt="" width="200" height="200"></a>
-    <nav class="nav__links" aria-label="Sections">${t.nav.map(([h, l]) => `<a href="${base}${h}">${l}</a>`).join('')}</nav>
+    <nav class="nav__links" aria-label="Sections">${t.nav.map(([h, l]) => `<a href="${base}${h}">${l}</a>`).join('')}<a class="nav__cat${kind === 'cat' ? ' is-on' : ''}" href="${CAT[L].path}">${CAT[L].nav}</a></nav>
     <div class="nav__actions">
       <span class="langs">${langsFor(kind).filter((l) => l !== L).map((l) => `<a class="lang" href="${pathOf(l, kind)}" hreflang="${l}" lang="${l}" aria-label="${T[l].langName}">${T[l].short}</a>`).join('')}</span>
       <a class="btn btn--line nav__tel" href="tel:${R.phone.tel}" aria-label="${t.call} ${R.phone.display}">${icon.phone}<span>${PH}</span></a>
@@ -345,7 +347,7 @@ function nav(L, { onHome, kind = onHome ? 'home' : 'menu' }) {
     </div>
   </div>
   <div class="drawer" id="drawer" hidden>
-    <nav class="wrap" aria-label="Menu">${t.nav.map(([h, l]) => `<a href="${base}${h}" data-close>${l}</a>`).join('')}<a href="${t.menuPath}">${t.menuAll(TOTAL)}</a>${langsFor(kind).filter((l) => l !== L).map((l) => `<a href="${pathOf(l, kind)}" hreflang="${l}" lang="${l}">${T[l].langName}</a>`).join('')}</nav>
+    <nav class="wrap" aria-label="Menu">${t.nav.map(([h, l]) => `<a href="${base}${h}" data-close>${l}</a>`).join('')}<a href="${t.menuPath}">${t.menuAll(TOTAL)}</a><a href="${CAT[L].path}">${CAT[L].kicker}</a>${langsFor(kind).filter((l) => l !== L).map((l) => `<a href="${pathOf(l, kind)}" hreflang="${l}" lang="${l}">${T[l].langName}</a>`).join('')}</nav>
   </div>
 </header>`;
 }
@@ -359,7 +361,7 @@ function footer(L) {
       <div class="foot__brand"><img src="/logo-mix.webp" alt="The Mix" width="600" height="600" loading="lazy"><p class="foot__big">${t.heroH1.join(' ')}</p></div>
       <div class="foot__cols">
         <div><p class="foot__h">${t.addrLabel}</p><p>${ADDR}</p><p><a href="tel:${R.phone.tel}">${PH}</a></p></div>
-        <div><p class="foot__h">${t.order}</p><p><a href="${R.order.clickCollect}" target="_blank" rel="noopener">Click &amp; collect</a><br><a href="${R.order.uberEats}" target="_blank" rel="noopener">Uber Eats</a><br><a href="${R.order.deliveroo}" target="_blank" rel="noopener">Deliveroo</a><br><a href="${t.menuPath}">${t.menuAll(TOTAL)}</a></p></div>
+        <div><p class="foot__h">${t.order}</p><p><a href="${R.order.clickCollect}" target="_blank" rel="noopener">Click &amp; collect</a><br><a href="${R.order.uberEats}" target="_blank" rel="noopener">Uber Eats</a><br><a href="${R.order.deliveroo}" target="_blank" rel="noopener">Deliveroo</a><br><a href="${t.menuPath}">${t.menuAll(TOTAL)}</a><br><a href="${CAT[L].path}">${CAT[L].kicker}</a></p></div>
         <div><p class="foot__h">${t.follow}</p><p class="social"><a href="${R.social.instagram}" target="_blank" rel="noopener" aria-label="Instagram @themixrennes">${icon.ig}</a><a href="${R.social.tiktok}" target="_blank" rel="noopener" aria-label="TikTok @themix2rennes">${icon.tt}</a></p></div>
       </div>
     </div>
@@ -429,6 +431,10 @@ const FAQ = {
     "Oui : sur place, à emporter, en click & collect sur la commande en ligne, ou en livraison avec Uber Eats et Deliveroo. On peut aussi commander par téléphone au 02 99 59 48 51."
    ],
    [
+    "The Mix fait-il traiteur pour les fêtes et événements ?",
+    "Oui. The Mix prépare des plateaux à partager (poulet rôti, plateau oriental, plateau de viandes, mezzés) et des formules pour anniversaires, mariages, baptêmes et repas d’entreprise, sur commande 48 h à l’avance, à retirer au restaurant ou en livraison. Devis par téléphone au 02 99 59 48 51."
+   ],
+   [
     "Quels sont les horaires de The Mix ?",
     "Du mardi au dimanche de 11h30 à 23h45, et le lundi de 11h30 à 15h45 puis de 18h00 à 23h45."
    ]
@@ -467,6 +473,10 @@ const FAQ = {
    [
     "Can I take away or get delivery?",
     "Yes: eat in, take away, click & collect through the online ordering page, or delivery with Uber Eats and Deliveroo. You can also order by phone on 02 99 59 48 51."
+   ],
+   [
+    "Does The Mix do catering for parties and events?",
+    "Yes. The Mix prepares sharing platters (roast chicken, oriental platter, meat platter, mezze) and packages for birthdays, weddings, christenings and company lunches, ordered 48 h ahead, for pickup or delivery. Quotes by phone on 02 99 59 48 51."
    ],
    [
     "What are the opening hours?",
@@ -658,8 +668,26 @@ ${nav(L, { onHome: true })}
   </div>
 </section>
 
+<!-- TRAITEUR : appel vers la page dédiée -->
+<section class="teaser" id="traiteur" aria-labelledby="tz-t">
+  ${wave('navy', 'cream')}
+  <div class="teaser__body">
+    <div class="wrap teaser__in">
+      <div class="teaser__copy">
+        <p class="tag">${CAT[L].kicker}</p>
+        ${h2('tz-t', CAT[L].teaserH)}
+        <p class="lead">${CAT[L].teaserLead}</p>
+        <ul class="evts">${CAT[L].events.slice(0, 5).map((e) => `<li>${e}</li>`).join('')}</ul>
+        <div class="teaser__cta"><a class="btn btn--red btn--lg" href="${CAT[L].path}">${CAT[L].teaserBtn} ${icon.arrow}</a><a class="btn btn--line btn--lg" href="${CAT[L].pdf}" download>${icoDl} ${CAT[L].pdfBtn}</a></div>
+      </div>
+      <div class="teaser__plates">${['traiteur/royal', 'traiteur/oriental', 'traiteur/viandes'].map((k, i) => `<div class="tplate tplate--${i}">${img(k, CAT[L].plates[i].name, { sizes: '(min-width: 900px) 24vw, 45vw' })}</div>`).join('')}</div>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ : questions fréquentes (aussi en données structurées FAQPage) -->
 <section class="faq" id="faq" aria-labelledby="faq-t">
+  ${wave('cream', 'navy')}
   <div class="wrap faq__in">
     <div class="faq__side">
       ${h2('faq-t', FAQ[L].h)}
@@ -773,6 +801,121 @@ ${footer(L)}`;
 }
 
 
+// ---------- Traiteur & événements ----------
+// Page aérée : une idée par écran. Grande photo, événements en pictos, trois plateaux en vitrine,
+// deux plateaux en duo, formules, petits plus, étapes, appel final + PDF à télécharger.
+const evIcon = [
+  '<path d="M4 20h16M6 20v-7h12v7M6 13c2 1.5 4 1.5 6 0s4-1.5 6 0M12 13V9m0-4.5c.8.9.8 1.8 0 2.5-.8-.7-.8-1.6 0-2.5z"/>',
+  '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2-2 2z"/>',
+  '<path d="M4 10h11a5 5 0 0 1-5 5H8a4 4 0 0 1-4-4zm11 0V5a6 6 0 0 1 5 6M7 18.5a1.5 1.5 0 1 0 0 .01M14 18.5a1.5 1.5 0 1 0 0 .01"/>',
+  '<circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><circle cx="12" cy="12" r="2"/><path d="M3.5 19a4.5 4.5 0 0 1 9 0M11.5 19a4.5 4.5 0 0 1 9 0"/>',
+  '<path d="M3 11l4-4 4 2 3-2 7 5-4 4-3-2-2 2-2-1-3 1z"/><path d="M11 9l3 3"/>',
+  '<rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M8 20l4-5 4 5M7 9h4M7 12h7"/>',
+  '<path d="M7 3c2.5 0 4 2 4 4.5S9 13 7 13 3 10 3 7.5 4.5 3 7 3zm0 10v8M17 6c2 0 3.5 1.6 3.5 3.6S18.8 14 17 14s-3.5-2.4-3.5-4.4S15 6 17 6zm0 8v7"/>',
+  '<circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M6 20a6 6 0 0 1 12 0M1.5 18a3.5 3.5 0 0 1 5-3M22.5 18a3.5 3.5 0 0 0-5-3"/>',
+];
+const ico = (p) => `<svg class="evt__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const icoDl = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function cateringPage(L) {
+  const t = T[L], C = CAT[L];
+  const url = catUrl(L);
+  const service = { '@type': 'Service', '@id': `${url}#service`, name: C.kicker, serviceType: L === 'fr' ? 'Traiteur' : 'Catering', description: C.desc, url, provider: { '@id': `${SITE}/#restaurant` }, areaServed: { '@type': 'City', name: 'Rennes' },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: C.platesH.join(' '), itemListElement: [...C.plates, ...C.packs].map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: p.name, description: `${p.size}. ${p.text}` } })) } };
+  const dl = `<a class="btn btn--line btn--lg" href="${C.pdf}" download>${icoDl} ${C.pdfBtn}</a>`;
+  const call = `<a class="btn btn--red btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${C.cta}</a>`;
+  const [p0, p1, p2] = C.plates;
+  return `${head(L, {
+    title: C.title, desc: C.desc, url, alt: Object.fromEntries(LANGS.map((l) => [l, catUrl(l)])),
+    ld: [restaurant(L), website, webpage(L, url, C.title, C.desc, { mainEntity: { '@id': `${url}#service` } }), service, person],
+  })}
+<body class="is-cat">
+${nav(L, { onHome: false, kind: 'cat' })}
+
+<main id="main">
+<!-- 1. Grande photo, le titre, deux actions -->
+<section class="cx-hero" aria-labelledby="ch-t">
+  <div class="cx-hero__bg">${img('traiteur/oriental', p1.name, { sizes: '100vw', eager: true })}</div>
+  <div class="wrap cx-hero__in">
+    <p class="tag">${C.kicker}</p>
+    <h1 id="ch-t" class="h1">${C.h1.map((l, i) => `<span class="line${i ? ' line--accent' : ''}"><span class="line__i">${esc(l)}</span></span>`).join(' ')}</h1>
+    <p class="cx-hero__lead">${C.lead}</p>
+    <div class="cx-cta">${call}${dl}</div>
+    <ul class="cx-facts">${C.facts.map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join('')}</ul>
+  </div>
+</section>
+
+<!-- 2. Pour tous vos événements -->
+<section class="cx-events" aria-labelledby="ev-t">
+  <div class="wrap">
+    <h2 id="ev-t" class="cx-kicker">${C.eventsH}</h2>
+    <ul class="cx-events__list">${C.events.map((e, i) => `<li class="evt">${ico(evIcon[i])}<span>${e}</span></li>`).join('')}</ul>
+  </div>
+</section>
+
+<!-- 3. Trois plateaux en vitrine, un par écran -->
+<section class="cx-plates" id="plateaux" aria-labelledby="pl-t">
+  ${wave('navy', 'cream')}
+  <div class="cx-plates__body">
+    <div class="wrap">
+      <div class="cx-intro">${h2('pl-t', C.platesH)}<p class="lead">${C.platesLead}</p></div>
+      ${[p0, p1, p2].map((p, i) => `
+      <article class="feat${i % 2 ? ' feat--rev' : ''}">
+        <div class="feat__img">${img(p.img, p.name, { sizes: '(min-width: 900px) 42vw, 88vw' })}<span class="feat__size">${p.size}</span></div>
+        <div class="feat__txt">
+          <span class="feat__n">0${i + 1}</span>
+          <h3 class="feat__name">${esc(p.name)}</h3>
+          <p class="feat__p">${p.text}</p>
+          <p class="feat__price">${C.quote}</p>
+        </div>
+      </article>`).join('')}
+    </div>
+  </div>
+</section>
+
+<!-- 4. Formules fête -->
+<section class="cx-packs" aria-labelledby="pk-t">
+  ${wave('cream', 'navy')}
+  <div class="wrap cx-packs__in">
+    <div class="cx-intro cx-intro--center">${h2('pk-t', C.packsH)}<p class="lead">${C.packsLead}</p></div>
+    <ol class="cx-packs__grid">${C.packs.map((p, i) => `<li class="cpack"><span class="cpack__n">${i + 1}</span><h3>${esc(p.name)}</h3><p class="cpack__size">${p.size}</p><p>${p.text}</p></li>`).join('')}</ol>
+    <p class="cx-note">${C.quoteNote}</p>
+  </div>
+</section>
+
+<!-- 5. Les petits plus -->
+<section class="cx-plus" aria-labelledby="ps-t">
+  ${wave('yellow', 'cream')}
+  <div class="cx-plus__body">
+    <div class="wrap">
+      <h2 id="ps-t" class="cx-kicker cx-kicker--dark">${C.plusH.join(' ')}</h2>
+      <ul class="cx-plus__list">${C.plus.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Comment commander -->
+<section class="cx-how" aria-labelledby="hw-t">
+  ${wave('cream', 'yellow')}
+  <div class="wrap cx-how__in">
+    <h2 id="hw-t" class="cx-kicker">${C.howH.join(' ')}</h2>
+    <ol class="cx-steps">${C.how.map(([h, p], i) => `<li><span class="cx-steps__n">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
+  </div>
+</section>
+
+<!-- 7. Appel final -->
+<section class="end" aria-labelledby="ce-t">
+  ${wave('green', 'cream')}
+  <div class="wrap end__in">
+    <img class="end__logo" src="/logo-mix.webp" alt="" width="600" height="600" loading="lazy">
+    <h2 id="ce-t" class="end__h"><span>${C.endH[0]}</span> <span class="end__accent">${C.endH[1]}</span></h2>
+    <p class="end__lead">${C.endLead}</p>
+    <div class="end__cta"><a class="btn btn--navy btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${PH}</a><a class="btn btn--line btn--lg" href="${C.pdf}" download>${icoDl} ${C.pdfBtn}</a></div>
+  </div>
+</section>
+</main>
+${footer(L)}`;
+}
+
 // ---------- Mentions légales et confidentialité ----------
 // Les informations sur la société exploitante (raison sociale, SIRET, directeur de la publication) sont à fournir par le restaurant.
 const LEGAL = {
@@ -856,6 +999,7 @@ writeFileSync('dist/carte/index.html', menuPage('fr'));
 writeFileSync('dist/en/menu/index.html', menuPage('en'));
 writeFileSync('dist/mentions-legales/index.html', legalPage('fr'));
 writeFileSync('dist/en/legal/index.html', legalPage('en'));
+for (const l of LANGS) { mkdirSync(`dist${CAT[l].path}`, { recursive: true }); writeFileSync(`dist${CAT[l].path}index.html`, cateringPage(l)); }
 writeFileSync('dist/robots.txt', `User-agent: *
 Allow: /
 
@@ -879,6 +1023,7 @@ writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${group(LANGS.map(homeUrl))}
 ${group(LANGS.map(menuUrl))}
+${group(LANGS.map(catUrl))}
 </urlset>
 `);
 writeFileSync('dist/.nojekyll', '');
@@ -901,13 +1046,19 @@ ${hoursTxt}
 ${T.fr.sigs.map((x) => `- ${x.name} : ${byId[x.id].variants ? 'dès ' : ''}${price(P(x.id), 'fr')}. ${x.text}`).join('\n')}
 - Poulet rôti : entier à emporter 11,90 € (15,00 € avec accompagnement), demi-poulet en assiette 12,90 €, en sandwich 8,90 €. Tous les jours, sur commande.
 
+## Traiteur et événements
+${CAT.fr.lead} Sur commande 48 h à l’avance, retrait au restaurant ou livraison, devis au ${R.phone.display}.
+${CAT.fr.plates.map((p) => `- ${p.name} (${p.size}) : ${p.text}`).join('\n')}
+${CAT.fr.packs.map((p) => `- ${p.name} (${p.size}) : ${p.text}`).join('\n')}
+
 ## Questions fréquentes
 ${FAQ.fr.q.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 
 ## Pages
 - Accueil : ${homeUrl('fr')} (English : ${homeUrl('en')})
 - Carte complète avec les prix : ${menuUrl('fr')}
+- Traiteur et événements (plateaux à partager, formules fête) : ${catUrl('fr')}
 `);
 writeFileSync('dist/site.webmanifest', JSON.stringify({ name: 'The Mix Rennes', short_name: 'The Mix', start_url: '/', display: 'browser', background_color: '#FFF6E6', theme_color: '#FFF6E6', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
-writeFileSync('dist/404.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable · The Mix</title><meta name="robots" content="noindex"><link rel="icon" href="/logo-mix.webp" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head><body class="nf"><main><img src="/logo-mix.webp" alt="The Mix" width="120" height="120"><h1 class="h2">Page introuvable</h1><p>Cette page n’existe pas. <a href="/">Retour à l’accueil</a> · <a href="/carte/">La carte</a> · <a href="/en/">English</a></p></main></body></html>`);
+writeFileSync('dist/404.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable · The Mix</title><meta name="robots" content="noindex"><link rel="icon" href="/icon-192.png" type="image/png"><link rel="stylesheet" href="/styles.css"></head><body class="nf"><main><img src="/logo-mix.webp" alt="The Mix" width="120" height="120"><h1 class="h2">Page introuvable</h1><p>Cette page n’existe pas. <a href="/">Retour à l’accueil</a> · <a href="/carte/">La carte</a> · <a href="/en/">English</a></p></main></body></html>`);
 console.log('dist/ prêt : version 3 (accueil, carte, mentions ; FR, EN ; llms.txt)');
