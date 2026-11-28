@@ -1,43 +1,7 @@
 {
- "menu/frites": [
-  520,
-  520
- ],
- "menu/houmous": [
-  563,
-  563
- ],
- "menu/baba-ghanouj": [
-  720,
-  720
- ],
- "menu/salade-mediterraneenne": [
-  476,
-  476
- ],
- "menu/halloumi-sticks": [
-  720,
-  720
- ],
- "menu/salade-tzatziki": [
-  720,
-  720
- ],
- "menu/falafels": [
-  628,
-  628
- ],
- "menu/legumes-marines": [
-  720,
-  720
- ],
  "menu/shawarma-poulet": [
   576,
   576
- ],
- "menu/chiche-taouk": [
-  338,
-  338
  ],
  "menu/gyros-poulet": [
   554,
@@ -47,9 +11,9 @@
   620,
   620
  ],
- "menu/l-authentique": [
-  720,
-  720
+ "menu/chiche-taouk": [
+  338,
+  338
  ],
  "menu/sandwich-falafel": [
   720,
@@ -59,27 +23,15 @@
   720,
   720
  ],
- "menu/shawarma-pane": [
+ "menu/cheese-burger": [
   720,
   720
  ],
- "menu/box-falafel": [
+ "menu/halloumi-vege": [
   720,
   720
  ],
- "menu/box-shawarma": [
-  720,
-  720
- ],
- "menu/box-brochette-agneau": [
-  720,
-  720
- ],
- "menu/box-chiche-taouk": [
-  720,
-  720
- ],
- "menu/box-chiche-kebab": [
+ "menu/crispy-burger": [
   720,
   720
  ],
@@ -91,43 +43,11 @@
   490,
   490
  ],
- "menu/pasta-crousty": [
-  490,
-  490
- ],
  "menu/tenders": [
   720,
   720
  ],
- "menu/nuggets": [
-  720,
-  720
- ],
- "menu/zeus-burger": [
-  523,
-  523
- ],
- "menu/crispy-burger": [
-  720,
-  720
- ],
- "menu/cheese-burger": [
-  720,
-  720
- ],
- "menu/halloumi-beef": [
-  720,
-  720
- ],
- "menu/halloumi-vege": [
-  720,
-  720
- ],
  "menu/plat-shawarma-poulet": [
-  720,
-  720
- ],
- "menu/plat-falafel": [
   720,
   720
  ],
@@ -147,17 +67,65 @@
   720,
   720
  ],
+ "menu/demi-poulet-roti": [
+  590,
+  615
+ ],
+ "menu/poulet-roti-entier": [
+  590,
+  615
+ ],
+ "menu/plat-falafel": [
+  720,
+  720
+ ],
  "menu/mezze-vegetalien": [
   720,
   720
  ],
- "menu/maxi-cookie": [
-  450,
-  450
+ "menu/poulet-roti-emporter": [
+  590,
+  615
  ],
- "menu/muffin": [
+ "menu/box-shawarma": [
   720,
   720
+ ],
+ "menu/box-chiche-kebab": [
+  720,
+  720
+ ],
+ "menu/box-chiche-taouk": [
+  720,
+  720
+ ],
+ "menu/box-brochette-agneau": [
+  720,
+  720
+ ],
+ "menu/falafels": [
+  628,
+  628
+ ],
+ "menu/houmous": [
+  563,
+  563
+ ],
+ "menu/baba-ghanouj": [
+  720,
+  720
+ ],
+ "menu/halloumi-sticks": [
+  720,
+  720
+ ],
+ "menu/legumes-marines": [
+  720,
+  720
+ ],
+ "menu/frites": [
+  520,
+  520
  ],
  "menu/gateau-3-chocolats": [
   300,
@@ -166,10 +134,6 @@
  "menu/tarte-daim": [
   700,
   700
- ],
- "menu/patisserie-mediterraneenne": [
-  720,
-  720
  ],
  "menu/grand-pot-sauce": [
   720,

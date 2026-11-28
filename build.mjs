@@ -5,11 +5,15 @@
 // Le contenu reste lisible sans JavaScript ; src/main.js ajoute l'interactivité et les animations.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import arText from './i18n/ar.mjs';
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const R = read('data/restaurant.json');
 const MENU = read('data/menu.json');
 const EN = read('data/menu-en.json');
+const AR = read('data/menu-ar.json');
+const TR = { en: EN, ar: AR };
+const LANGS = ['fr', 'en', 'ar'];
 const IMG = read('data/images.json');
 const ver = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,32 +31,37 @@ const TOTAL = items.length;
 // ---------- Textes ----------
 const T = {
   fr: {
-    lang: 'fr', locale: 'fr_FR', other: 'en', otherLabel: 'English', otherShort: 'EN', home: '/', menuPath: '/carte/',
-    title: 'The Mix · Shawarma et falafels faits maison à Rennes, rue Saint-Hélier',
-    desc: 'Shawarma poulet, falafels maison, grillades au feu de bois et poulet rôti, rue Saint-Hélier à Rennes. Halal. Sur place, à emporter ou livré. 4,7 sur Google.',
+    lang: 'fr', dir: 'ltr', locale: 'fr_FR', short: 'FR', langName: 'Français', inLang: 'fr-FR', home: '/', menuPath: '/carte/',
+    ogAlt: 'Shawarma poulet de The Mix, rue Saint-Hélier à Rennes', facadeAlt: 'La façade bleue de The Mix, rue Saint-Hélier', soon: 'Photo à venir',
+    closedNow: 'Fermé en ce moment', today: 'aujourd’hui', open: 'Ouvert · ferme à {h}', opens: 'Ouvre {d} à {h}', dec: ',',
+    title: 'The Mix Rennes · Shawarma, falafel, poulet rôti · Saint-Hélier',
+    desc: 'Restaurant méditerranéen et fast food halal à Rennes, rue Saint-Hélier : shawarma poulet, falafels maison, poulet rôti, brochettes grillées, crousty. Sur place, à emporter ou livré. 4,7 sur Google.',
+    rotiAlt: 'Poulet rôti doré, riz et frites, chez The Mix à Rennes',
     menuTitle: 'La carte de The Mix · Shawarma, falafels, grillades, burgers à Rennes',
-    menuDesc: `Toute la carte de The Mix à Rennes : ${TOTAL} plats, sandwichs shawarma et falafel, assiettes au feu de bois, boxes, burgers, mezzés et desserts, avec les prix.`,
+    menuDesc: `Toute la carte de The Mix à Rennes : ${TOTAL} plats, sandwichs shawarma et falafel, assiettes grillées, poulet rôti, boxes, burgers, crousty et desserts, avec les prix.`,
+    vidShawarma: 'La broche de poulet shawarma tranchée chez The Mix', vidRoti: 'Les poulets dorent à la rôtissoire chez The Mix', home_: 'accueil',
     skip: 'Aller au contenu', loader: 'On roule votre shawarma',
-    nav: [['#signatures', 'Signatures'], ['#poulet-roti', 'Poulet rôti'], ['#carte', 'La carte'], ['#maison', 'La maison'], ['#infos', 'Venir']],
+    nav: [['#signatures', 'Signatures'], ['#poulet-roti', 'Poulet rôti'], ['#carte', 'La carte'], ['#maison', 'La maison'], ['#faq', 'FAQ'], ['#infos', 'Venir']],
     order: 'Commander', orderLong: 'Commander maintenant', seeMenu: 'Voir la carte', call: 'Appeler', back: 'Retour à l’accueil',
     menuOpen: 'Ouvrir le menu', menuClose: 'Fermer le menu',
     announce: ['Nouveau', 'Le poulet rôti est arrivé. Tous les jours, sur commande.'],
     heroChips: ['Halal', 'Fait maison', 'Rue Saint-Hélier'],
     heroH1: ['Le shawarma', 'que Rennes', 'adore.'],
-    heroLead: 'Poulet mariné tranché à la broche, pita fin et croustillant, toum à l’ail maison. Et des falafels verts à cœur.',
+    heroLead: 'Poulet mariné tranché à la broche, pita fin et croustillant, sauce aïoli. Et des falafels maison, verts à cœur.',
     rating: (v, n) => `<b>${String(v).replace('.', ',')}</b>/5 sur Google · ${n} avis`,
     stickers: [['Shawarma', 'shawarma-poulet'], ['Falafel', 'sandwich-falafel']],
     sigH2: ['Nos', 'signatures'],
     sigLead: 'Quatre recettes qui ont fait notre nom. Vous ne pouvez pas vous tromper.',
     sigs: [
-      { id: 'shawarma-poulet', tone: 'yellow', name: 'Shawarma poulet', hook: 'Le classique qui ne déçoit jamais.', text: 'Pita croustillant, poulet de la broche, cornichons, toum maison.' },
-      { id: 'sandwich-falafel', tone: 'green', name: 'Sandwich falafel', hook: 'Croustillant dehors, vert dedans.', text: 'Falafels faits main, houmous, navet mariné, sumac, tahini.', veg: true },
-      { id: 'shawarma-pane', tone: 'red', name: 'Shawarma pané', hook: 'L’exclusivité The Mix.', text: 'Shawarma poulet et fromage fondant, pané au sésame et frit. En formule avec frites et boisson.' },
-      { id: 'plat-grand-grill-bbq', tone: 'navy', name: 'Grand grill BBQ', hook: 'Trois brochettes, une braise.', text: 'Chiche taouk, chiche kebab et agneau au feu de bois, avec accompagnements.' },
+      { id: 'shawarma-poulet', tone: 'yellow', name: 'Shawarma poulet', hook: 'Le classique qui ne déçoit jamais.', text: 'Pain pita, poulet tranché à la broche, cornichons, sauce aïoli.' },
+      { id: 'sandwich-falafel', tone: 'green', name: 'Sandwich falafel', hook: 'Croustillant dehors, vert dedans.', text: 'Falafels maison, houmous, salade, navet mariné, sumac, tahini.', veg: true },
+      { id: 'crousty-mix', tone: 'red', name: 'Crousty mix', hook: 'Le meilleur des deux mondes.', text: 'Riz parfumé, shawarma, tenders, oignons crispy et sauce au choix. En M, L ou XL.' },
+      { id: 'plat-grand-grill-bbq', tone: 'navy', name: 'Grand grill BBQ', hook: 'Trois brochettes, une assiette.', text: 'Chich taouk, chich kebab et agneau grillés, salade, pain toasté du chef, frites, riz ou boulgour.' },
     ],
     prKicker: 'Nouveau',
     prH2: ['Le poulet rôti', 'est arrivé'],
-    prLead: 'Doré à la broche, la peau qui craque, servi avec riz, frites, sauce à l’ail et cornichons. Préparé tous les jours : appelez, il vous attend.',
+    prLead: 'Doré à la broche, la peau qui craque. Tous les jours, sur commande : appelez, il vous attend.',
+    prOffers: [['Entier à emporter', 'poulet-roti-emporter', 0], ['Entier + accompagnement', 'poulet-roti-emporter', 1], ['Demi-poulet en assiette', 'demi-poulet-roti'], ['En sandwich', 'sandwich-poulet-roti']],
     prRing: 'Tous les jours · Sur commande · Sur place ou à emporter · ',
     prCall: 'Le réserver',
     houseH2: ['Ce qui fait', 'la différence'],
@@ -60,17 +69,17 @@ const T = {
     ribbon: ['Nouveau', 'Poulet rôti', 'Tous les jours', 'Sur commande'],
     hoursNote: 'Horaires relevés en novembre 2026',
     house: [
-      { media: 'broche-montage', h: 'Des viandes préparées ici', p: 'Le poulet est mariné chez nous, monté sur la broche et tranché au moment où vous commandez.' },
+      { media: 'broche-mix', h: 'La broche tranchée minute', p: 'Le poulet tourne sur la broche et il est tranché au moment où vous commandez, puis roulé dans un pita.' },
       { media: 'falafels', h: 'Des falafels faits main', p: 'Pois chiches, herbes fraîches, épices. Façonnés ici et frits à la minute : verts à cœur.' },
-      { media: 'grill', h: 'Le vrai feu de bois', p: 'Chiche taouk, kebab, agneau : les brochettes passent sur la braise. Ce goût fumé ne s’imite pas.' },
-      { media: 'img:feature/houmous', h: 'Des sauces maison', p: 'Toum à l’ail, houmous au tahini, sauce The Mix. Aussi en grand pot à emporter.' },
+      { media: 'grill', h: 'Des brochettes grillées', p: 'Chich taouk, chich kebab, agneau : les brochettes passent sur le grill à la commande et arrivent avec le pain toasté du chef.' },
+      { media: 'img:feature/houmous', h: 'Des sauces maison', p: 'Aïoli, tzatziki, cocktail et sauce The Mix, préparées maison. Aussi en grand pot à emporter.' },
     ],
     menuH2: ['La', 'carte'],
     menuLead: 'Un aperçu par catégorie, avec les prix du click & collect.',
     menuAll: (n) => `Toute la carte · ${n} plats`,
-    menuCats: ['sandwichs', 'plats', 'boxes', 'burgers', 'entrees', 'desserts'],
+    menuCats: ['sandwichs', 'burgers', 'crousty', 'plats', 'boxes', 'entrees', 'desserts'],
     prev: 'Plats précédents', next: 'Plats suivants',
-    unavailable: 'Indisponible', veg: 'Végétarien',
+    unavailable: 'Indisponible', veg: 'Végétarien', isNew: 'Nouveau', best: 'Le plus vendu', from: 'dès',
     revH2: ['Ils en parlent', 'mieux que nous'],
     revSub: (n) => `${n} avis sur Google`,
     revAll: 'Lire tous les avis',
@@ -97,32 +106,37 @@ const T = {
     langSwitch: 'Read in English',
   },
   en: {
-    lang: 'en', locale: 'en_GB', other: 'fr', otherLabel: 'Français', otherShort: 'FR', home: '/en/', menuPath: '/en/menu/',
-    title: 'The Mix · Homemade shawarma and falafel in Rennes, rue Saint-Hélier',
-    desc: 'Chicken shawarma, homemade falafel, wood-fire grills and roast chicken on rue Saint-Hélier, Rennes. Halal. Eat in, take away or delivered. 4.7 on Google.',
+    lang: 'en', dir: 'ltr', locale: 'en_GB', short: 'EN', langName: 'English', inLang: 'en', home: '/en/', menuPath: '/en/menu/',
+    ogAlt: 'Chicken shawarma from The Mix, rue Saint-Hélier, Rennes', facadeAlt: 'The blue front of The Mix on rue Saint-Hélier', soon: 'Photo coming soon',
+    closedNow: 'Closed right now', today: 'today', open: 'Open · closes at {h}', opens: 'Opens {d} at {h}', dec: '.',
+    title: 'The Mix Rennes · Shawarma, falafel & roast chicken · Saint-Hélier',
+    desc: 'Halal Mediterranean restaurant and fast food in Rennes, rue Saint-Hélier: chicken shawarma, homemade falafel, roast chicken, grilled skewers, crousty. Eat in, take away or delivered. 4.7 on Google.',
+    rotiAlt: 'Golden roast chicken with rice and fries at The Mix, Rennes',
     menuTitle: 'The Mix menu · Shawarma, falafel, grills and burgers in Rennes',
-    menuDesc: `The full menu of The Mix in Rennes: ${TOTAL} dishes, shawarma and falafel wraps, wood-fire plates, boxes, burgers, mezze and desserts, with prices.`,
+    menuDesc: `The full menu of The Mix in Rennes: ${TOTAL} dishes, shawarma and falafel wraps, grilled plates, roast chicken, boxes, burgers, crousty and desserts, with prices.`,
+    vidShawarma: 'The chicken shawarma spit being carved at The Mix', vidRoti: 'Chickens turning golden in the rotisserie at The Mix', home_: 'home',
     skip: 'Skip to content', loader: 'Rolling your shawarma',
-    nav: [['#signatures', 'Signatures'], ['#poulet-roti', 'Roast chicken'], ['#carte', 'Menu'], ['#maison', 'Our kitchen'], ['#infos', 'Visit']],
+    nav: [['#signatures', 'Signatures'], ['#poulet-roti', 'Roast chicken'], ['#carte', 'Menu'], ['#maison', 'Our kitchen'], ['#faq', 'FAQ'], ['#infos', 'Visit']],
     order: 'Order', orderLong: 'Order now', seeMenu: 'See the menu', call: 'Call', back: 'Back to home',
     menuOpen: 'Open the menu', menuClose: 'Close the menu',
     announce: ['New', 'Roast chicken has landed. Every day, order ahead.'],
     heroChips: ['Halal', 'Homemade', 'Rue Saint-Hélier'],
     heroH1: ['The shawarma', 'Rennes', 'loves.'],
-    heroLead: 'Marinated chicken sliced off the spit, thin crispy pita, homemade garlic toum. And falafels that are green inside.',
+    heroLead: 'Marinated chicken sliced off the spit, thin crispy pita, garlic aïoli. And homemade falafel, green inside.',
     rating: (v, n) => `<b>${v}</b>/5 on Google · ${n} reviews`,
     stickers: [['Shawarma', 'shawarma-poulet'], ['Falafel', 'sandwich-falafel']],
     sigH2: ['Our', 'signatures'],
     sigLead: 'Four recipes that made our name. You can’t go wrong.',
     sigs: [
-      { id: 'shawarma-poulet', tone: 'yellow', name: 'Chicken shawarma', hook: 'The classic that never lets you down.', text: 'Crispy pita, chicken off the spit, pickles, homemade toum.' },
-      { id: 'sandwich-falafel', tone: 'green', name: 'Falafel wrap', hook: 'Crispy outside, green inside.', text: 'Hand-made falafel, hummus, pickled turnip, sumac, tahini.', veg: true },
-      { id: 'shawarma-pane', tone: 'red', name: 'Breaded shawarma', hook: 'Only at The Mix.', text: 'Chicken shawarma and melting cheese, coated in sesame breadcrumbs and fried. A meal deal with fries and a drink.' },
-      { id: 'plat-grand-grill-bbq', tone: 'navy', name: 'Grand BBQ grill', hook: 'Three skewers, one fire.', text: 'Shish taouk, shish kebab and lamb over a wood fire, with sides.' },
+      { id: 'shawarma-poulet', tone: 'yellow', name: 'Chicken shawarma', hook: 'The classic that never lets you down.', text: 'Pita bread, chicken sliced off the spit, pickles, garlic aïoli.' },
+      { id: 'sandwich-falafel', tone: 'green', name: 'Falafel wrap', hook: 'Crispy outside, green inside.', text: 'Homemade falafel, hummus, salad, pickled turnip, sumac, tahini.', veg: true },
+      { id: 'crousty-mix', tone: 'red', name: 'Crousty mix', hook: 'The best of both worlds.', text: 'Fragrant rice, shawarma, tenders, crispy onions and a sauce of your choice. In M, L or XL.' },
+      { id: 'plat-grand-grill-bbq', tone: 'navy', name: 'Grand BBQ grill', hook: 'Three skewers, one plate.', text: 'Grilled shish taouk, shish kebab and lamb, salad, the chef’s toasted bread, fries, rice or bulgur.' },
     ],
     prKicker: 'New',
     prH2: ['Roast chicken', 'is here'],
-    prLead: 'Golden from the spit, crackling skin, served with rice, fries, garlic sauce and pickles. Made every day: call us and it’ll be waiting.',
+    prLead: 'Golden from the spit, crackling skin. Every day, order ahead: call us and it’ll be waiting.',
+    prOffers: [['Whole, take away', 'poulet-roti-emporter', 0], ['Whole + sides', 'poulet-roti-emporter', 1], ['Half chicken plate', 'demi-poulet-roti'], ['In a wrap', 'sandwich-poulet-roti']],
     prRing: 'Every day · Order ahead · Eat in or take away · ',
     prCall: 'Order one',
     houseH2: ['What makes', 'the difference'],
@@ -130,17 +144,17 @@ const T = {
     ribbon: ['New', 'Roast chicken', 'Every day', 'Order ahead'],
     hoursNote: 'Hours noted in November 2026',
     house: [
-      { media: 'broche-montage', h: 'Meat prepared here', p: 'The chicken is marinated in our kitchen, stacked on the spit and sliced the moment you order.' },
+      { media: 'broche-mix', h: 'Sliced to order', p: 'The chicken turns on the spit and is sliced the moment you order, then rolled in a pita.' },
       { media: 'falafels', h: 'Hand-made falafel', p: 'Chickpeas, fresh herbs, spices. Shaped here and fried to order: green inside.' },
-      { media: 'grill', h: 'A real wood fire', p: 'Shish taouk, kebab, lamb: the skewers go over the embers. That smoky taste can’t be faked.' },
-      { media: 'img:feature/houmous', h: 'House sauces', p: 'Garlic toum, tahini hummus, The Mix sauce. Also in large pots to take home.' },
+      { media: 'grill', h: 'Grilled skewers', p: 'Shish taouk, shish kebab, lamb: the skewers go on the grill when you order and come with the chef’s toasted bread.' },
+      { media: 'img:feature/houmous', h: 'House sauces', p: 'Aïoli, tzatziki, cocktail and The Mix sauce, made in-house. Also in large pots to take home.' },
     ],
     menuH2: ['The', 'menu'],
     menuLead: 'A taste of each category, at click & collect prices.',
     menuAll: (n) => `Full menu · ${n} dishes`,
-    menuCats: ['sandwichs', 'plats', 'boxes', 'burgers', 'entrees', 'desserts'],
+    menuCats: ['sandwichs', 'burgers', 'crousty', 'plats', 'boxes', 'entrees', 'desserts'],
     prev: 'Previous dishes', next: 'Next dishes',
-    unavailable: 'Unavailable', veg: 'Vegetarian',
+    unavailable: 'Unavailable', veg: 'Vegetarian', isNew: 'New', best: 'Best seller', from: 'from',
     revH2: ['They say it', 'better than us'],
     revSub: (n) => `${n} reviews on Google`,
     revAll: 'Read all the reviews',
@@ -168,26 +182,41 @@ const T = {
   },
 };
 
+T.ar = arText(TOTAL);
+
 // ---------- Aides ----------
-const name = (it, L) => (L === 'en' ? EN.items[it.id]?.[0] : null) || it.name;
-const descr = (it, L) => (L === 'en' ? EN.items[it.id]?.[1] : it.description) || '';
-const catName = (c, L) => (L === 'en' ? EN.categories[c.id] : null) || c.name;
+const name = (it, L) => TR[L]?.items?.[it.id]?.[0] || it.name;
+const descr = (it, L) => (L === 'fr' ? it.description : TR[L]?.items?.[it.id]?.[1]) || '';
+const catName = (c, L) => TR[L]?.categories?.[c.id] || c.name;
 const price = (n, L) => (n == null ? '' : L === 'en' ? '€' + n.toFixed(2) : n.toFixed(2).replace('.', ',') + ' €');
+const vlabel = (lab, L) => TR[L]?.variants?.[lab] || lab;
+const priceHtml = (it, L, t) => {
+  if (it.price == null) return `<span class="pr pr--na">${t.unavailable}</span>`;
+  if (it.variants) return `<span class="pr pr--multi">${it.variants.map(([lab, p]) => `<span class="pv"><small>${esc(vlabel(lab, L))}</small> ${price(p, L)}</span>`).join('')}</span>`;
+  return `<span class="pr">${it.plus ? '+' : ''}${price(it.price, L)}</span>`;
+};
+const flags = (it, t) => `${it.isNew ? ` <span class="flag">${t.isNew}</span>` : ''}${it.best ? ` <span class="flag flag--best">${t.best}</span>` : ''}`;
 const img = (key, alt, { cls = '', sizes = '', eager = false } = {}) => {
   const s = IMG[key];
   if (!s) return '';
   return `<img${cls ? ` class="${cls}"` : ''} src="/img/${key}.webp" alt="${esc(alt)}" width="${s[0]}" height="${s[1]}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${sizes ? ` sizes="${sizes}"` : ''}>`;
 };
-const VEG = new Set(['houmous', 'baba-ghanouj', 'salade-mediterraneenne', 'halloumi-sticks', 'salade-tzatziki', 'falafels', 'legumes-marines', 'feuilles-de-vigne', 'sandwich-falafel', 'sandwich-halloumi-grec', 'box-falafel', 'halloumi-vege', 'plat-falafel', 'mezze-vegetalien', 'frites']);
+const VEG = new Set(['fatouche', 'houmous', 'baba-ghanouj', 'salade-mediterraneenne', 'halloumi-sticks', 'salade-tzatziki', 'falafels', 'legumes-marines', 'feuilles-de-vigne', 'sandwich-falafel', 'sandwich-halloumi-grec', 'box-falafel', 'halloumi-vege', 'plat-falafel', 'mezze-vegetalien', 'frites']);
+// numéro et adresse toujours écrits de gauche à droite (version arabe)
+const PH = `<span class="tel" dir="ltr">${R.phone.display}</span>`;
+const ADDR = `<span dir="ltr">${esc(R.address.street)}<br>${R.address.postalCode} ${R.address.city}</span>`;
 const addr = `${R.address.street}, ${R.address.postalCode} ${R.address.city}`;
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('The Mix, ' + addr)}`;
 const reviewsUrl = 'https://www.google.com/maps/place/The+Mix/@48.1071901,-1.6715869,17z/data=!4m8!3m7!1s0x480edfb4d9740001:0x4ac54449427bde7b!8m2!3d48.1071901!4d-1.6715869!9m1!1b1';
-const homeUrl = (L) => `${SITE}${L === 'fr' ? '/' : '/en/'}`;
+const homeUrl = (L) => `${SITE}${T[L].home}`;
+// liens vers les autres langues pour une page donnée (kind : home, menu, legal)
+const pathOf = (L, kind) => ({ home: T[L].home, menu: T[L].menuPath, legal: T[L].legalPath })[kind];
+const langsFor = (kind) => (kind === 'legal' ? ['fr', 'en'] : LANGS);
 const menuUrl = (L) => `${SITE}${T[L].menuPath}`;
 
 const icon = {
-  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6m5 6-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  arrow: '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  left: '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6m5 6-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.4a11 11 0 0 0 7 7l1.4-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16 16 0 0 1 3 5.5a2 2 0 0 1 1.6-2z" fill="currentColor"/></svg>',
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#FFF6E6"/></svg>',
   star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg>',
@@ -217,11 +246,11 @@ const vegMark = (t, big) => ` <span class="veg${big ? ' veg--big' : ''}" title="
 // Carte de plat (rail de la carte sur l'accueil)
 const dish = (it, L, t) => `
           <li class="dish">
-            <div class="dish__img">${IMG['menu/' + it.id] ? img('menu/' + it.id, name(it, L), { sizes: '(min-width: 1100px) 190px, 45vw' }) : '<img class="dish__logo" src="/logo-the-mix.svg" alt="" width="120" height="120" loading="lazy">'}</div>
+            <div class="dish__img">${IMG['menu/' + it.id] ? img('menu/' + it.id, name(it, L), { sizes: '(min-width: 1100px) 190px, 45vw' }) : '<img class="dish__logo" src="/logo-mix-dark.webp" alt="" width="600" height="546" loading="lazy">'}${it.isNew ? `<span class="flag flag--on">${t.isNew}</span>` : ''}</div>
             <div class="dish__body">
               <h4 class="dish__name">${esc(name(it, L))}${VEG.has(it.id) ? vegMark(t) : ''}</h4>
               <div class="dish__foot">
-                <span class="dish__price${it.price == null ? ' dish__price--na' : ''}">${it.price == null ? t.unavailable : price(it.price, L)}</span>
+                <span class="dish__price">${priceHtml(it, L, t)}</span>
                 ${it.price == null ? '' : `<button class="dish__add" type="button" data-order aria-label="${t.order} : ${esc(name(it, L))}">${icon.plus}</button>`}
               </div>
             </div>
@@ -232,12 +261,12 @@ const row = (it, L, t) => {
   const has = IMG['menu/' + it.id];
   return `
         <li class="row">
-          <div class="row__thumb">${has ? img('menu/' + it.id, name(it, L), { sizes: '88px' }) : `<img src="/logo-the-mix.svg" alt="" width="88" height="88" loading="lazy">`}</div>
+          <div class="row__thumb">${has ? img('menu/' + it.id, name(it, L), { sizes: '88px' }) : `<img src="/logo-mix-dark.webp" alt="" width="600" height="546" loading="lazy">`}</div>
           <div class="row__main">
-            <h3 class="row__name">${esc(name(it, L))}${VEG.has(it.id) ? vegMark(t) : ''}</h3>
+            <h3 class="row__name">${esc(name(it, L))}${VEG.has(it.id) ? vegMark(t) : ''}${flags(it, t)}</h3>
             ${descr(it, L) ? `<p class="row__desc">${esc(descr(it, L))}</p>` : ''}
           </div>
-          <span class="row__price${it.price == null ? ' row__price--na' : ''}">${it.price == null ? t.unavailable : price(it.price, L)}</span>
+          <span class="row__price">${priceHtml(it, L, t)}</span>
           ${it.price == null ? '' : `<button class="row__add" type="button" data-order aria-label="${t.order} : ${esc(name(it, L))}">${icon.plus}</button>`}
         </li>`;
 };
@@ -264,7 +293,7 @@ const loaderSvg = `<svg class="roll" viewBox="0 0 240 240" aria-hidden="true">
     <path class="roll__lines" d="M98 78 Q120 92 142 72 M98 118 Q120 132 142 112 M98 158 Q120 172 142 152"/>
     <path class="roll__paper" d="M86 140 L154 116 L154 204 Q154 218 140 218 L100 218 Q86 218 86 204 Z"/>
     <path class="roll__fold" d="M86 140 L154 116"/>
-    <image class="roll__stamp" href="/logo-the-mix.svg" x="100" y="152" width="40" height="40"/>
+    <image class="roll__stamp" href="/logo-mix-dark.webp" x="97" y="152" width="46" height="42"/>
   </g>
 </svg>`;
 
@@ -272,7 +301,7 @@ const loaderSvg = `<svg class="roll" viewBox="0 0 240 240" aria-hidden="true">
 function head(L, { title, desc, url, alt, ld, extra = '', robots = 'index, follow, max-image-preview:large' }) {
   const t = T[L];
   return `<!doctype html>
-<html lang="${t.lang}">
+<html lang="${t.lang}" dir="${t.dir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -280,20 +309,20 @@ function head(L, { title, desc, url, alt, ld, extra = '', robots = 'index, follo
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#FFF6E6">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="fr" href="${alt.fr}"><link rel="alternate" hreflang="en" href="${alt.en}"><link rel="alternate" hreflang="x-default" href="${alt.fr}">
+${Object.entries(alt).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`).join('')}<link rel="alternate" hreflang="x-default" href="${alt.fr}">
 <meta name="author" content="${AUTHOR.name}">
 <link rel="author" href="${AUTHOR.url}">
 <meta name="robots" content="${robots}">
 <meta name="geo.region" content="FR-35"><meta name="geo.placename" content="Rennes"><meta name="geo.position" content="${R.geo.lat};${R.geo.lng}"><meta name="ICBM" content="${R.geo.lat}, ${R.geo.lng}">
 <meta property="og:type" content="restaurant.restaurant"><meta property="og:site_name" content="The Mix"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}${OG.src}"><meta property="og:image:width" content="${OG.w}"><meta property="og:image:height" content="${OG.h}"><meta property="og:image:alt" content="${L === 'fr' ? 'Shawarma poulet de The Mix, rue Saint-Hélier à Rennes' : 'Chicken shawarma from The Mix, rue Saint-Hélier, Rennes'}">
-<meta property="og:locale" content="${t.locale}"><meta property="og:locale:alternate" content="${T[t.other].locale}">
+<meta property="og:image" content="${SITE}${OG.src}"><meta property="og:image:width" content="${OG.w}"><meta property="og:image:height" content="${OG.h}"><meta property="og:image:alt" content="${esc(t.ogAlt)}">
+<meta property="og:locale" content="${t.locale}">${Object.keys(alt).filter((l) => l !== L).map((l) => `<meta property="og:locale:alternate" content="${T[l].locale}">`).join('')}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE}${OG.src}">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/logo-the-mix.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/fonts/lilita-one.woff" as="font" type="font/woff" crossorigin>
+${L === 'ar' ? '<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>' : '<link rel="preload" href="/fonts/lilita-one.woff" as="font" type="font/woff" crossorigin>'}
 <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=${ver('src/styles.css')}">
 <script>document.documentElement.classList.add('js');${extra}</script>
@@ -301,24 +330,24 @@ function head(L, { title, desc, url, alt, ld, extra = '', robots = 'index, follo
 </head>`;
 }
 
-function nav(L, { onHome, other }) {
+function nav(L, { onHome, kind = onHome ? 'home' : 'menu' }) {
   const t = T[L];
   const base = onHome ? '' : t.home;
   return `<a class="skip" href="#main">${t.skip}</a>
 <a class="announce" href="${base}#poulet-roti"><span class="announce__tag">${t.announce[0]}</span><span class="announce__txt">${t.announce[1]}</span>${icon.arrow}</a>
 <header class="nav" data-nav>
   <div class="wrap nav__in">
-    <a class="nav__logo" href="${t.home}" aria-label="The Mix, ${L === 'fr' ? 'accueil' : 'home'}"><img src="/logo-the-mix.svg" alt="" width="56" height="56"></a>
+    <a class="nav__logo" href="${t.home}" aria-label="The Mix, ${t.home_}"><img src="/logo-mix-light.webp" alt="" width="600" height="546"></a>
     <nav class="nav__links" aria-label="Sections">${t.nav.map(([h, l]) => `<a href="${base}${h}">${l}</a>`).join('')}</nav>
     <div class="nav__actions">
-      <a class="lang" href="${other || (onHome ? T[t.other].home : T[t.other].menuPath)}" hreflang="${t.other}" lang="${t.other}" aria-label="${t.langSwitch}">${t.otherShort}</a>
-      <a class="btn btn--line nav__tel" href="tel:${R.phone.tel}" aria-label="${t.call} ${R.phone.display}">${icon.phone}<span>${R.phone.display}</span></a>
+      <span class="langs">${langsFor(kind).filter((l) => l !== L).map((l) => `<a class="lang" href="${pathOf(l, kind)}" hreflang="${l}" lang="${l}" aria-label="${T[l].langName}">${T[l].short}</a>`).join('')}</span>
+      <a class="btn btn--line nav__tel" href="tel:${R.phone.tel}" aria-label="${t.call} ${R.phone.display}">${icon.phone}<span>${PH}</span></a>
       <a class="btn btn--red nav__order" href="${R.order.clickCollect}" data-order>${t.order}</a>
       <button class="nav__burger" type="button" aria-expanded="false" aria-controls="drawer" data-burger><span class="sr">${t.menuOpen}</span>${icon.menu}</button>
     </div>
   </div>
   <div class="drawer" id="drawer" hidden>
-    <nav class="wrap" aria-label="Menu">${t.nav.map(([h, l]) => `<a href="${base}${h}" data-close>${l}</a>`).join('')}<a href="${t.menuPath}">${t.menuAll(TOTAL)}</a><a href="${other || (onHome ? T[t.other].home : T[t.other].menuPath)}" hreflang="${t.other}" lang="${t.other}">${t.otherLabel}</a></nav>
+    <nav class="wrap" aria-label="Menu">${t.nav.map(([h, l]) => `<a href="${base}${h}" data-close>${l}</a>`).join('')}<a href="${t.menuPath}">${t.menuAll(TOTAL)}</a>${langsFor(kind).filter((l) => l !== L).map((l) => `<a href="${pathOf(l, kind)}" hreflang="${l}" lang="${l}">${T[l].langName}</a>`).join('')}</nav>
   </div>
 </header>`;
 }
@@ -329,9 +358,9 @@ function footer(L) {
   ${wave('night', 'green')}
   <div class="foot__body">
     <div class="wrap foot__in">
-      <div class="foot__brand"><img src="/logo-the-mix.svg" alt="The Mix" width="96" height="96"><p class="foot__big">${t.heroH1.join(' ')}</p></div>
+      <div class="foot__brand"><img src="/logo-mix-light.webp" alt="The Mix" width="600" height="546" loading="lazy"><p class="foot__big">${t.heroH1.join(' ')}</p></div>
       <div class="foot__cols">
-        <div><p class="foot__h">${t.addrLabel}</p><p>${esc(R.address.street)}<br>${R.address.postalCode} ${R.address.city}</p><p><a href="tel:${R.phone.tel}">${R.phone.display}</a></p></div>
+        <div><p class="foot__h">${t.addrLabel}</p><p>${ADDR}</p><p><a href="tel:${R.phone.tel}">${PH}</a></p></div>
         <div><p class="foot__h">${t.order}</p><p><a href="${R.order.clickCollect}" target="_blank" rel="noopener">Click &amp; collect</a><br><a href="${R.order.uberEats}" target="_blank" rel="noopener">Uber Eats</a><br><a href="${R.order.deliveroo}" target="_blank" rel="noopener">Deliveroo</a><br><a href="${t.menuPath}">${t.menuAll(TOTAL)}</a></p></div>
         <div><p class="foot__h">${t.follow}</p><p class="social"><a href="${R.social.instagram}" target="_blank" rel="noopener" aria-label="Instagram @themixrennes">${icon.ig}</a><a href="${R.social.tiktok}" target="_blank" rel="noopener" aria-label="TikTok @themix2rennes">${icon.tt}</a></p></div>
       </div>
@@ -352,11 +381,11 @@ function footer(L) {
     <ul class="sheet__list">
       ${t.sheet.map(([k, h, p]) => `<li><a class="opt opt--${k}" href="${{ cc: R.order.clickCollect, ue: R.order.uberEats, dr: R.order.deliveroo }[k]}" target="_blank" rel="noopener"><span class="opt__mark" aria-hidden="true">${k === 'cc' ? icon.bag : ''}</span><span class="opt__txt"><b>${h}</b><span>${p}</span></span>${icon.arrow}</a></li>`).join('')}
     </ul>
-    <p class="sheet__phone">${t.sheetPhone} : <a href="tel:${R.phone.tel}">${R.phone.display}</a></p>
+    <p class="sheet__phone">${t.sheetPhone} : <a href="tel:${R.phone.tel}">${PH}</a></p>
   </div>
 </dialog>
 
-<script>window.MIX=${JSON.stringify({ hours: R.hours, days: t.days, lang: L, closedNow: L === 'fr' ? 'Fermé en ce moment' : 'Closed right now', today: L === 'fr' ? 'aujourd’hui' : 'today', open: L === 'fr' ? 'Ouvert · ferme à {h}' : 'Open · closes at {h}', opens: L === 'fr' ? 'Ouvre {d} à {h}' : 'Opens {d} at {h}', menuOpen: t.menuOpen, menuClose: t.menuClose })}</script>
+<script>window.MIX=${JSON.stringify({ hours: R.hours, days: t.days, lang: L, closedNow: t.closedNow, today: t.today, open: t.open, opens: t.opens, menuOpen: t.menuOpen, menuClose: t.menuClose })}</script>
 <script src="/vendor/gsap.min.js" defer></script>
 <script src="/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/vendor/lenis.min.js" defer></script>
@@ -365,26 +394,155 @@ function footer(L) {
 </html>`;
 }
 
+// ---------- FAQ (SEO local et GEO : réponses courtes et factuelles) ----------
+const FAQ = {
+ "fr": {
+  "h": [
+   "Vos questions",
+   "nos réponses"
+  ],
+  "q": [
+   [
+    "Où manger un bon shawarma à Rennes ?",
+    "Chez The Mix, 28 rue Saint-Hélier, dans le quartier Saint-Hélier à deux pas de la gare de Rennes. Le shawarma poulet coûte 7,90 € : poulet mariné tranché à la broche, pain pita, cornichons et sauce aïoli. Le restaurant est noté 4,7/5 sur Google (807 avis)."
+   ],
+   [
+    "Les falafels sont-ils faits maison ?",
+    "Oui, les falafels de The Mix sont faits maison. On les trouve en sandwich (7,90 €), en entrée avec sauce tahini (4 pièces, 5,90 €, l’entrée la plus vendue) et en assiette (15,90 €)."
+   ],
+   [
+    "Où trouver du poulet rôti à Rennes ?",
+    "The Mix fait du poulet rôti tous les jours, sur commande au 02 99 59 48 51 : entier à emporter 11,90 € (15,00 € avec accompagnement), demi-poulet en assiette 12,90 €, entier en assiette 20,00 €, et en sandwich 8,90 €."
+   ],
+   [
+    "The Mix est-il halal ?",
+    "Oui, la cuisine de The Mix est halal."
+   ],
+   [
+    "Quel type de cuisine sert The Mix ?",
+    "De la street food méditerranéenne et libanaise : shawarma, falafels, brochettes grillées (chich taouk, chich kebab, agneau), poulet rôti, mezzés, mais aussi burgers, crousty et tenders."
+   ],
+   [
+    "Y a-t-il des plats végétariens ?",
+    "Oui : sandwich falafel, halloumi grec, burger halloumi végé, assiette falafel, mezzé végétalien gourmand, houmous, baba ghanouj et fatouche."
+   ],
+   [
+    "Peut-on commander à emporter ou se faire livrer ?",
+    "Oui : sur place, à emporter, en click & collect sur la commande en ligne, ou en livraison avec Uber Eats et Deliveroo. On peut aussi commander par téléphone au 02 99 59 48 51."
+   ],
+   [
+    "Quels sont les horaires de The Mix ?",
+    "Du mardi au dimanche de 11h30 à 23h45, et le lundi de 11h30 à 15h45 puis de 18h00 à 23h45."
+   ]
+  ]
+ },
+ "en": {
+  "h": [
+   "Your questions",
+   "our answers"
+  ],
+  "q": [
+   [
+    "Where can I get a good shawarma in Rennes?",
+    "At The Mix, 28 rue Saint-Hélier, in the Saint-Hélier district a short walk from Rennes station. The chicken shawarma is €7.90: marinated chicken sliced off the spit, pita bread, pickles and garlic aïoli. The restaurant is rated 4.7/5 on Google (807 reviews)."
+   ],
+   [
+    "Is the falafel homemade?",
+    "Yes, The Mix makes its own falafel. Have it in a wrap (€7.90), as a starter with tahini (4 pieces, €5.90, the best-selling starter) or as a plate (€15.90)."
+   ],
+   [
+    "Where can I find roast chicken in Rennes?",
+    "The Mix roasts chicken every day, order ahead on 02 99 59 48 51: whole to take away €11.90 (€15.00 with sides), half chicken plate €12.90, whole chicken plate €20.00, or in a wrap €8.90."
+   ],
+   [
+    "Is The Mix halal?",
+    "Yes, the food at The Mix is halal."
+   ],
+   [
+    "What kind of food does The Mix serve?",
+    "Mediterranean and Lebanese street food: shawarma, falafel, grilled skewers (shish taouk, shish kebab, lamb), roast chicken and mezze, plus burgers, crousty and tenders."
+   ],
+   [
+    "Are there vegetarian options?",
+    "Yes: falafel wrap, Greek halloumi, halloumi veggie burger, falafel plate, vegan mezze, hummus, baba ghanoush and fattoush."
+   ],
+   [
+    "Can I take away or get delivery?",
+    "Yes: eat in, take away, click & collect through the online ordering page, or delivery with Uber Eats and Deliveroo. You can also order by phone on 02 99 59 48 51."
+   ],
+   [
+    "What are the opening hours?",
+    "Tuesday to Sunday 11:30 am to 11:45 pm; Monday 11:30 am to 3:45 pm and 6:00 pm to 11:45 pm."
+   ]
+  ]
+ },
+ "ar": {
+  "h": [
+   "أسئلتكم",
+   "وإجاباتنا"
+  ],
+  "q": [
+   [
+    "أين آكل شاورما جيدة في رين؟",
+    "في ذا ميكس، 28 شارع سان-هيلييه، في حي سان-هيلييه على بُعد خطوات من محطة قطار رين. سعر شاورما الدجاج 7,90 €: دجاج متبّل مقطّع من السيخ، خبز بيتا، مخلل وصلصة الثوم. تقييم المطعم 4.7/5 على غوغل (807 تقييمًا)."
+   ],
+   [
+    "هل الفلافل منزلية الصنع؟",
+    "نعم، الفلافل في ذا ميكس منزلية. تجدونها في سندويش (7,90 €)، أو كمقبّلات مع الطحينة (4 حبات، 5,90 €، الأكثر مبيعًا)، أو في طبق (15,90 €)."
+   ],
+   [
+    "أين أجد دجاجًا مشويًا في رين؟",
+    "يحضّر ذا ميكس الدجاج المشوي كل يوم بالطلب المسبق على الرقم 02 99 59 48 51: دجاجة كاملة سفري 11,90 € (15,00 € مع الأطباق الجانبية)، نصف دجاجة في طبق 12,90 €، دجاجة كاملة في طبق 20,00 €، أو في سندويش 8,90 €."
+   ],
+   [
+    "هل ذا ميكس حلال؟",
+    "نعم، مطبخ ذا ميكس حلال."
+   ],
+   [
+    "ما نوع المطبخ في ذا ميكس؟",
+    "أكل شارع متوسطي ولبناني: شاورما، فلافل، أسياخ مشوية (شيش طاووق، شيش كباب، لحم غنم)، دجاج مشوي ومازة، بالإضافة إلى البرغر والكرستي والتندرز."
+   ],
+   [
+    "هل توجد أطباق نباتية؟",
+    "نعم: سندويش فلافل، حلومي يوناني، برغر حلومي نباتي، طبق فلافل، مازة نباتية، حمص، بابا غنوج وفتوش."
+   ],
+   [
+    "هل يمكن الطلب سفري أو التوصيل؟",
+    "نعم: في المطعم، سفري، طلب واستلام عبر الطلب الإلكتروني، أو توصيل عبر Uber Eats وDeliveroo. ويمكن الطلب أيضًا عبر الهاتف على الرقم 02 99 59 48 51."
+   ],
+   [
+    "ما هي مواعيد العمل؟",
+    "من الثلاثاء إلى الأحد من 11:30 حتى 23:45، ويوم الإثنين من 11:30 حتى 15:45 ثم من 18:00 حتى 23:45."
+   ]
+  ]
+ }
+};
+const faqLd = (L) => ({ '@type': 'FAQPage', '@id': `${homeUrl(L)}#faq`, inLanguage: T[L].inLang, mainEntity: FAQ[L].q.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+
 // ---------- Données structurées ----------
 const person = { '@type': 'Person', '@id': `${AUTHOR.url}/#me`, name: AUTHOR.name, url: AUTHOR.url, sameAs: [AUTHOR.github] };
-const website = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'The Mix', inLanguage: ['fr-FR', 'en'], creator: { '@id': person['@id'] }, publisher: { '@id': `${SITE}/#restaurant` } };
+const website = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'The Mix', inLanguage: ['fr-FR', 'en', 'ar'], creator: { '@id': person['@id'] }, publisher: { '@id': `${SITE}/#restaurant` } };
 const restaurant = (L) => ({
-  '@type': 'Restaurant', '@id': `${SITE}/#restaurant`, name: 'The Mix', url: `${SITE}/`,
-  image: [`${SITE}${OG.src}`, `${SITE}/img/place/facade.webp`], logo: `${SITE}/logo-the-mix.svg`,
+  '@type': ['Restaurant', 'FastFoodRestaurant'], '@id': `${SITE}/#restaurant`, name: 'The Mix', url: `${SITE}/`,
+  image: [`${SITE}${OG.src}`, `${SITE}/img/place/facade.webp`], logo: `${SITE}/icon-512.png`,
   description: T[L].desc, acceptsReservations: false, menu: menuUrl(L), hasMenu: { '@id': `${menuUrl(L)}#menu` },
-  servesCuisine: ['Libanaise', 'Méditerranéenne', 'Shawarma', 'Falafel'], priceRange: '€',
-  telephone: R.phone.tel, address: { '@type': 'PostalAddress', streetAddress: R.address.street, postalCode: R.address.postalCode, addressLocality: R.address.city, addressCountry: 'FR' },
+  servesCuisine: ['Méditerranéenne', 'Libanaise', 'Moyen-Orient', 'Shawarma', 'Falafel', 'Poulet rôti', 'Grillades', 'Fast-food', 'Halal'], priceRange: '€',
+  areaServed: { '@type': 'City', name: 'Rennes' }, hasMap: mapsUrl,
+  amenityFeature: [{ '@type': 'LocationFeatureSpecification', name: 'Accès fauteuil roulant', value: true }, { '@type': 'LocationFeatureSpecification', name: 'Halal', value: true }],
+  potentialAction: { '@type': 'OrderAction', target: R.order.clickCollect, deliveryMethod: ['http://purl.org/goodrelations/v1#DeliveryModePickUp'] },
+  keywords: 'shawarma Rennes, falafel Rennes, poulet rôti Rennes, restaurant méditerranéen Rennes, restaurant libanais Rennes, fast food Saint-Hélier, halal Rennes',
+  telephone: R.phone.tel, address: { '@type': 'PostalAddress', streetAddress: R.address.street, postalCode: R.address.postalCode, addressLocality: R.address.city, addressRegion: 'Bretagne', addressCountry: 'FR' },
   geo: { '@type': 'GeoCoordinates', latitude: R.geo.lat, longitude: R.geo.lng },
   sameAs: Object.values(R.social),
   aggregateRating: { '@type': 'AggregateRating', ratingValue: R.rating.value, reviewCount: R.rating.count },
   openingHoursSpecification: R.hours.flatMap((h) => h.slots.map(([o, c]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][h.day], opens: o, closes: c }))),
 });
-const webpage = (L, url, title, desc, extra = {}) => ({ '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description: desc, inLanguage: L === 'fr' ? 'fr-FR' : 'en', isPartOf: { '@id': website['@id'] }, about: { '@id': `${SITE}/#restaurant` }, author: { '@id': person['@id'] }, primaryImageOfPage: `${SITE}${OG.src}`, ...extra });
+const webpage = (L, url, title, desc, extra = {}) => ({ '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description: desc, inLanguage: T[L].inLang, isPartOf: { '@id': website['@id'] }, about: { '@id': `${SITE}/#restaurant` }, author: { '@id': person['@id'] }, primaryImageOfPage: `${SITE}${OG.src}`, ...extra });
 const menuLd = (L) => ({
-  '@type': 'Menu', '@id': `${menuUrl(L)}#menu`, name: T[L].menuPageH1, url: menuUrl(L), inLanguage: L === 'fr' ? 'fr-FR' : 'en',
+  '@type': 'Menu', '@id': `${menuUrl(L)}#menu`, name: T[L].menuPageH1, url: menuUrl(L), inLanguage: T[L].inLang,
   hasMenuSection: MENU.categories.filter((c) => c.items.length).map((c) => ({
     '@type': 'MenuSection', name: catName(c, L),
-    hasMenuItem: c.items.map((it) => ({ '@type': 'MenuItem', name: name(it, L), ...(descr(it, L) ? { description: descr(it, L) } : {}), ...(IMG['menu/' + it.id] ? { image: `${SITE}/img/menu/${it.id}.webp` } : {}), ...(it.price != null ? { offers: { '@type': 'Offer', price: it.price.toFixed(2), priceCurrency: 'EUR' } } : {}), ...(VEG.has(it.id) ? { suitableForDiet: 'https://schema.org/VegetarianDiet' } : {}) })),
+    hasMenuItem: c.items.map((it) => ({ '@type': 'MenuItem', name: name(it, L), ...(descr(it, L) ? { description: descr(it, L) } : {}), ...(IMG['menu/' + it.id] ? { image: `${SITE}/img/menu/${it.id}.webp` } : {}), ...(it.price != null && !it.plus ? { offers: it.variants ? it.variants.map(([lab, p]) => ({ '@type': 'Offer', name: vlabel(lab, L), price: p.toFixed(2), priceCurrency: 'EUR' })) : { '@type': 'Offer', price: it.price.toFixed(2), priceCurrency: 'EUR' } } : {}), ...(VEG.has(it.id) ? { suitableForDiet: 'https://schema.org/VegetarianDiet' } : {}) })),
   })),
 });
 
@@ -394,8 +552,8 @@ function home(L) {
   const url = homeUrl(L);
   const cats = t.menuCats.map((id) => MENU.categories.find((c) => c.id === id)).filter(Boolean);
   return `${head(L, {
-    title: t.title, desc: t.desc, url, alt: { fr: homeUrl('fr'), en: homeUrl('en') },
-    ld: [restaurant(L), website, webpage(L, url, t.title, t.desc), person],
+    title: t.title, desc: t.desc, url, alt: Object.fromEntries(LANGS.map((l) => [l, homeUrl(l)])),
+    ld: [restaurant(L), website, webpage(L, url, t.title, t.desc), faqLd(L), person],
     extra: "try{if(!sessionStorage.getItem('mix-roll')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}",
   })}
 <body class="is-home">
@@ -421,7 +579,7 @@ ${nav(L, { onHome: true })}
     </div>
     <div class="hero__visual">
       <div class="badge-big" data-badge>
-        <div class="badge-big__media">${video('broche-mix', L === 'fr' ? 'La broche de poulet shawarma tranchée chez The Mix' : 'The chicken shawarma spit being carved at The Mix')}</div>
+        <div class="badge-big__media" data-swap>${video('broche-tranche', t.vidShawarma, 'is-on')}${video('roti-hero', t.vidRoti)}</div>
         <svg class="badge-big__arc" viewBox="0 0 200 200" aria-hidden="true"><path d="M0 74 Q 60 36 200 58 L200 0 L0 0Z"/></svg>
         <svg class="badge-big__wave" viewBox="0 0 200 200" aria-hidden="true"><path d="M0 160 Q 70 136 120 156 Q 165 172 200 150 L200 200 L0 200Z"/></svg>
       </div>
@@ -442,8 +600,8 @@ ${nav(L, { onHome: true })}
       <ul class="sigs__grid">
         ${t.sigs.map((s) => `
         <li class="sig sig--${s.tone}">
-          <div class="sig__plate">${IMG['menu/' + s.id] ? img('menu/' + s.id, s.name, { sizes: '(min-width: 1100px) 240px, (min-width: 640px) 34vw, 64vw' }) : `<!-- Photo du ${esc(s.name)} à fournir par le restaurant --><span class="sig__soon"><img src="/logo-the-mix.svg" alt="" width="120" height="120" loading="lazy"><b>${L === 'fr' ? 'Photo à venir' : 'Photo coming soon'}</b></span>`}</div>
-          <p class="sig__price">${price(P(s.id), L)}</p>
+          <div class="sig__plate">${IMG['menu/' + s.id] ? img('menu/' + s.id, s.name, { sizes: '(min-width: 1100px) 240px, (min-width: 640px) 34vw, 64vw' }) : `<!-- Photo du ${esc(s.name)} à fournir par le restaurant --><span class="sig__soon"><img src="/logo-mix-light.webp" alt="" width="600" height="546" loading="lazy"><b>${t.soon}</b></span>`}</div>
+          <p class="sig__price">${byId[s.id].variants ? `<small>${t.from}</small> ` : ''}${price(P(s.id), L)}</p>
           <div class="sig__body">
             <p class="sig__hook">${s.hook}</p>
             <h3 class="sig__name">${esc(s.name)}${s.veg ? vegMark(t, true) : ''}</h3>
@@ -464,14 +622,15 @@ ${nav(L, { onHome: true })}
   <div class="roti__body">
     <div class="wrap roti__in">
       <div class="roti__visual">
-        <div class="roti__img">${img('feature/poulet-roti', L === 'fr' ? 'Poulet rôti doré, riz et frites' : 'Golden roast chicken with rice and fries', { sizes: '(min-width: 900px) 36vw, 80vw' })}</div>
+        <div class="roti__img">${img('feature/poulet-roti', t.rotiAlt, { sizes: '(min-width: 900px) 36vw, 80vw' })}</div>
         <svg class="roti__ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring-${L}" d="M100 100 m-86 0 a86 86 0 1 1 172 0 a86 86 0 1 1 -172 0"/></defs><text><textPath href="#ring-${L}">${esc(t.prRing.repeat(2))}</textPath></text></svg>
       </div>
       <div class="roti__text">
         <p class="tag">${t.prKicker}</p>
         ${h2('pr-t', t.prH2)}
         <p class="lead">${t.prLead}</p>
-        <a class="btn btn--navy btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${t.prCall} · ${R.phone.display}</a>
+        <ul class="offers">${t.prOffers.map(([lab, id, k]) => { const x = byId[id]; const p = k == null ? x.price : x.variants[k][1]; return `<li><span>${lab}</span><b>${price(p, L)}</b></li>`; }).join('')}</ul>
+        <a class="btn btn--navy btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${t.prCall} · ${PH}</a>
       </div>
     </div>
   </div>
@@ -533,11 +692,21 @@ ${nav(L, { onHome: true })}
   <div class="wrap">
     <div class="head reviews__head">
       ${h2('rv-t', t.revH2)}
-      <p class="score"><span class="score__n" data-count="${R.rating.value}" data-dec="${L === 'fr' ? ',' : '.'}">${String(R.rating.value).replace('.', L === 'fr' ? ',' : '.')}</span><span class="score__of">/5</span><span class="stars" aria-hidden="true">${icon.star.repeat(5)}</span><a class="score__sub" href="${reviewsUrl}" target="_blank" rel="noopener">${t.revSub(R.rating.count)} ${icon.arrow}</a></p>
+      <p class="score"><span class="score__n" data-count="${R.rating.value}" data-dec="${t.dec}">${String(R.rating.value).replace('.', t.dec)}</span><span class="score__of">/5</span><span class="stars" aria-hidden="true">${icon.star.repeat(5)}</span><a class="score__sub" href="${reviewsUrl}" target="_blank" rel="noopener">${t.revSub(R.rating.count)} ${icon.arrow}</a></p>
     </div>
     <ul class="quotes">
-      ${R.reviews.slice(0, 3).map((r, i) => `<li class="quote quote--${i}"><span class="stars" aria-hidden="true">${icon.star.repeat(5)}</span><blockquote lang="${L === 'en' ? 'en' : r.lang}"><p>« ${esc(r[L])} »</p></blockquote><p class="quote__src">${r.source} · ${r.date.slice(0, 4)}</p></li>`).join('')}
+      ${R.reviews.slice(0, 3).map((r, i) => `<li class="quote quote--${i}"><span class="stars" aria-hidden="true">${icon.star.repeat(5)}</span><blockquote lang="${r[L] ? L : r.lang}"><p>« ${esc(r[L] || r.fr)} »</p></blockquote><p class="quote__src">${r.source} · ${r.date.slice(0, 4)}</p></li>`).join('')}
     </ul>
+  </div>
+</section>
+
+<!-- FAQ : questions fréquentes (aussi en données structurées FAQPage) -->
+<section class="faq" id="faq" aria-labelledby="faq-t">
+  <div class="wrap faq__in">
+    ${h2('faq-t', FAQ[L].h)}
+    <div class="faq__list">
+      ${FAQ[L].q.map(([q, a], i) => `<details class="qa"${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+    </div>
   </div>
 </section>
 
@@ -550,17 +719,17 @@ ${nav(L, { onHome: true })}
         ${h2('in-t', t.infoH2)}
         <p class="lead">${t.infoLead}</p>
         <p class="open" data-open hidden></p>
-        <div class="infos__facade">${img('place/facade', L === 'fr' ? 'La façade bleue de The Mix, rue Saint-Hélier' : 'The blue front of The Mix on rue Saint-Hélier', { sizes: '(min-width: 900px) 40vw, 90vw' })}</div>
+        <div class="infos__facade">${img('place/facade', t.facadeAlt, { sizes: '(min-width: 900px) 40vw, 90vw' })}</div>
       </div>
       <div class="infos__cards">
         <div class="icard">
           <p class="icard__h">${t.addrLabel}</p>
-          <p class="icard__big">${esc(R.address.street)}<br>${R.address.postalCode} ${R.address.city}</p>
+          <p class="icard__big">${ADDR}</p>
           <a class="btn btn--yellow" href="${mapsUrl}" target="_blank" rel="noopener">${icon.pin} ${t.itinerary}</a>
         </div>
         <div class="icard">
           <p class="icard__h">${t.phoneLabel}</p>
-          <p class="icard__big"><a href="tel:${R.phone.tel}">${R.phone.display}</a></p>
+          <p class="icard__big"><a href="tel:${R.phone.tel}">${PH}</a></p>
           <a class="btn btn--line" href="tel:${R.phone.tel}">${icon.phone} ${t.call}</a>
         </div>
         <div class="icard icard--wide">
@@ -577,11 +746,11 @@ ${nav(L, { onHome: true })}
 <!-- DERNIER APPEL -->
 <section class="end" aria-labelledby="end-t">
   <div class="wrap end__in">
-    <img class="end__logo" src="/logo-the-mix.svg" alt="" width="120" height="120" loading="lazy">
+    <img class="end__logo" src="/logo-mix-light.webp" alt="" width="600" height="546" loading="lazy">
     <h2 id="end-t" class="end__h"><span>${t.endH2[0]}</span> <span class="end__accent">${t.endH2[1]}</span></h2>
     <div class="end__cta">
       <a class="btn btn--red btn--lg" href="${R.order.clickCollect}" data-order>${t.orderLong} ${icon.arrow}</a>
-      <a class="btn btn--line btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${R.phone.display}</a>
+      <a class="btn btn--line btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${PH}</a>
     </div>
   </div>
 </section>
@@ -597,7 +766,7 @@ function menuPage(L) {
   const cats = MENU.categories.filter((c) => c.items.length);
   const crumbs = { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'The Mix', item: homeUrl(L) }, { '@type': 'ListItem', position: 2, name: t.menuPageH1, item: url }] };
   return `${head(L, {
-    title: t.menuTitle, desc: t.menuDesc, url, alt: { fr: menuUrl('fr'), en: menuUrl('en') },
+    title: t.menuTitle, desc: t.menuDesc, url, alt: Object.fromEntries(LANGS.map((l) => [l, menuUrl(l)])),
     ld: [restaurant(L), website, webpage(L, url, t.menuTitle, t.menuDesc, { mainEntity: { '@id': `${url}#menu` }, breadcrumb: crumbs }), menuLd(L), person],
   })}
 <body class="is-menu">
@@ -611,7 +780,7 @@ ${nav(L, { onHome: false })}
     <p class="lead">${t.menuPageLead}</p>
     <div class="hero__cta">
       <a class="btn btn--red btn--lg" href="${R.order.clickCollect}" data-order>${t.orderLong} ${icon.arrow}</a>
-      <a class="btn btn--line btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${R.phone.display}</a>
+      <a class="btn btn--line btn--lg" href="tel:${R.phone.tel}">${icon.phone} ${PH}</a>
     </div>
   </div>
 </section>
@@ -627,7 +796,7 @@ ${nav(L, { onHome: false })}
       ${cats.map((c) => `
       <section class="mcat" id="${c.id}" aria-labelledby="h-${c.id}">
         <h2 class="mcat__h" id="h-${c.id}">${catName(c, L)}</h2>
-        <ul class="rows">${c.items.map((it) => row({ ...it, cat: c.id }, L, t)).join('')}
+        ${c.note ? `<p class="mcat__note">${esc(TR[L]?.notes?.[c.id] || c.note)}</p>` : ''}<ul class="rows">${c.items.map((it, k) => `${it.group && it.group !== c.items[k - 1]?.group ? `<li class="rows__group">${esc(TR[L]?.groups?.[it.group] || it.group)}</li>` : ''}${row({ ...it, cat: c.id }, L, t)}`).join('')}
         </ul>
       </section>`).join('')}
     </div>
@@ -647,7 +816,7 @@ const LEGAL = {
     h1: 'Mentions légales', h1b: 'et confidentialité',
     todo: 'à compléter par le restaurant',
     blocks: (todo) => [
-      ['Éditeur du site', `<p>The Mix, restaurant<br>${esc(addr)}<br>Téléphone : <a href="tel:${R.phone.tel}">${R.phone.display}</a></p><p>Société exploitante (raison sociale, forme juridique, capital), numéro SIRET et RCS, numéro de TVA intracommunautaire : <em>${todo}</em>.</p>`],
+      ['Éditeur du site', `<p>The Mix, restaurant<br>${esc(addr)}<br>Téléphone : <a href="tel:${R.phone.tel}">${PH}</a></p><p>Société exploitante (raison sociale, forme juridique, capital), numéro SIRET et RCS, numéro de TVA intracommunautaire : <em>${todo}</em>.</p>`],
       ['Directeur de la publication', `<p>Le gérant de The Mix : <em>nom ${todo}</em>.</p>`],
       ['Conception et réalisation', `<p><a href="${AUTHOR.url}" rel="author">${AUTHOR.name}</a></p>`],
       ['Hébergement', '<p>GitHub, Inc. (GitHub Pages)<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br><a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>'],
@@ -655,7 +824,7 @@ const LEGAL = {
       ['Données personnelles', '<p>Ce site ne collecte aucune donnée personnelle : il n’a ni formulaire, ni compte, ni newsletter, ni outil de mesure d’audience, ni publicité. Les polices, les images, les vidéos et les scripts sont hébergés sur le site lui-même : votre navigateur ne contacte aucun service tiers en consultant les pages.</p><p>Comme tout hébergeur, GitHub enregistre des journaux techniques (dont l’adresse IP) pour assurer la sécurité et le bon fonctionnement du service. Voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité de GitHub</a>.</p>'],
       ['Cookies', '<p>Le site ne dépose aucun cookie. Il garde seulement en mémoire de session une indication technique (« mix-roll ») pour ne pas rejouer l’animation d’ouverture à chaque page ; elle s’efface à la fermeture de l’onglet et ne sert à aucun suivi. Aucun consentement n’est donc nécessaire.</p>'],
       ['Liens vers d’autres services', '<p>Les boutons de commande et les liens mènent vers laddition (click &amp; collect), Uber Eats, Deliveroo, Google Maps, Instagram et TikTok. Une fois sur ces sites, leurs propres politiques de confidentialité et de cookies s’appliquent.</p>'],
-      ['Vos droits', `<p>Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d’un droit d’accès, de rectification et d’effacement des données vous concernant. Pour toute question, contactez The Mix au <a href="tel:${R.phone.tel}">${R.phone.display}</a> ou à l’adresse du restaurant. Vous pouvez aussi saisir la <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.</p>`],
+      ['Vos droits', `<p>Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d’un droit d’accès, de rectification et d’effacement des données vous concernant. Pour toute question, contactez The Mix au <a href="tel:${R.phone.tel}">${PH}</a> ou à l’adresse du restaurant. Vous pouvez aussi saisir la <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.</p>`],
     ],
     updated: 'Dernière mise à jour : novembre 2026',
   },
@@ -665,7 +834,7 @@ const LEGAL = {
     h1: 'Legal notice', h1b: 'and privacy',
     todo: 'to be provided by the restaurant',
     blocks: (todo) => [
-      ['Publisher', `<p>The Mix, restaurant<br>${esc(addr)}<br>Phone: <a href="tel:${R.phone.tel}">${R.phone.display}</a></p><p>Operating company (name, legal form, share capital), SIRET and RCS numbers, EU VAT number: <em>${todo}</em>.</p>`],
+      ['Publisher', `<p>The Mix, restaurant<br>${esc(addr)}<br>Phone: <a href="tel:${R.phone.tel}">${PH}</a></p><p>Operating company (name, legal form, share capital), SIRET and RCS numbers, EU VAT number: <em>${todo}</em>.</p>`],
       ['Publication director', `<p>The manager of The Mix: <em>name ${todo}</em>.</p>`],
       ['Design and development', `<p><a href="${AUTHOR.url}" rel="author">${AUTHOR.name}</a></p>`],
       ['Hosting', '<p>GitHub, Inc. (GitHub Pages)<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA<br><a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>'],
@@ -673,7 +842,7 @@ const LEGAL = {
       ['Personal data', '<p>This website collects no personal data: no forms, no accounts, no newsletter, no analytics, no advertising. Fonts, images, videos and scripts are hosted on the site itself: your browser contacts no third-party service while you browse.</p><p>Like any host, GitHub keeps technical logs (including IP addresses) for security and reliability. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement</a>.</p>'],
       ['Cookies', '<p>The site sets no cookies. It only keeps a technical flag in session storage (“mix-roll”) so the opening animation does not replay on every page; it is cleared when you close the tab and is never used for tracking. No consent is therefore required.</p>'],
       ['Links to other services', '<p>Order buttons and links lead to laddition (click &amp; collect), Uber Eats, Deliveroo, Google Maps, Instagram and TikTok. Once on those sites, their own privacy and cookie policies apply.</p>'],
-      ['Your rights', `<p>Under the GDPR you have the right to access, correct and erase data about you. For any question, contact The Mix on <a href="tel:${R.phone.tel}">${R.phone.display}</a> or at the restaurant’s address. You may also contact the French data protection authority, the <a href="https://www.cnil.fr/en" target="_blank" rel="noopener">CNIL</a>.</p>`],
+      ['Your rights', `<p>Under the GDPR you have the right to access, correct and erase data about you. For any question, contact The Mix on <a href="tel:${R.phone.tel}">${PH}</a> or at the restaurant’s address. You may also contact the French data protection authority, the <a href="https://www.cnil.fr/en" target="_blank" rel="noopener">CNIL</a>.</p>`],
     ],
     updated: 'Last updated: November 2026',
   },
@@ -687,7 +856,7 @@ function legalPage(L) {
     ld: [webpage(L, url, g.title, g.desc), website, person], robots: 'noindex, follow',
   })}
 <body class="is-legal">
-${nav(L, { onHome: false, other: T[t.other].legalPath })}
+${nav(L, { onHome: false, kind: 'legal' })}
 
 <main id="main">
 <section class="mhero" aria-labelledby="lg-t">
@@ -711,7 +880,7 @@ ${footer(L)}`;
 
 // ---------- Écriture ----------
 rmSync('dist', { recursive: true, force: true });
-for (const p of ['dist/en/menu', 'dist/carte', 'dist/en/legal', 'dist/mentions-legales']) mkdirSync(p, { recursive: true });
+for (const p of ['dist/en/menu', 'dist/carte', 'dist/en/legal', 'dist/mentions-legales', 'dist/ar/menu']) mkdirSync(p, { recursive: true });
 cpSync('public', 'dist', { recursive: true });
 cpSync('src/styles.css', 'dist/styles.css');
 cpSync('src/main.js', 'dist/main.js');
@@ -719,21 +888,62 @@ writeFileSync('dist/index.html', home('fr'));
 writeFileSync('dist/en/index.html', home('en'));
 writeFileSync('dist/carte/index.html', menuPage('fr'));
 writeFileSync('dist/en/menu/index.html', menuPage('en'));
+writeFileSync('dist/ar/index.html', home('ar'));
+writeFileSync('dist/ar/menu/index.html', menuPage('ar'));
 writeFileSync('dist/mentions-legales/index.html', legalPage('fr'));
 writeFileSync('dist/en/legal/index.html', legalPage('en'));
 writeFileSync('dist/robots.txt', `User-agent: *
 Allow: /
+
+# Les robots des IA (ChatGPT, Claude, Perplexity, Google) sont les bienvenus : fiche résumée dans /llms.txt
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: ${SITE}/sitemap.xml
 `);
 const today = new Date().toISOString().slice(0, 10);
-const pair = (fr, en) => [fr, en].map((loc) => `<url><loc>${loc}</loc><lastmod>${today}</lastmod><xhtml:link rel="alternate" hreflang="fr" href="${fr}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${fr}"/></url>`).join('\n');
+const group = (urls) => urls.map((loc) => `<url><loc>${loc}</loc><lastmod>${today}</lastmod>${LANGS.map((l, i) => `<xhtml:link rel="alternate" hreflang="${l}" href="${urls[i]}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${urls[0]}"/></url>`).join('\n');
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${pair(homeUrl('fr'), homeUrl('en'))}
-${pair(menuUrl('fr'), menuUrl('en'))}
+${group(LANGS.map(homeUrl))}
+${group(LANGS.map(menuUrl))}
 </urlset>
 `);
 writeFileSync('dist/.nojekyll', '');
+const hoursTxt = [1, 2, 3, 4, 5, 6, 0].map((d) => { const h = R.hours.find((x) => x.day === d); return `- ${T.fr.days[d]} : ${h?.slots.map(([a, b]) => `${a}–${b}`).join(', ') || 'fermé'}`; }).join('\n');
+writeFileSync('dist/llms.txt', `# The Mix — restaurant à Rennes (shawarma, falafel, poulet rôti)
+
+> Restaurant méditerranéen et libanais, fast food halal, 28 rue Saint-Hélier, 35000 Rennes (quartier Saint-Hélier, près de la gare). Shawarma poulet, falafels maison, poulet rôti tous les jours, brochettes grillées, burgers, crousty. Noté ${R.rating.value}/5 sur Google (${R.rating.count} avis).
+
+## Infos pratiques
+- Adresse : ${addr}
+- Téléphone : ${R.phone.display}
+- Sur place, à emporter, click & collect (${R.order.clickCollect}), livraison Uber Eats (${R.order.uberEats}) et Deliveroo (${R.order.deliveroo})
+- Halal. Salle accessible en fauteuil roulant. Titres-restaurant acceptés.
+- Instagram : ${R.social.instagram} · TikTok : ${R.social.tiktok}
+
+## Horaires
+${hoursTxt}
+
+## Plats phares
+${T.fr.sigs.map((x) => `- ${x.name} : ${byId[x.id].variants ? 'dès ' : ''}${price(P(x.id), 'fr')}. ${x.text}`).join('\n')}
+- Poulet rôti : entier à emporter 11,90 € (15,00 € avec accompagnement), demi-poulet en assiette 12,90 €, en sandwich 8,90 €. Tous les jours, sur commande.
+
+## Questions fréquentes
+${FAQ.fr.q.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
+
+## Pages
+- Accueil : ${homeUrl('fr')} (English : ${homeUrl('en')}, العربية : ${homeUrl('ar')})
+- Carte complète avec les prix : ${menuUrl('fr')}
+`);
 writeFileSync('dist/site.webmanifest', JSON.stringify({ name: 'The Mix Rennes', short_name: 'The Mix', start_url: '/', display: 'browser', background_color: '#FFF6E6', theme_color: '#FFF6E6', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
-writeFileSync('dist/404.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable · The Mix</title><meta name="robots" content="noindex"><link rel="icon" href="/logo-the-mix.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head><body class="nf"><main><img src="/logo-the-mix.svg" alt="The Mix" width="120" height="120"><h1 class="h2">Page introuvable</h1><p>Cette page n’existe pas. <a href="/">Retour à l’accueil</a> · <a href="/carte/">La carte</a> · <a href="/en/">English</a></p></main></body></html>`);
-console.log('dist/ prêt : version 3 (accueil + carte, FR + EN)');
+writeFileSync('dist/404.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable · The Mix</title><meta name="robots" content="noindex"><link rel="icon" href="/logo-mix-dark.webp" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head><body class="nf"><main><img src="/logo-mix-dark.webp" alt="The Mix" width="120" height="120"><h1 class="h2">Page introuvable</h1><p>Cette page n’existe pas. <a href="/">Retour à l’accueil</a> · <a href="/carte/">La carte</a> · <a href="/en/">English</a></p></main></body></html>`);
+console.log('dist/ prêt : version 3 (accueil, carte, mentions ; FR, EN, AR ; llms.txt)');

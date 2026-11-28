@@ -1,105 +1,6 @@
 {
-  "source": "https://commande-en-ligne.laddition.com/commande-en-ligne/the-mix/carte",
-  "collectedAt": "2026-11-27",
-  "currency": "€",
-  "note": "Prix sur place / click & collect. Deliveroo / Uber Eats : environ +20 à 25 %.",
+  "source": "Tableaux du restaurant, 28 novembre 2026",
   "categories": [
-    {
-      "id": "entrees",
-      "name": "Entrées",
-      "items": [
-        {
-          "id": "frites",
-          "name": "Frites",
-          "price": 3.2,
-          "description": null,
-          "photo": "research/photos/laddition/frites.jpg"
-        },
-        {
-          "id": "houmous",
-          "name": "Houmous",
-          "price": 5.9,
-          "description": "Purée de pois-chiche et de tahini maison, huile d'olive.",
-          "photo": "research/photos/laddition/houmous.jpg"
-        },
-        {
-          "id": "baba-ghanouj",
-          "name": "Baba ghanouj",
-          "price": 5.9,
-          "description": "Purée d'aubergine grillée, huile d'olive.",
-          "photo": "research/photos/laddition/baba-ghanouj.jpg"
-        },
-        {
-          "id": "salade-mediterraneenne",
-          "name": "Salade méditerranéenne",
-          "price": 6.9,
-          "description": "Salade composée à la grecque, huile d'olive, féta grecque, menthe, mélasse de grenade.",
-          "photo": "research/photos/laddition/salade-mediterraneenne.jpg"
-        },
-        {
-          "id": "halloumi-sticks",
-          "name": "Halloumi sticks",
-          "price": 6.2,
-          "description": "Sticks de fromage halloumi panés et frits.",
-          "photo": "research/photos/laddition/halloumi-sticks.jpg"
-        },
-        {
-          "id": "salade-tzatziki",
-          "name": "Salade tzatziki",
-          "price": 5.9,
-          "description": "Salade de concombre frais, yaourt grec, menthe, ail.",
-          "photo": "research/photos/laddition/salade-tzatziki.jpg"
-        },
-        {
-          "id": "falafels",
-          "name": "Falafels",
-          "price": 5.9,
-          "description": "4 boulettes de falafels.",
-          "photo": "research/photos/laddition/falafels.jpg"
-        },
-        {
-          "id": "legumes-marines",
-          "name": "Légumes marinés",
-          "price": 2.9,
-          "description": "Mélange de légumes marinés.",
-          "photo": "research/photos/laddition/legumes-marines.jpg"
-        },
-        {
-          "id": "feuilles-de-vigne",
-          "name": "Feuilles de vigne farcies",
-          "price": 5.9,
-          "description": null,
-          "photo": null
-        },
-        {
-          "id": "kebes",
-          "name": "3 kébés",
-          "price": 6.9,
-          "description": null,
-          "photo": null
-        },
-        {
-          "id": "sambousseks",
-          "name": "3 sambousseks",
-          "price": 6.9,
-          "description": null,
-          "photo": null
-        }
-      ]
-    },
-    {
-      "id": "formules",
-      "name": "Formules",
-      "items": [
-        {
-          "id": "formule-sandwich",
-          "name": "Formule sandwich",
-          "price": 11.9,
-          "description": null,
-          "photo": null
-        }
-      ]
-    },
     {
       "id": "sandwichs",
       "name": "Sandwichs",
@@ -110,16 +11,7 @@
           "price": 7.9,
           "description": "Pain pita, cornichon, sauce aïoli.",
           "photo": "research/photos/laddition/shawarma-poulet.jpg",
-          "pain": "pita",
-          "emballage": "papier blanc A4"
-        },
-        {
-          "id": "chiche-taouk",
-          "name": "Chiche taouk",
-          "price": 8.9,
-          "description": "Filet de poulet mariné, frit, fromage, sauce The Mix.",
-          "photo": "research/photos/laddition/chiche-taouk.jpg",
-          "pain": "pita"
+          "group": "Classiques"
         },
         {
           "id": "gyros-poulet",
@@ -127,113 +19,157 @@
           "price": 7.9,
           "description": "Pain pita, tomate, salade, oignon, salade tzatziki au concombre.",
           "photo": "research/photos/laddition/gyros-poulet.jpg",
-          "pain": "pita",
-          "emballage": "papier aluminium"
+          "group": "Classiques"
+        },
+        {
+          "id": "sandwich-poulet-roti",
+          "name": "Poulet rôti",
+          "price": 8.9,
+          "description": "Pain pita, cornichon, frites, sauce aïoli.",
+          "photo": null,
+          "group": "Originaux",
+          "isNew": true
         },
         {
           "id": "le-berliner",
-          "name": "Le Berliner",
+          "name": "Le Berliner poulet",
           "price": 8.9,
-          "description": "Kebab poulet, pain rond, tomate, oignon, salade, sauce tzatziki, fromage féta.",
+          "description": "Kebab poulet, pain rond, tomate, salade, sauce tzatziki, fromage féta, chou rouge, oignon.",
           "photo": "research/photos/laddition/le-berliner.jpg",
-          "pain": "pain rond"
+          "group": "Originaux"
         },
         {
-          "id": "l-authentique",
-          "name": "L'authentique",
+          "id": "chiche-taouk",
+          "name": "Chich taouk",
           "price": 8.9,
-          "description": "Shawarma poulet, pain pita, fromage, poivrons, champignons, sauce aïoli.",
-          "photo": "research/photos/laddition/l-authentique.jpg",
-          "pain": "pita",
-          "emballage": "papier blanc A4"
+          "description": "Filet de poulet mariné, frites, fromage, sauce The Mix.",
+          "photo": "research/photos/laddition/chiche-taouk.jpg",
+          "group": "Originaux"
         },
         {
           "id": "sandwich-falafel",
-          "name": "Sandwich falafel",
+          "name": "Falafel",
           "price": 7.9,
-          "description": "Pain pita, houmous, salade composée, navet mariné, cornichon, sumac, sauce tahini.",
+          "description": "Houmous, salade composée, navet mariné, cornichon, sumac, sauce tahini. Falafels maison.",
           "photo": "research/photos/laddition/sandwich-falafel.jpg",
-          "pain": "pita",
-          "emballage": "papier kraft"
+          "group": "Végétariens"
         },
         {
           "id": "sandwich-halloumi-grec",
-          "name": "Sandwich halloumi grec",
+          "name": "Halloumi grec",
           "price": 7.9,
-          "description": "Fromage halloumi grec, huile d'olive de Grèce, menthe séchée, piment doux en paillettes.",
+          "description": "Fromage halloumi, huile d’olive de Grèce, menthe séchée, piment doux en paillettes.",
           "photo": "research/photos/laddition/sandwich-halloumi-grec.jpg",
-          "pain": "pain rond (comme le Berliner)"
-        },
-        {
-          "id": "shawarma-pane",
-          "name": "Shawarma pané",
-          "price": 13.9,
-          "description": "Poulet pané maison, fromage fondant, en pita. Vendu en formule : sandwich, frites et boisson 33 cl.",
-          "photo": "research/client/medias-yass/shawarma-pane.jpg",
-          "pain": "pita"
+          "group": "Végétariens"
         }
       ]
     },
     {
-      "id": "boxes",
-      "name": "Boxes",
+      "id": "formules",
+      "name": "Formule",
       "items": [
         {
-          "id": "box-falafel",
-          "name": "Box falafel",
-          "price": 9.9,
-          "description": "Falafels, salade, légumes marinés, sauce, pain pita frit.",
-          "photo": "research/photos/laddition/box-falafel.jpg"
+          "id": "formule",
+          "name": "The Mix formule",
+          "price": 4,
+          "description": "En plus d’un sandwich ou d’un burger : frites avec une sauce au choix (aïoli, tzatziki, cocktail, The Mix) et une boisson 33 cl ou une eau de source 50 cl.",
+          "photo": null,
+          "plus": true
+        }
+      ]
+    },
+    {
+      "id": "burgers",
+      "name": "Burgers",
+      "items": [
+        {
+          "id": "cheese-burger",
+          "name": "Cheese burger",
+          "price": 7.9,
+          "description": "Steak haché maison, cheddar, cornichon, salade, tomate.",
+          "photo": "research/photos/laddition/cheese-burger.jpg",
+          "variants": [
+            [
+              "Single",
+              7.9
+            ],
+            [
+              "Double",
+              11
+            ]
+          ]
         },
         {
-          "id": "box-shawarma",
-          "name": "Box shawarma",
-          "price": null,
-          "description": "Shawarma poulet, sauce, riz ou frites ou boulgour.",
-          "photo": "research/photos/laddition/box-shawarma.jpg",
-          "available": false
+          "id": "halloumi-vege",
+          "name": "Halloumi végé",
+          "price": 8.9,
+          "description": "Fromage halloumi grillé, galette de pommes de terre, tomate, salade, sauce du chef.",
+          "photo": "research/photos/laddition/halloumi-vege.jpg",
+          "variants": [
+            [
+              "Single",
+              8.9
+            ],
+            [
+              "Double",
+              11.4
+            ]
+          ]
         },
         {
-          "id": "box-brochette-agneau",
-          "name": "Box brochette d'agneau",
-          "price": 11.9,
-          "description": "1 brochette d'agneau, salade, sauce, riz ou frites ou boulgour.",
-          "photo": "research/photos/laddition/box-brochette-agneau.jpg"
-        },
-        {
-          "id": "box-chiche-taouk",
-          "name": "Box chiche taouk",
-          "price": 11.5,
-          "description": "1 brochette de chiche taouk, salade, sauce, riz ou frites ou boulgour.",
-          "photo": "research/photos/laddition/box-chiche-taouk.jpg"
-        },
-        {
-          "id": "box-chiche-kebab",
-          "name": "Box chiche kebab",
-          "price": 11.9,
-          "description": "1 brochette de shish kebab, salade, sauce, riz ou frites ou boulgour.",
-          "photo": "research/photos/laddition/box-chiche-kebab.jpg"
-        },
+          "id": "crispy-burger",
+          "name": "Crispy burger",
+          "price": 9.5,
+          "description": "Poulet pané maison, tomate, salade, sauce du chef.",
+          "photo": "research/photos/laddition/crispy-burger.jpg"
+        }
+      ]
+    },
+    {
+      "id": "crousty",
+      "name": "Crousty",
+      "items": [
         {
           "id": "crousty-original",
-          "name": "Crousty Original",
+          "name": "Crousty original",
           "price": 7,
-          "description": "Riz, poulet croustillant en morceaux, sauces, oignons frits.",
-          "photo": "research/photos/laddition/crousty.jpg"
+          "description": "Riz parfumé, tenders, oignons crispy et sauce au choix (piquante, sucrée ou sucrée piquante).",
+          "photo": "research/photos/laddition/crousty.jpg",
+          "variants": [
+            [
+              "M",
+              7
+            ],
+            [
+              "L",
+              8.5
+            ],
+            [
+              "XL",
+              10
+            ]
+          ]
         },
         {
           "id": "crousty-mix",
-          "name": "Crousty Mix",
+          "name": "Crousty mix",
           "price": 7.5,
-          "description": null,
-          "photo": "research/photos/laddition/crousty.jpg"
-        },
-        {
-          "id": "pasta-crousty",
-          "name": "Pasta Crousty",
-          "price": 7,
-          "description": "Pâtes, poulet croustillant en morceaux, sauces, oignons frits.",
-          "photo": "research/photos/laddition/pasta-crousty.jpg"
+          "description": "Riz parfumé, shawarma, tenders, oignons crispy et sauce au choix (piquante, sucrée ou sucrée piquante).",
+          "photo": "research/photos/laddition/crousty.jpg",
+          "variants": [
+            [
+              "M",
+              7.5
+            ],
+            [
+              "L",
+              8.9
+            ],
+            [
+              "XL",
+              10.9
+            ]
+          ]
         }
       ]
     },
@@ -245,145 +181,215 @@
           "id": "tenders",
           "name": "Tenders",
           "price": 6.9,
-          "description": "Tenders (filets) de poulet frit.",
-          "photo": "research/photos/laddition/tenders.jpg"
-        },
-        {
-          "id": "nuggets",
-          "name": "Nuggets",
-          "price": 5.5,
-          "description": null,
-          "photo": "research/photos/laddition/nuggets.jpg"
-        }
-      ]
-    },
-    {
-      "id": "burgers",
-      "name": "Burgers",
-      "items": [
-        {
-          "id": "zeus-burger",
-          "name": "Zeus burger",
-          "price": 10,
-          "description": "Shawarma veau, steak haché maison, fromage, cornichon, salade, tomate, sauce cocktail.",
-          "photo": "research/photos/laddition/zeus-burger.jpg"
-        },
-        {
-          "id": "crispy-burger",
-          "name": "Crispy burger",
-          "price": 9.5,
-          "description": "Poulet pané maison, fromage, salade, tomate, sauce du chef.",
-          "photo": "research/photos/laddition/crispy-burger.jpg"
-        },
-        {
-          "id": "cheese-burger",
-          "name": "Le cheese burger",
-          "price": 8.5,
-          "description": "Steak haché maison, cheddar, cornichon, salade, tomate, sauce cocktail.",
-          "photo": "research/photos/laddition/cheese-burger.jpg"
-        },
-        {
-          "id": "halloumi-beef",
-          "name": "Halloumi beef",
-          "price": 10,
-          "description": "Steak haché maison, halloumi grec grillé, salade, tomate, sauce du chef.",
-          "photo": "research/photos/laddition/halloumi-beef.jpg"
-        },
-        {
-          "id": "halloumi-vege",
-          "name": "Halloumi végé",
-          "price": 8.9,
-          "description": "Halloumi grec grillé, pommes paillasson, salade, tomate, sauce du chef.",
-          "photo": "research/photos/laddition/halloumi-vege.jpg"
+          "description": "Filets de poulet panés.",
+          "photo": "research/photos/laddition/tenders.jpg",
+          "variants": [
+            [
+              "4 pcs",
+              6.9
+            ],
+            [
+              "8 pcs",
+              12.9
+            ]
+          ]
         }
       ]
     },
     {
       "id": "plats",
       "name": "Plats",
+      "note": "Servis avec salade composée, pain toasté du chef, frites ou riz mariné ou boulgour pilavi, et sauce maison.",
       "items": [
         {
           "id": "plat-shawarma-poulet",
-          "name": "Plat shawarma poulet",
+          "name": "Shawarma poulet",
           "price": 14.5,
-          "description": "Shawarma poulet, salade composée, frites ou riz ou boulgour pilavi, pain toasté du chef, sauce maison.",
+          "description": "Viande de broche shawarma poulet.",
           "photo": "research/photos/laddition/plat-shawarma-poulet.jpg"
         },
         {
-          "id": "plat-falafel",
-          "name": "Plat falafel",
-          "price": 15.9,
-          "description": "5 falafels maison, houmous, salade composée, sauce tahini, légumes marinés, pain pita.",
-          "photo": "research/photos/laddition/plat-falafel.jpg"
-        },
-        {
           "id": "plat-chiche-kebab",
-          "name": "Plat chiche kebab",
+          "name": "Brochettes chich kebab",
           "price": 18.9,
-          "description": "2 brochettes shish kebab grillées au feu de bois, salade composée, frites ou riz mariné ou boulgour, pain toasté du chef, sauce maison.",
+          "description": "2 brochettes chich kebab grillées.",
           "photo": "research/photos/laddition/plat-chiche-kebab.jpg"
         },
         {
           "id": "plat-brochettes-agneau",
-          "name": "Plat brochettes d'agneau",
+          "name": "Brochettes d’agneau",
           "price": 18.9,
-          "description": "2 brochettes d'agneau grillées au feu de bois, mêmes accompagnements.",
+          "description": "2 brochettes d’agneau grillées.",
           "photo": "research/photos/laddition/plat-brochettes-agneau.jpg"
         },
         {
           "id": "plat-chiche-taouk",
-          "name": "Plat chiche taouk",
-          "price": 16.9,
-          "description": "2 brochettes chiche taouk grillées au feu de bois, mêmes accompagnements.",
+          "name": "Brochettes chich taouk",
+          "price": 15.9,
+          "description": "2 brochettes de poulet grillées.",
           "photo": "research/photos/laddition/plat-chiche-taouk.jpg"
         },
         {
           "id": "plat-grand-grill-bbq",
-          "name": "Plat grand grill BBQ",
-          "price": 21.95,
-          "description": "1 brochette chiche taouk, 1 shish kebab, 1 brochette d'agneau, grillées au feu de bois, mêmes accompagnements.",
+          "name": "Grand grill BBQ",
+          "price": 21,
+          "description": "1 brochette chich taouk, 1 brochette chich kebab, 1 brochette d’agneau.",
           "photo": "research/photos/laddition/plat-grand-grill-bbq.jpg"
+        },
+        {
+          "id": "demi-poulet-roti",
+          "name": "Demi-poulet rôti",
+          "price": 12.9,
+          "description": "Demi-poulet rôti.",
+          "photo": "research/client/poulet-roti-carre.jpg",
+          "isNew": true
+        },
+        {
+          "id": "poulet-roti-entier",
+          "name": "Poulet entier rôti",
+          "price": 20,
+          "description": "Poulet rôti entier.",
+          "photo": "research/client/poulet-roti-carre.jpg",
+          "isNew": true
+        },
+        {
+          "id": "plat-falafel",
+          "name": "Assiette falafel maison",
+          "price": 15.9,
+          "description": "4 falafels, houmous, salade composée, sauce tahini et pain pita.",
+          "photo": "research/photos/laddition/plat-falafel.jpg"
         },
         {
           "id": "mezze-vegetalien",
           "name": "Mezzé végétalien gourmand",
           "price": 15.9,
-          "description": "2 falafels, houmous, salade composée, baba ghanouj, feuilles de vigne farcies, pain pita.",
+          "description": "2 falafels, houmous, salade composée, baba ghanouj, feuilles de vigne farcies au riz et pain pita.",
           "photo": "research/photos/laddition/mezze-vegetalien.jpg"
         }
       ]
     },
     {
-      "id": "boissons",
-      "name": "Boissons",
+      "id": "exclusivites",
+      "name": "Exclusivités à emporter",
       "items": [
         {
-          "id": "eau",
-          "name": "Eau",
-          "price": 2,
-          "description": null,
-          "photo": null
+          "id": "poulet-roti-emporter",
+          "name": "Poulet rôti entier",
+          "price": 11.9,
+          "description": "Uniquement à emporter.",
+          "photo": "research/client/poulet-roti-carre.jpg",
+          "isNew": true,
+          "variants": [
+            [
+              "Seul",
+              11.9
+            ],
+            [
+              "+ accompagnement",
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boxes",
+      "name": "Boxes",
+      "items": [
+        {
+          "id": "box-shawarma",
+          "name": "Shawarma box",
+          "price": 9.9,
+          "description": "Shawarma poulet, sauce, riz ou frites ou boulgour.",
+          "photo": "research/photos/laddition/box-shawarma.jpg"
         },
         {
-          "id": "soda-33",
-          "name": "Boisson gazeuse 33 cl",
-          "price": 2.5,
-          "description": null,
-          "photo": null
+          "id": "box-chiche-kebab",
+          "name": "Chich kebab",
+          "price": 11.9,
+          "description": "1 brochette, salade, sauce, riz ou frites ou boulgour.",
+          "photo": "research/photos/laddition/box-chiche-kebab.jpg"
         },
         {
-          "id": "soda-50",
-          "name": "Boisson gazeuse 50 cl",
-          "price": 3.5,
-          "description": null,
-          "photo": null
+          "id": "box-chiche-taouk",
+          "name": "Box chich taouk",
+          "price": 11.5,
+          "description": "1 brochette, salade, sauce, riz ou frites ou boulgour.",
+          "photo": "research/photos/laddition/box-chiche-taouk.jpg"
         },
         {
-          "id": "barbican",
-          "name": "Barbican",
-          "price": 3.5,
-          "description": null,
-          "photo": null
+          "id": "box-brochette-agneau",
+          "name": "Brochette d’agneau",
+          "price": 11.9,
+          "description": "1 brochette, salade, sauce, riz ou frites ou boulgour.",
+          "photo": "research/photos/laddition/box-brochette-agneau.jpg"
+        }
+      ]
+    },
+    {
+      "id": "entrees",
+      "name": "Entrées maison",
+      "items": [
+        {
+          "id": "falafels",
+          "name": "Falafels maison",
+          "price": 5.9,
+          "description": "4 boulettes et sauce tahini. Le plus vendu.",
+          "photo": "research/photos/laddition/falafels.jpg",
+          "best": true
+        },
+        {
+          "id": "houmous",
+          "name": "Houmous",
+          "price": 5.9,
+          "description": "",
+          "photo": "research/photos/laddition/houmous.jpg"
+        },
+        {
+          "id": "baba-ghanouj",
+          "name": "Baba ghanouj",
+          "price": 5.9,
+          "description": "",
+          "photo": "research/photos/laddition/baba-ghanouj.jpg"
+        },
+        {
+          "id": "fatouche",
+          "name": "Fatouche",
+          "price": 6.9,
+          "description": "",
+          "photo": null,
+          "isNew": true
+        },
+        {
+          "id": "halloumi-sticks",
+          "name": "Halloumi sticks",
+          "price": 6.2,
+          "description": "",
+          "photo": "research/photos/laddition/halloumi-sticks.jpg"
+        },
+        {
+          "id": "legumes-marines",
+          "name": "Légumes marinés",
+          "price": 3.2,
+          "description": "",
+          "photo": "research/photos/laddition/legumes-marines.jpg"
+        },
+        {
+          "id": "frites",
+          "name": "Frites",
+          "price": 2.9,
+          "description": "",
+          "photo": "research/photos/laddition/frites.jpg",
+          "variants": [
+            [
+              "Petite",
+              2.9
+            ],
+            [
+              "Grande",
+              4.9
+            ]
+          ]
         }
       ]
     },
@@ -392,51 +398,131 @@
       "name": "Desserts",
       "items": [
         {
-          "id": "maxi-cookie",
-          "name": "Maxi cookie",
-          "price": 2.5,
-          "description": null,
-          "photo": "research/photos/laddition/maxi-cookie.jpg"
-        },
-        {
-          "id": "muffin",
-          "name": "Muffin",
-          "price": 2.5,
-          "description": null,
-          "photo": "research/photos/laddition/muffin.jpg"
-        },
-        {
           "id": "gateau-3-chocolats",
           "name": "Gâteau mousse 3 chocolats",
           "price": 3.9,
-          "description": null,
+          "description": "",
           "photo": "research/photos/laddition/gateau-3-chocolats.jpg"
         },
         {
           "id": "tarte-daim",
           "name": "Tarte Daim",
           "price": 3.5,
-          "description": null,
+          "description": "",
           "photo": "research/photos/laddition/tarte-daim.jpg"
         },
         {
-          "id": "patisserie-mediterraneenne",
-          "name": "Pâtisserie méditerranéenne",
-          "price": 5.5,
-          "description": null,
-          "photo": "research/photos/laddition/patisserie-mediterraneenne.jpg"
+          "id": "tiramisu",
+          "name": "Tiramisu",
+          "price": 3.5,
+          "description": "",
+          "photo": null,
+          "isNew": true
+        },
+        {
+          "id": "glace-italienne",
+          "name": "Glace italienne",
+          "price": 3,
+          "description": "",
+          "photo": null,
+          "isNew": true,
+          "variants": [
+            [
+              "Petite",
+              3
+            ],
+            [
+              "Grande",
+              5.9
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boissons",
+      "name": "Boissons",
+      "items": [
+        {
+          "id": "soda",
+          "name": "Boissons gazeuses",
+          "price": 2,
+          "description": "Coca-Cola, Sprite, Fuze Tea, Tropico, Minute Maid, Pepsi, 7up, Lipton, Oasis, Orangina, Fanta, Schweppes…",
+          "photo": null,
+          "variants": [
+            [
+              "33 cl",
+              2
+            ],
+            [
+              "50 cl",
+              3.2
+            ]
+          ]
+        },
+        {
+          "id": "eau",
+          "name": "Eau 50 cl",
+          "price": 1.5,
+          "description": "",
+          "photo": null,
+          "variants": [
+            [
+              "Source",
+              1.5
+            ],
+            [
+              "Gazeuse",
+              3.2
+            ]
+          ]
+        },
+        {
+          "id": "ayran",
+          "name": "Ayran yogurt",
+          "price": 2.9,
+          "description": "",
+          "photo": null
+        },
+        {
+          "id": "smoothies",
+          "name": "Smoothies",
+          "price": 5.9,
+          "description": "Green melon (kiwi, mangue, melon, ananas), Bloody berry (framboise, fraise, mûre), Spring fever (mangue, framboise), Pina tropic (papaye, ananas, mangue), Sweet banana (banane, fraise), Red sunset (fraise, mangue).",
+          "photo": null
+        },
+        {
+          "id": "the",
+          "name": "Thé classique",
+          "price": 1.8,
+          "description": "",
+          "photo": null
+        },
+        {
+          "id": "cafe",
+          "name": "Café",
+          "price": 1.8,
+          "description": "",
+          "photo": null
         }
       ]
     },
     {
       "id": "sauces",
-      "name": "Grand pot de sauce maison",
+      "name": "Sauces maison",
       "items": [
         {
+          "id": "petite-sauce",
+          "name": "Petite sauce",
+          "price": 0.4,
+          "description": "Aïoli, tzatziki, cocktail ou The Mix.",
+          "photo": null
+        },
+        {
           "id": "grand-pot-sauce",
-          "name": "Grand pot de sauce maison",
-          "price": 2.5,
-          "description": "Au choix : aïoli, tzatziki, cocktail, The Mix.",
+          "name": "Grand pot de sauce",
+          "price": 2.9,
+          "description": "Aïoli, tzatziki, cocktail ou The Mix.",
           "photo": "research/photos/laddition/grand-pot-sauce.jpg"
         }
       ]

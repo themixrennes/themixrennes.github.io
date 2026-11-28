@@ -1,224 +1,222 @@
 {
   "categories": {
-    "entrees": "Starters",
-    "formules": "Meal deals",
     "sandwichs": "Sandwiches",
-    "boxes": "Boxes",
-    "poulet-frit": "Fried chicken",
+    "formules": "Meal deal",
     "burgers": "Burgers",
+    "crousty": "Crousty",
+    "poulet-frit": "Fried chicken",
     "plats": "Plates",
-    "boissons": "Drinks",
+    "exclusivites": "Take-away specials",
+    "boxes": "Boxes",
+    "entrees": "Homemade starters",
     "desserts": "Desserts",
-    "sauces": "House sauce"
+    "boissons": "Drinks",
+    "sauces": "House sauces"
+  },
+  "groups": {
+    "Classiques": "Classics",
+    "Originaux": "Originals",
+    "Végétariens": "Vegetarian"
+  },
+  "notes": {
+    "plats": "Served with mixed salad, the chef’s toasted bread, fries or marinated rice or bulgur pilaf, and house sauce."
+  },
+  "variants": {
+    "Petite": "Small",
+    "Grande": "Large",
+    "Seul": "On its own",
+    "+ accompagnement": "+ sides",
+    "Source": "Still",
+    "Gazeuse": "Sparkling"
   },
   "items": {
-    "frites": [
-      "Fries",
-      null
-    ],
-    "houmous": [
-      "Hummus",
-      "Homemade chickpea and tahini purée, olive oil."
-    ],
-    "baba-ghanouj": [
-      "Baba ghanoush",
-      "Grilled aubergine purée, olive oil."
-    ],
-    "salade-mediterraneenne": [
-      "Mediterranean salad",
-      "Greek-style salad, olive oil, Greek feta, mint, pomegranate molasses."
-    ],
-    "halloumi-sticks": [
-      "Halloumi sticks",
-      "Breaded, fried halloumi cheese sticks."
-    ],
-    "salade-tzatziki": [
-      "Tzatziki",
-      "Fresh cucumber, Greek yoghurt, mint, garlic."
-    ],
-    "falafels": [
-      "Falafels",
-      "4 falafel balls."
-    ],
-    "legumes-marines": [
-      "Pickled vegetables",
-      "Mixed pickled vegetables."
-    ],
-    "feuilles-de-vigne": [
-      "Stuffed vine leaves",
-      null
-    ],
-    "kebes": [
-      "3 kibbeh",
-      null
-    ],
-    "sambousseks": [
-      "3 sambousek",
-      null
-    ],
-    "formule-sandwich": [
-      "Sandwich meal deal",
-      null
-    ],
     "shawarma-poulet": [
       "Chicken shawarma",
-      "Pita, pickles, garlic sauce."
-    ],
-    "chiche-taouk": [
-      "Shish taouk",
-      "Marinated chicken fillet, fried, cheese, The Mix sauce."
+      "Pita bread, pickles, garlic aïoli."
     ],
     "gyros-poulet": [
       "Chicken gyros",
-      "Pita, tomato, lettuce, onion, cucumber tzatziki."
+      "Pita bread, tomato, lettuce, onion, cucumber tzatziki."
+    ],
+    "sandwich-poulet-roti": [
+      "Roast chicken",
+      "Pita bread, pickles, fries, garlic aïoli."
     ],
     "le-berliner": [
-      "The Berliner",
-      "Chicken kebab, round bread, tomato, onion, lettuce, tzatziki, feta."
+      "Chicken Berliner",
+      "Chicken kebab, round bread, tomato, lettuce, tzatziki, feta, red cabbage, onion."
     ],
-    "l-authentique": [
-      "L'authentique",
-      "Chicken shawarma, pita, cheese, peppers, mushrooms, garlic sauce."
+    "chiche-taouk": [
+      "Shish taouk",
+      "Marinated chicken fillet, fries, cheese, The Mix sauce."
     ],
     "sandwich-falafel": [
-      "Falafel wrap",
-      "Pita, hummus, mixed salad, pickled turnip, pickles, sumac, tahini."
+      "Falafel",
+      "Hummus, mixed salad, pickled turnip, pickles, sumac, tahini. Homemade falafel."
     ],
     "sandwich-halloumi-grec": [
-      "Greek halloumi sandwich",
-      "Greek halloumi, Greek olive oil, dried mint, mild chilli flakes."
+      "Greek halloumi",
+      "Halloumi cheese, Greek olive oil, dried mint, mild chilli flakes."
     ],
-    "shawarma-pane": [
-      "Breaded shawarma",
-      "Homemade breaded chicken, melting cheese, in pita. Sold as a meal: wrap, fries and 33 cl drink."
-    ],
-    "box-falafel": [
-      "Falafel box",
-      "Falafels, salad, pickled vegetables, sauce, fried pita."
-    ],
-    "box-shawarma": [
-      "Shawarma box",
-      "Chicken shawarma, sauce, rice, fries or bulgur."
-    ],
-    "box-brochette-agneau": [
-      "Lamb skewer box",
-      "1 lamb skewer, salad, sauce, rice, fries or bulgur."
-    ],
-    "box-chiche-taouk": [
-      "Shish taouk box",
-      "1 shish taouk skewer, salad, sauce, rice, fries or bulgur."
-    ],
-    "box-chiche-kebab": [
-      "Shish kebab box",
-      "1 shish kebab skewer, salad, sauce, rice, fries or bulgur."
-    ],
-    "crousty-original": [
-      "Crousty Original",
-      "Rice, crispy chicken pieces, sauces, fried onions."
-    ],
-    "crousty-mix": [
-      "Crousty Mix",
-      null
-    ],
-    "pasta-crousty": [
-      "Pasta Crousty",
-      "Pasta, crispy chicken pieces, sauces, fried onions."
-    ],
-    "tenders": [
-      "Tenders",
-      "Fried chicken fillets."
-    ],
-    "nuggets": [
-      "Nuggets",
-      null
-    ],
-    "zeus-burger": [
-      "Zeus burger",
-      "Veal shawarma, homemade beef patty, cheese, pickles, lettuce, tomato, cocktail sauce."
-    ],
-    "crispy-burger": [
-      "Crispy burger",
-      "Homemade breaded chicken, cheese, lettuce, tomato, chef's sauce."
+    "formule": [
+      "The Mix meal deal",
+      "On top of a sandwich or burger: fries with a sauce of your choice (aïoli, tzatziki, cocktail, The Mix) and a 33 cl drink or 50 cl still water."
     ],
     "cheese-burger": [
       "Cheeseburger",
-      "Homemade beef patty, cheddar, pickles, lettuce, tomato, cocktail sauce."
-    ],
-    "halloumi-beef": [
-      "Halloumi beef",
-      "Homemade beef patty, grilled Greek halloumi, lettuce, tomato, chef's sauce."
+      "Homemade beef patty, cheddar, pickles, lettuce, tomato."
     ],
     "halloumi-vege": [
       "Halloumi veggie",
-      "Grilled Greek halloumi, hash brown, lettuce, tomato, chef's sauce."
+      "Grilled halloumi, hash brown, tomato, lettuce, chef’s sauce."
+    ],
+    "crispy-burger": [
+      "Crispy burger",
+      "Homemade breaded chicken, tomato, lettuce, chef’s sauce."
+    ],
+    "crousty-original": [
+      "Crousty original",
+      "Fragrant rice, tenders, crispy onions and a sauce of your choice (hot, sweet or sweet and hot)."
+    ],
+    "crousty-mix": [
+      "Crousty mix",
+      "Fragrant rice, shawarma, tenders, crispy onions and a sauce of your choice (hot, sweet or sweet and hot)."
+    ],
+    "tenders": [
+      "Tenders",
+      "Breaded chicken fillets."
     ],
     "plat-shawarma-poulet": [
       "Chicken shawarma plate",
-      "Chicken shawarma, mixed salad, fries, rice or bulgur pilaf, chef's toasted bread, house sauce."
-    ],
-    "plat-falafel": [
-      "Falafel plate",
-      "5 homemade falafels, hummus, mixed salad, tahini, pickled vegetables, pita."
+      "Chicken shawarma off the spit."
     ],
     "plat-chiche-kebab": [
-      "Shish kebab plate",
-      "2 shish kebab skewers grilled over a wood fire, salad, fries, rice or bulgur, toasted bread, house sauce."
+      "Shish kebab skewers",
+      "2 grilled shish kebab skewers."
     ],
     "plat-brochettes-agneau": [
-      "Lamb skewer plate",
-      "2 lamb skewers grilled over a wood fire, same sides."
+      "Lamb skewers",
+      "2 grilled lamb skewers."
     ],
     "plat-chiche-taouk": [
-      "Shish taouk plate",
-      "2 shish taouk skewers grilled over a wood fire, same sides."
+      "Shish taouk skewers",
+      "2 grilled chicken skewers."
     ],
     "plat-grand-grill-bbq": [
-      "Grand BBQ grill plate",
-      "1 shish taouk, 1 shish kebab, 1 lamb skewer, wood-fire grilled, same sides."
+      "Grand BBQ grill",
+      "1 shish taouk, 1 shish kebab and 1 lamb skewer."
+    ],
+    "demi-poulet-roti": [
+      "Half roast chicken",
+      "Half roast chicken."
+    ],
+    "poulet-roti-entier": [
+      "Whole roast chicken",
+      "Whole roast chicken."
+    ],
+    "plat-falafel": [
+      "Homemade falafel plate",
+      "4 falafels, hummus, mixed salad, tahini and pita bread."
     ],
     "mezze-vegetalien": [
-      "Vegan mezze platter",
-      "2 falafels, hummus, mixed salad, baba ghanoush, stuffed vine leaves, pita."
+      "Vegan mezze feast",
+      "2 falafels, hummus, mixed salad, baba ghanoush, rice-stuffed vine leaves and pita bread."
     ],
-    "eau": [
-      "Water",
-      null
+    "poulet-roti-emporter": [
+      "Whole roast chicken",
+      "Take away only."
     ],
-    "soda-33": [
-      "Soft drink 33 cl",
-      null
+    "box-shawarma": [
+      "Shawarma box",
+      "Chicken shawarma, sauce, rice or fries or bulgur."
     ],
-    "soda-50": [
-      "Soft drink 50 cl",
-      null
+    "box-chiche-kebab": [
+      "Shish kebab box",
+      "1 skewer, salad, sauce, rice or fries or bulgur."
     ],
-    "barbican": [
-      "Barbican",
-      null
+    "box-chiche-taouk": [
+      "Shish taouk box",
+      "1 skewer, salad, sauce, rice or fries or bulgur."
     ],
-    "maxi-cookie": [
-      "Maxi cookie",
-      null
+    "box-brochette-agneau": [
+      "Lamb skewer box",
+      "1 skewer, salad, sauce, rice or fries or bulgur."
     ],
-    "muffin": [
-      "Muffin",
-      null
+    "falafels": [
+      "Homemade falafel",
+      "4 balls and tahini sauce. Our best seller."
+    ],
+    "houmous": [
+      "Hummus",
+      ""
+    ],
+    "baba-ghanouj": [
+      "Baba ghanoush",
+      ""
+    ],
+    "fatouche": [
+      "Fattoush",
+      ""
+    ],
+    "halloumi-sticks": [
+      "Halloumi sticks",
+      ""
+    ],
+    "legumes-marines": [
+      "Pickled vegetables",
+      ""
+    ],
+    "frites": [
+      "Fries",
+      ""
     ],
     "gateau-3-chocolats": [
       "Triple chocolate mousse cake",
-      null
+      ""
     ],
     "tarte-daim": [
       "Daim tart",
-      null
+      ""
     ],
-    "patisserie-mediterraneenne": [
-      "Mediterranean pastry",
-      null
+    "tiramisu": [
+      "Tiramisu",
+      ""
+    ],
+    "glace-italienne": [
+      "Soft-serve ice cream",
+      ""
+    ],
+    "soda": [
+      "Soft drinks",
+      "Coca-Cola, Sprite, Fuze Tea, Tropico, Minute Maid, Pepsi, 7up, Lipton, Oasis, Orangina, Fanta, Schweppes…"
+    ],
+    "eau": [
+      "Water 50 cl",
+      ""
+    ],
+    "ayran": [
+      "Ayran yoghurt drink",
+      ""
+    ],
+    "smoothies": [
+      "Smoothies",
+      "Green melon (kiwi, mango, melon, pineapple), Bloody berry (raspberry, strawberry, blackberry), Spring fever (mango, raspberry), Pina tropic (papaya, pineapple, mango), Sweet banana (banana, strawberry), Red sunset (strawberry, mango)."
+    ],
+    "the": [
+      "Tea",
+      ""
+    ],
+    "cafe": [
+      "Coffee",
+      ""
+    ],
+    "petite-sauce": [
+      "Small sauce",
+      "Aïoli, tzatziki, cocktail or The Mix."
     ],
     "grand-pot-sauce": [
-      "Large pot of house sauce",
-      "Your choice: garlic, tzatziki, cocktail, The Mix."
+      "Large pot of sauce",
+      "Aïoli, tzatziki, cocktail or The Mix."
     ]
   }
 }

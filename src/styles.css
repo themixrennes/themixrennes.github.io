@@ -522,3 +522,165 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .ribbon-wrap + .roti .roti__body { padding-top: calc(var(--sec) + 10px); }
 @media (max-width: 640px) { .ribbon-wrap { margin-block: -24px; } }
 @media (prefers-reduced-motion: reduce) { .ribbon__track { animation: none; } }
+
+/* =====================================================================
+   Charte 2026 : nouveau logo « The Mix » (noir, crème, orange flamme).
+   Les jetons ci-dessous remplacent les couleurs de l'ancien logo ; les noms
+   historiques sont gardés (--navy = noir, --red = orange, --yellow = ambre,
+   --green = fond orange des infos).
+   ===================================================================== */
+:root {
+  --cream: #FBF1E3;
+  --paper: #FFFAF2;
+  --navy: #141414;
+  --night: #0B0B0B;
+  --ink: #141414;
+  --muted: #5A534C;
+  --red: #F26A1B;
+  --red-2: #B4460B;
+  --red-text: #C9520A;
+  --yellow: #FFB23F;
+  --green: #F26A1B;
+  --lime: #FFB23F;
+  --veg: #3E9A2F;
+}
+.veg { color: var(--veg); }
+.carte .veg, .mlist .veg { color: #7CD46A; }
+/* textes orange sur fond clair : une teinte plus foncée pour rester lisible */
+.h2__b, .line--accent { color: var(--red-text); }
+.sig__hook, .icard__h, .legal__block h2 { color: var(--red-2); }
+.dish__price { color: var(--red-2); }
+/* boutons et pastilles orange : texte noir */
+.btn--red { color: var(--navy); }
+.announce { color: var(--navy); }
+.announce__tag { background: var(--navy); color: var(--red); }
+.tag { color: var(--navy); }
+.chips .chip--green { background: var(--navy); color: var(--cream); border-color: var(--navy); }
+.nav__logo img { width: 66px; height: auto; }
+/* haut de page : badge rond comme le nouveau logo (cercle crème, liseré noir) */
+.badge-big__arc, .badge-big__wave { display: none; }
+.badge-big { border: 8px solid var(--navy); box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--navy), 14px 18px 0 9px var(--red); }
+.sticker--red { background: var(--red); color: var(--navy); }
+.sticker--green { background: var(--navy); color: var(--cream); box-shadow: 5px 5px 0 var(--red); }
+.sticker--green b { color: var(--red); }
+/* signatures */
+.sig--yellow { --tone: var(--yellow); }
+.sig--green { --tone: var(--cream); }
+.sig--red { --tone: var(--red); }
+.sig--navy { --tone: #FFD9A8; }
+/* ruban */
+.ribbon { color: var(--navy); }
+.ribbon__set i { color: var(--paper); }
+/* poulet rôti : les offres de la carte */
+.offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 520px; }
+.offers li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 10px 14px; background: var(--paper); border: var(--line); border-radius: 14px; box-shadow: 3px 3px 0 var(--navy); font-weight: 700; font-size: 15px; line-height: 1.25; }
+.offers b { font-family: "Lilita", sans-serif; font-weight: 400; font-size: 21px; color: var(--red-2); white-space: nowrap; }
+@media (max-width: 420px) { .offers { grid-template-columns: 1fr; } }
+/* ce qui fait la différence */
+.diff__item:nth-child(1) { --tone: var(--yellow); }
+.diff__item:nth-child(2) { --tone: var(--navy); }
+.diff__item:nth-child(3) { --tone: var(--red); }
+.diff__item:nth-child(4) { --tone: #FFD9A8; }
+/* infos : fond orange, texte noir */
+.infos__body { color: var(--navy); }
+.infos .lead { color: rgb(20 20 20 / .85); }
+.infos .h2__b { color: var(--paper); text-shadow: 3px 3px 0 var(--navy); }
+.services li { border-color: rgb(20 20 20 / .4); }
+.infos__facade { box-shadow: 10px 10px 0 var(--navy); }
+/* dernier appel : fond orange */
+.end__h { color: var(--navy); }
+.end__accent { color: var(--paper); text-shadow: 4px 4px 0 var(--navy); }
+.end__logo { width: 150px; height: auto; padding: 14px; background: var(--navy); border-radius: 50%; filter: none; box-shadow: 6px 6px 0 var(--paper); }
+.foot__brand img { width: 140px; height: auto; }
+/* loader sur fond noir */
+.intro .loader { background: var(--navy); }
+.loader::before { background: var(--red); }
+.loader::after { background: var(--yellow); }
+.loader__txt { color: var(--cream); }
+.roll__pita, .roll__body, .roll__paper { stroke: var(--cream); }
+/* plats sans photo : logo sur fond crème */
+.dish__img { position: relative; }
+.dish__img .dish__logo { background: var(--cream); padding: 14%; }
+.row__thumb img[src*="logo-mix"] { object-fit: contain; padding: 6px; background: var(--cream); }
+/* prix multiples, supplément, nouveautés */
+.pr--multi { display: inline-flex; flex-wrap: wrap; gap: 2px 12px; }
+.pv { white-space: nowrap; }
+.pv small { font-family: "Bricolage", sans-serif; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; opacity: .7; margin-right: 2px; }
+.dish .pr--multi { font-size: 18px; }
+.row__price { text-align: right; }
+.row__price .pr--multi { justify-content: flex-end; flex-direction: column; align-items: flex-end; gap: 0; font-size: 19px; }
+.pr--na { font-family: inherit; font-size: 13px; font-weight: 700; opacity: .6; }
+.flag { display: inline-block; vertical-align: 3px; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--red); color: var(--navy); font-family: "Bricolage", sans-serif; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; line-height: 1.4; }
+.flag--best { background: var(--yellow); }
+.flag--on { position: absolute; top: 10px; left: 10px; margin: 0; border: 2px solid var(--navy); }
+.rows__group { padding: 18px 0 4px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--yellow); border-bottom: 0; }
+.mcat__note { margin: -4px 0 8px; font-size: 14.5px; color: rgb(255 255 255 / .7); }
+/* le texte caché « Végétarien » (.sr, en absolu) reste dans le rail */
+.rail__track, .dish { position: relative; }
+
+/* ---------- Barre du haut noire, logo d'origine ---------- */
+.nav { background: rgb(20 20 20 / .94); color: var(--cream); }
+.nav.is-stuck { border-color: var(--red); }
+.nav__logo img { width: 72px; }
+.nav__links a { color: rgb(251 241 227 / .85); }
+.nav__links a:hover, .nav__links a.is-on { color: var(--navy); background: var(--cream); border-color: var(--cream); }
+.nav .lang, .nav__burger { background: transparent; color: var(--cream); border-color: rgb(251 241 227 / .5); }
+.nav .lang:hover { background: var(--red); color: var(--navy); border-color: var(--red); }
+.nav .btn--line { background: transparent; color: var(--cream); border-color: rgb(251 241 227 / .5); box-shadow: 3px 3px 0 var(--red); }
+.nav .btn--red { box-shadow: 3px 3px 0 var(--cream); }
+.drawer { background: var(--navy); border-top-color: var(--red); }
+.drawer a { color: var(--cream); border-bottom-color: rgb(251 241 227 / .12); }
+.drawer a:hover { color: var(--red); }
+/* ---------- Haut de page : deux vidéos en fondu ---------- */
+.badge-big__media video { opacity: 0; transition: opacity 1s ease; }
+.badge-big__media video.is-on { opacity: 1; }
+/* ---------- Poulet rôti : la vidéo de la rôtissoire dans le cercle ---------- */
+.roti__img video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* ---------- Mobile : rien ne déborde sur les côtés (Android compris) ---------- */
+@supports not (overflow: clip) { body { overflow-x: hidden; } .ribbon-wrap { overflow-x: hidden; } }
+
+/* =====================================================================
+   Version arabe (droite à gauche) : police Cairo, pas d'espacement entre
+   les lettres (il casserait les liaisons), flèches retournées, prix et
+   numéros de téléphone toujours écrits de gauche à droite.
+   ===================================================================== */
+@font-face { font-family: "Cairo"; src: url("/fonts/cairo-arabic.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF; }
+[lang="ar"] body { font-family: "Cairo", "Bricolage", system-ui, sans-serif; line-height: 1.75; }
+[lang="ar"] .h1, [lang="ar"] .h2, [lang="ar"] .end__h, [lang="ar"] .foot__big, [lang="ar"] .sig__name, [lang="ar"] .mcat__h, [lang="ar"] .sheet__h, [lang="ar"] .loader__txt, [lang="ar"] .ribbon__set, [lang="ar"] .icard__big, [lang="ar"] .drawer a, [lang="ar"] .tag, [lang="ar"] .announce__tag, [lang="ar"] .sticker span { font-family: "Lilita", "Cairo", sans-serif; font-weight: 800; }
+[lang="ar"] * { letter-spacing: 0 !important; text-transform: none !important; }
+[lang="ar"] .h1 { line-height: 1.15; }
+[lang="ar"] .h2 { line-height: 1.2; }
+[lang="ar"] .end__h { line-height: 1.2; }
+[dir="rtl"] .ar { scale: -1 1; }
+[dir="rtl"] .pr, [dir="rtl"] .pv, [dir="rtl"] .sticker b, [dir="rtl"] .sig__price, [dir="rtl"] .offers b, [dir="rtl"] .score, [dir="rtl"] .rail__count, [dir="rtl"] a[href^="tel:"], [dir="rtl"] .hours dd, [dir="rtl"] .icard__big { unicode-bidi: isolate; }
+[dir="rtl"] .pr, [dir="rtl"] .pv, [dir="rtl"] .sticker b, [dir="rtl"] .sig__price, [dir="rtl"] .offers b, [dir="rtl"] .rail__count, [dir="rtl"] .nav__tel span, [dir="rtl"] .link--big, [dir="rtl"] .hours dd { direction: ltr; }
+[dir="rtl"] .hours dd { justify-content: flex-end; }
+[dir="rtl"] .row__price { text-align: left; }
+[dir="rtl"] .row__price .pr--multi { align-items: flex-start; }
+[dir="rtl"] .flag--on { left: auto; right: 10px; }
+[dir="rtl"] .sig__price { right: auto; left: 14px; }
+[dir="rtl"] .diff__n { left: auto; right: -4%; }
+[dir="rtl"] .sticker--red { left: auto; right: -4%; }
+[dir="rtl"] .sticker--green { right: auto; left: -2%; }
+[dir="rtl"] .badge-big { box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--navy), -14px 18px 0 9px var(--red); }
+.langs { display: flex; gap: 6px; }
+@media (max-width: 400px) { .nav__tel { display: none; } .nav__in { gap: 10px; } .langs { gap: 4px; } .nav .lang { width: 40px; height: 40px; } }
+[dir="rtl"] .score { direction: ltr; justify-items: end; }
+[dir="rtl"] .score__sub { direction: rtl; }
+/* l'anneau qui tourne autour du poulet rôti ne doit jamais élargir la page (Android) */
+.roti, .roti__body, .diff, .hero { overflow-x: clip; }
+@supports not (overflow: clip) { .roti, .roti__body, .diff, .hero { overflow-x: hidden; } }
+
+/* ---------- FAQ ---------- */
+.faq { background: var(--cream); padding-block: 0 var(--sec); }
+.faq__in { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+.faq__list { display: grid; gap: 12px; }
+.qa { background: var(--paper); border: var(--line); border-radius: 20px; box-shadow: 4px 4px 0 var(--navy); }
+.qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 20px; font-weight: 800; font-size: 17.5px; line-height: 1.3; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: var(--navy); font-size: 20px; font-weight: 800; transition: transform .25s var(--ease); }
+.qa[open] summary::after { transform: rotate(45deg); }
+.qa p { margin: 0; padding: 0 20px 18px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.qa summary:hover { color: var(--red-2); }
+@media (max-width: 900px) { .faq__in { grid-template-columns: 1fr; } }
+.sig__price small { font-family: "Bricolage", "Cairo", sans-serif; font-size: 12px; font-weight: 800; opacity: .7; }

@@ -71,9 +71,26 @@
   // ---------- Vidéos : chargées et lues seulement quand elles sont à l'écran ----------
   const playable = !reduce && !saveData && 'IntersectionObserver' in window;
   const vo = playable && new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
-    if (isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) v.pause();
+    if (isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!v.closest('[data-swap]') || v.classList.contains('is-on')) v.play().catch(() => {}); } else if (v.src) v.pause();
   }), { rootMargin: '200px 0px' });
   if (vo) $$('video[data-src]').forEach((v) => vo.observe(v));
+
+  // ---------- Haut de page : la broche shawarma et les poulets rôtis en alternance ----------
+  const swap = $('[data-swap]');
+  if (swap && playable) {
+    const vids = $$('video', swap);
+    let k = 0;
+    vids.forEach((v) => { if (!v.src) v.src = v.dataset.src; });
+    vids[0].play().catch(() => {});
+    setInterval(() => {
+      if (document.hidden) return;
+      const next = vids[(k + 1) % vids.length];
+      next.currentTime = 0; next.play().catch(() => {});
+      vids[k].classList.remove('is-on'); next.classList.add('is-on');
+      const prev = vids[k]; setTimeout(() => prev.pause(), 1100);
+      k = (k + 1) % vids.length;
+    }, 6000);
+  }
 
   // ---------- Onglets accessibles (flèches gauche/droite) ----------
   const tabs = (list, onShow) => {
@@ -106,11 +123,12 @@
     if (!railNav || !curRail) return;
     const max = curRail.scrollWidth - curRail.clientWidth - 2;
     railNav.hidden = max <= 0;
-    $('[data-rail-prev]', railNav).disabled = curRail.scrollLeft <= 2;
-    $('[data-rail-next]', railNav).disabled = curRail.scrollLeft >= max;
+    const pos = Math.abs(curRail.scrollLeft);
+    $('[data-rail-prev]', railNav).disabled = pos <= 2;
+    $('[data-rail-next]', railNav).disabled = pos >= max;
     const cards = $$('.dish', curRail), w = cards[0]?.getBoundingClientRect().width || 1;
     const gap = parseFloat(getComputedStyle(curRail).columnGap) || 0;
-    const first = Math.round(curRail.scrollLeft / (w + gap)) + 1;
+    const first = Math.round(Math.abs(curRail.scrollLeft) / (w + gap)) + 1;
     const shown = Math.max(1, Math.round((curRail.clientWidth + gap) / (w + gap)));
     if (count) count.textContent = `${first}–${Math.min(cards.length, first + shown - 1)} / ${cards.length}`;
   };
@@ -126,7 +144,8 @@
     railNav?.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
       if (!btn || !curRail) return;
-      curRail.scrollBy({ left: curRail.clientWidth * (btn.hasAttribute('data-rail-prev') ? -1 : 1), behavior: reduce ? 'auto' : 'smooth' });
+      const rtl = getComputedStyle(curRail).direction === 'rtl';
+      curRail.scrollBy({ left: curRail.clientWidth * (btn.hasAttribute('data-rail-prev') ? -1 : 1) * (rtl ? -1 : 1), behavior: reduce ? 'auto' : 'smooth' });
     });
     addEventListener('resize', updNav);
     updNav();

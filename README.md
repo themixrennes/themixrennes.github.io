@@ -1,6 +1,6 @@
 # The Mix — site
 
-Site du restaurant The Mix, rue Saint-Hélier à Rennes. Version 3, direction « le badge » (formes du logo, titres en Lilita One, cartes façon autocollant). Accueil et carte complète, en français (`/`, `/carte/`) et en anglais (`/en/`, `/en/menu/`), sans framework.
+Site du restaurant The Mix, rue Saint-Hélier à Rennes. Version 3, direction « le badge » (formes du logo, titres en Lilita One, cartes façon autocollant). Accueil et carte complète en français (`/`, `/carte/`), en anglais (`/en/`, `/en/menu/`) et en arabe, de droite à gauche (`/ar/`, `/ar/menu/`), sans framework. Textes arabes : `i18n/ar.mjs` et `data/menu-ar.json`. Fiche pour les IA : `/llms.txt` (générée).
 
 La version 2 est gardée en réserve sur la branche `v2` de ce dépôt.
 
