@@ -17,7 +17,7 @@ const IMG = read('data/images.json');
 const ver = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Adresse publique du site. Domaine officiel : SITE_URL=https://ledomaine.fr npm run build (ou changer ici).
-const SITE = (process.env.SITE_URL || 'https://themixrennes.github.io').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://themixrennes.fr').replace(/\/$/, '');
 // Auteur du site (crédit en pied de page, balise author, données structurées).
 const AUTHOR = { name: 'Adébayo Moutalabi', url: 'https://adebayo-moutalabi.github.io', github: 'https://github.com/adebayo-moutalabi' };
 const OG = { src: '/og-the-mix-2026.jpg', w: 1200, h: 630 };

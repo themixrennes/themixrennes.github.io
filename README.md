@@ -22,14 +22,14 @@ git push --force origin v2:main
 
 Propriété `https://themixrennes.github.io/` validée le 28 novembre 2026 par fichier HTML : **ne jamais supprimer `public/google2f457726f419ac07.html`**. Sitemap envoyé (`/sitemap.xml`), indexation demandée pour `/` et `/carte/`.
 
-## Brancher le domaine officiel
+## Domaine officiel : themixrennes.fr (branché le 29 novembre 2026)
 
-1. Dans le dépôt sur GitHub : Settings → Pages → Custom domain, saisir le domaine.
-2. Chez le registrar : un enregistrement CNAME `www` vers `themixrennes.github.io` (et les A records de GitHub Pages pour le domaine nu).
-3. Settings → Secrets and variables → Actions → Variables : `SITE_URL` = `https://ledomaine.fr`, puis relancer le workflow. Les liens canoniques, le sitemap et les balises de partage prennent la nouvelle adresse.
-4. GitHub redirige alors `themixrennes.github.io` vers le domaine (redirection 301) : le référencement acquis suit.
-5. Search Console : ajouter le domaine (propriété « Domaine », validation par enregistrement DNS TXT), puis, dans l'ancienne propriété, Paramètres → Changement d'adresse vers le nouveau domaine, et envoyer le nouveau sitemap.
-6. Mettre à jour l'adresse du site sur la fiche Google Business Profile, Instagram et TikTok.
+- Hostinger (zone DNS) : 4 A @ → 185.199.108.153 / 109 / 110 / 111, CNAME www → themixrennes.github.io.
+- GitHub Pages : custom domain themixrennes.fr, Enforce HTTPS activé ; fichier public/CNAME.
+- Code : SITE = https://themixrennes.fr dans build.mjs (canonical, sitemap, robots, Open Graph, llms.txt).
+- github.io redirige automatiquement (301) vers themixrennes.fr.
+- Échéance du domaine : 28 novembre 2027. Procédure de secours : voir DOMAINE.md à la racine du projet.
+
 
 ## À fournir par le restaurant
 
