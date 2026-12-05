@@ -350,7 +350,7 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .back { display: inline-flex; align-items: center; gap: 8px; font-weight: 750; text-decoration: none; padding-block: 8px; }
 .back:hover { text-decoration: underline; text-underline-offset: 4px; }
 .h1--menu { font-size: clamp(64px, 10vw, 150px); }
-.jump { position: sticky; top: var(--navh); z-index: 20; background: rgb(255 246 230 / .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-block: 2.5px solid var(--navy); transition: top .35s var(--ease); }
+.jump { position: sticky; top: var(--navreal, var(--navh)); z-index: 20; background: rgb(255 246 230 / .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-block: 2.5px solid var(--navy); transition: top .35s var(--ease); }
 .nav.is-hidden ~ main .jump { top: 0; }
 .jump__in { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 10px; }
 .jump__in::-webkit-scrollbar { display: none; }
@@ -996,3 +996,6 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .lb__x svg { width: 22px; height: 22px; }
 .lb__dl[hidden] { display: none; }
 @media (max-width: 640px) { .lb[open] { padding: 70px 12px 20px; } .lb__img { max-height: calc(100svh - 200px); } .zoom__i { opacity: 1; } }
+
+/* carte sur mobile : barre de catégories opaque (le flou sur un élément collant clignote sur Android) */
+@media (max-width: 760px) { .jump { background: #FFF6E6; backdrop-filter: none; -webkit-backdrop-filter: none; } }

@@ -314,11 +314,11 @@ ${Object.entries(alt).map(([l, u]) => `<link rel="alternate" hreflang="${l}" hre
 <link rel="author" href="${AUTHOR.url}">
 <meta name="robots" content="${robots}">
 <meta name="geo.region" content="FR-35"><meta name="geo.placename" content="Rennes"><meta name="geo.position" content="${R.geo.lat};${R.geo.lng}"><meta name="ICBM" content="${R.geo.lat}, ${R.geo.lng}">
-<meta property="og:type" content="restaurant.restaurant"><meta property="og:site_name" content="The Mix"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="restaurant.restaurant"><meta property="og:site_name" content="The Mix Rennes"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${OG.src}"><meta property="og:image:width" content="${OG.w}"><meta property="og:image:height" content="${OG.h}"><meta property="og:image:alt" content="${esc(t.ogAlt)}">
 <meta property="og:locale" content="${t.locale}">${Object.keys(alt).filter((l) => l !== L).map((l) => `<meta property="og:locale:alternate" content="${T[l].locale}">`).join('')}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE}${OG.src}">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -489,10 +489,10 @@ const faqLd = (L) => ({ '@type': 'FAQPage', '@id': `${homeUrl(L)}#faq`, inLangua
 
 // ---------- Données structurées ----------
 const person = { '@type': 'Person', '@id': `${AUTHOR.url}/#me`, name: AUTHOR.name, url: AUTHOR.url, sameAs: [AUTHOR.github] };
-const website = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'The Mix', inLanguage: ['fr-FR', 'en'], creator: { '@id': person['@id'] }, publisher: { '@id': `${SITE}/#restaurant` } };
+const website = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'The Mix Rennes', alternateName: ['The Mix', 'themixrennes.fr'], inLanguage: ['fr-FR', 'en'], creator: { '@id': person['@id'] }, publisher: { '@id': `${SITE}/#restaurant` } };
 const restaurant = (L) => ({
   '@type': ['Restaurant', 'FastFoodRestaurant'], '@id': `${SITE}/#restaurant`, name: 'The Mix', url: `${SITE}/`,
-  image: [`${SITE}${OG.src}`, `${SITE}/img/place/facade.webp`], logo: `${SITE}/icon-512.png`,
+  image: [`${SITE}${OG.src}`], logo: `${SITE}/icon-512.png`,
   description: T[L].desc, acceptsReservations: false, menu: menuUrl(L), hasMenu: { '@id': `${menuUrl(L)}#menu` },
   servesCuisine: ['Méditerranéenne', 'Libanaise', 'Moyen-Orient', 'Shawarma', 'Falafel', 'Poulet rôti', 'Grillades', 'Fast-food', 'Halal'], priceRange: '€',
   areaServed: { '@type': 'City', name: 'Rennes' }, hasMap: mapsUrl,

@@ -62,6 +62,8 @@
   const onScroll = () => {
     const y = scrollY;
     nav.classList.toggle('is-stuck', y > 50);
+    // seuil de 12 px : les petits rebonds du doigt ne font plus clignoter la barre
+    if (Math.abs(y - lastY) < 12 && y > 50) return;
     nav.classList.toggle('is-hidden', y > 700 && y > lastY && drawer.hidden);
     lastY = y;
   };
@@ -155,12 +157,17 @@
   const jump = $('.jump');
   if (jump && 'IntersectionObserver' in window) {
     const links = $$('a', jump);
+    const inner = $('.jump__in', jump);
+    // la barre se colle exactement sous l'en-tête, quelle que soit sa hauteur réelle
+    const navH = () => d.documentElement.style.setProperty('--navreal', nav.offsetHeight + 'px');
+    addEventListener('resize', navH); navH();
     const io = new IntersectionObserver((es) => es.forEach((en) => {
       if (!en.isIntersecting) return;
       links.forEach((a) => {
         const on = a.getAttribute('href') === '#' + en.target.id;
         a.classList.toggle('is-on', on);
-        if (on) a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        // défilement horizontal de la barre seulement : scrollIntoView coupait le défilement de la page sur mobile
+        if (on) inner.scrollTo({ left: a.offsetLeft - (inner.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
       });
     }), { rootMargin: '-35% 0px -60% 0px' });
     $$('.mcat').forEach((s) => io.observe(s));
