@@ -259,8 +259,10 @@ const dish = (it, L, t) => `
 // Ligne de la carte complète
 const row = (it, L, t) => {
   const has = IMG['menu/' + it.id];
+  // libellés de prix longs (« + accompagnement ») : sur mobile, les prix passent sous le nom
+  const wide = !!it.variants;
   return `
-        <li class="row">
+        <li class="row${wide ? ' row--wide' : ''}">
           <div class="row__thumb">${has ? img('menu/' + it.id, name(it, L), { sizes: '88px' }) : `<img src="/logo-mix.webp" alt="" width="600" height="600" loading="lazy">`}</div>
           <div class="row__main">
             <h3 class="row__name">${esc(name(it, L))}${VEG.has(it.id) ? vegMark(t) : ''}${flags(it, t)}</h3>

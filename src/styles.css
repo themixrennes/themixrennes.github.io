@@ -999,3 +999,15 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 
 /* carte sur mobile : barre de catégories opaque (le flou sur un élément collant clignote sur Android) */
 @media (max-width: 760px) { .jump { background: #FFF6E6; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+
+/* carte : titres de catégorie sur deux lignes bien serrés */
+.mcat__h { line-height: 1.05; }
+/* plats aux libellés de prix longs : sur mobile, les prix passent sous le nom pour ne pas l'écraser */
+@media (max-width: 640px) {
+  .row--wide { grid-template-areas: "thumb main add" "thumb price add"; grid-template-columns: 50px minmax(0, 1fr) 40px; row-gap: 6px; }
+  .row--wide .row__thumb { grid-area: thumb; align-self: center; }
+  .row--wide .row__main { grid-area: main; }
+  .row--wide .row__price { grid-area: price; text-align: left; }
+  .row--wide .row__price .pr--multi { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 2px 14px; }
+  .row--wide .row__add { grid-area: add; }
+}
